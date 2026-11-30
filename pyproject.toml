@@ -1,0 +1,9 @@
+[project]
+name = "ai-travel-agent"
+version = "0.1.0"
+description = "Cited travel planning with validated itineraries, synthetic inventory and streaming chat"
+readme = "README.md"
+license = "MIT"
+
+# Runtime and development installation remain pinned in requirements*.txt.
+# This table supplies project metadata; it does not replace those install commands.
