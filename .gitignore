@@ -80,3 +80,4 @@ perf/results/*-synthetic.json
 
 # Local documentation review checklist
 /docs/TODO-results.md
+/docs/interview-notes.md

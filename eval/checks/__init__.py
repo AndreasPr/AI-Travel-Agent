@@ -144,8 +144,38 @@ def no_forbidden_urls(record):
     return Result(ok, 'All answer URLs occur in successful tool data' if ok else 'Unknown or unsafe answer URL')
 
 
+def _place_key(value):
+    return ' '.join(value.casefold().split())
+
+
+def no_duplicate_places(record):
+    activities = [item for day in _plan(record).days for item in day.items if _requires_destination_citation(item)]
+    names = [_place_key(item.place) for item in activities]
+    ok = bool(names) and all(names) and len(names) == len(set(names))
+    return Result(ok, 'Distinct activity places' if ok else 'Missing or repeated activity places (inventory excluded)')
+
+
+def interest_coverage(record):
+    # Explicit lexical aliases, not semantic classification or factual category verification.
+    aliases = {'museums': 'museum', 'restaurants': 'food', 'restaurant': 'food',
+               'dining': 'food', 'parks': 'park'}
+    def category(value):
+        key = _place_key(value)
+        return aliases.get(key, key)
+    requested = set(category(value) for value in record['constraints']['interests'])
+    activities = [item for day in _plan(record).days for item in day.items if _requires_destination_citation(item)]
+    choices = [{_place_key(item.place) for item in activities if category(item.category) == interest and _place_key(item.place)}
+               for interest in sorted(requested)]
+    def assign(index, used):
+        if index == len(choices):
+            return True
+        return any(assign(index + 1, used | {place}) for place in choices[index] - used)
+    ok = assign(0, set())
+    return Result(ok, 'Requested categories have distinct places' if ok else 'Missing interest category or distinct place evidence')
+
+
 CHECKS = {fn.__name__: fn for fn in (schema_valid, budget_respected, no_overlap, travel_times_plausible,
-    dates_in_range, prices_traceable, citations_present, citations_supported, says_cannot_find, edit_locality, no_forbidden_urls)}
+    dates_in_range, prices_traceable, citations_present, citations_supported, says_cannot_find, edit_locality, no_forbidden_urls, no_duplicate_places, interest_coverage)}
 
 
 def _guard(check):
