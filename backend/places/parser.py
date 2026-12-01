@@ -27,7 +27,10 @@ def tags(category, name, description, config):
 
 
 def page_center(wikitext):
-    for template in mwparserfromhell.parse(wikitext).filter_templates():
+    templates = mwparserfromhell.parse(wikitext).filter_templates()
+    geo = [template for template in templates if str(template.name).strip().casefold() == 'geo']
+    selected = geo or [template for template in templates if str(template.name).strip().casefold() == 'mapframe']
+    for template in selected:
         if str(template.name).strip().casefold() in {'geo', 'mapframe'}:
             try:
                 lat = float(str(template.get('1').value))

@@ -64,7 +64,7 @@ currently selected city's listings lacking both any listed coordinate and a Wiki
 - Missing fields remain null. An explicit empty content field remains empty and receives
   `no_description`. The page suffix supplies neighborhood_listed. Budget/Mid-range/Splurge
   subsection headings supply price_tier for eat and sleep. Category is the template name.
-- The page's own geo/mapframe center is retained separately as district_center. It is
+- The page's own geo center (mapframe only when no geo exists) is retained separately as district_center. It is
   never substituted for a place coordinate and must not be mapped as a place marker.
 
 ## Coordinates
@@ -82,9 +82,9 @@ neighborhood_listed. This is approximate geography, not an authoritative distric
 
 ## Price and hours contracts
 
-Prices retain raw text. Free gives zero with no invented currency. EUR templates and
-explicit euro/pound symbols identify currency; an ambiguous dollar symbol does not
-establish USD. Single values and ranges become decimal amounts. The first quoted price
+Prices retain raw text. Free gives zero with no invented currency. EUR, GBP, USD, CHF, CZK, HUF, PLN, DKK, SEK and NOK templates or explicit
+codes identify currency. Unambiguous symbols such as €, £, US$, Kč, Ft and zł are
+recognized; bare $, kr and Fr remain ambiguous with null currency. Single values and ranges become decimal amounts. The first quoted price
 is retained for multi-price text with multiple_prices flagged. Tier words yield tier_only;
 unrecognized text remains unknown. Parenthesized year notes supply price_as_of_year;
 stale_price applies when older than the configured threshold (default three years).
@@ -123,9 +123,9 @@ this is an upsert pipeline, not a full reconciliation policy.
 
 The unmodified Alfama fixture revision 5409288 has 34 accepted listings: 11 see, 1 do,
 11 eat, 3 drink, 1 buy and 7 sleep. No listing is rejected for missing name in this revision.
-Portuel Kosher Store is approximately 1.204 km from its page's mapframe center, so the
-specified 1.5 km rule does **not** correct it. The correction test additionally uses an
-explicitly synthetic far-center variation; it does not alter the source fixture.
+Portuel Kosher Store is approximately 1.991 km from the preferred geo center. It exceeds the
+1.5 km threshold; correction still requires a nearer district center. The test uses
+a clearly labeled synthetic nearer district, without changing the source fixture.
 
 Crowd-sourced data may be stale, sparse or incorrect. Prices are not executable quotes;
 hours are free text and not guarantees. Cached geocoding misses do not self-refresh.
