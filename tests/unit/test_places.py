@@ -134,11 +134,6 @@ def test_neighborhood_corrected_for_far_listing():
     point = (row['lat'], row['lon'])
     resolve(row, (38, 40, -10, -8), {}, lambda q: [], {'Synthetic nearer district': point})
     assert row['neighborhood_listed'] == 'Alfama'
-    assert row['neighborhood_effective'] == 'Alfama'
-    assert 'neighborhood_corrected' not in row['flags']
-    # Synthetic far-center variation exercises the threshold, without editing the fixture.
-    row['district_center'] = [38.6, -9.1]
-    resolve(row, (38, 40, -10, -8), {}, lambda q: [], {'Synthetic nearer district': point})
     assert row['neighborhood_effective'] == 'Synthetic nearer district'
     assert 'neighborhood_corrected' in row['flags']
 

@@ -30,15 +30,27 @@ def price(raw, tier=None, *, year=None, stale_years=3):
         result['price_as_of_year'] = int(dated[1])
         if (year or date.today().year) - int(dated[1]) > stale_years:
             result['flags'].append('stale_price')
-    text = re.sub(r'\{\{\s*EUR\s*\|\s*([^}|]+).*?\}\}', r'€\1', raw, flags=re.I)
-    amounts = list(re.finditer(r'([€$£])\s*(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(?:[€$£]\s*)?(\d+(?:[.,]\d+)?))?', text))
+    codes = 'EUR|GBP|USD|CHF|CZK|HUF|PLN|DKK|SEK|NOK'
+    text = re.sub(r'\{\{\s*(' + codes + r')\s*\|\s*([^}|]+).*?\}\}',
+                  lambda match: match[1].upper() + ' ' + match[2], raw, flags=re.I)
+    marker = r'(?:(?<!\w)(?:' + codes + r')(?!\w)|US\$|€|£|\$|(?<!\w)(?:Kč|Ft|zł|kr|Fr)(?!\w))'
+    amount = r'\d+(?:[.,]\d+)?'
+    text = re.sub(r'(' + marker + r')\s*(' + amount + r')\s*([-–])\s*\1\s*(' + amount + r')',
+                  r'\1\2\3\4', text, flags=re.I)
+    span = amount + r'(?:\s*[-–]\s*' + amount + r')?'
+    pattern = re.compile(r'(?P<prefix>' + marker + r')\s*(?P<first>' + span + r')|(?P<second>' + span + r')\s*(?P<suffix>' + marker + r')', re.I)
+    amounts = list(pattern.finditer(text))
     if amounts:
         match = amounts[0]
-        # Dollar signs are ambiguous; do not infer USD.
-        result['price_currency'] = {'€': 'EUR', '£': 'GBP'}.get(match[1])
-        result['price_min'] = str(Decimal(match[2].replace(',', '.')))
-        result['price_max'] = str(Decimal((match[3] or match[2]).replace(',', '.')))
-        result['price_kind'] = 'range' if match[3] else 'listed'
+        symbol = (match['prefix'] or match['suffix']).casefold()
+        currencies = {code.casefold(): code for code in codes.split('|')}
+        currencies.update({'€': 'EUR', '£': 'GBP', 'us$': 'USD', 'kč': 'CZK', 'ft': 'HUF', 'zł': 'PLN'})
+        # Bare $, kr and Fr are ambiguous without an explicit currency code.
+        result['price_currency'] = currencies.get(symbol)
+        values = re.split(r'\s*[-–]\s*', match['first'] or match['second'])
+        result['price_min'] = str(Decimal(values[0].replace(',', '.')))
+        result['price_max'] = str(Decimal(values[-1].replace(',', '.')))
+        result['price_kind'] = 'range' if len(values) == 2 else 'listed'
         if len(amounts) > 1 or re.search(r'\bfree\b', text, re.I):
             result['flags'].append('multiple_prices')
     elif re.fullmatch(r'free[.!]?', text.strip(), re.I):
