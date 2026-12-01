@@ -135,3 +135,5 @@ PyJWT==2.15.1
 
 # Patch security floor for the build tooling pulled by CPU PyTorch.
 setuptools==78.1.1
+
+mwparserfromhell==0.7.2

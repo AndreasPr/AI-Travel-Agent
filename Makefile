@@ -125,3 +125,14 @@ test-e2e:
 
 perf:
 	python perf/run.py
+
+.PHONY: places-ingest places-stats
+CITY ?= Lisbon
+places-ingest:
+	python -m backend.places.ingest --city "$(CITY)"
+places-stats:
+	python -m backend.places.ingest --stats
+
+.PHONY: places-enrich
+places-enrich:
+	python -m backend.places.ingest --city "$(CITY)" --enrich

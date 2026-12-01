@@ -1,0 +1,8 @@
+# Add cities only after reviewing the current city's ingestion output.
+approved_cities: [Lisbon]
+stale_price_years: 3
+embedding_batch_size: 32
+
+maxlag:
+  wikivoyage: 5
+  wikidata: 30
