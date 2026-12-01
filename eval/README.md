@@ -53,3 +53,22 @@ make eval-report
 Set EVAL_REPEATS to include all desired recorded repeat indices. RESULTS.md and results.json include check-weighted rates, per-check denominators, per-trip mean/population spread, sample size, repeat count, citation support, qualitative judge scores, latency percentiles and tokens. Unknown metrics say not run. The $0 (free tier) label describes the selected free-provider policy, not a measured provider billing statement. Claude is omitted: current config has no enabled Claude model or verified credit; no paid-provider call is made.
 
 The README injector only replaces the EVAL marker block. The PR workflow runs the offline gate; the dispatch workflow requires an operator-provisioned self-hosted runner with the above dependencies and an explicitly added GEMINI_API_KEY secret. Protect the eval-live environment and run trusted revisions only. It does not install models or reset databases. Workflow execution itself has not been verified locally.
+
+### Activity quality checks
+
+`no_duplicate_places` and `interest_coverage` are registered rubric checks for saved
+outputs. They do not change runtime acceptance or the committed baseline, and are
+not automatically appended to existing golden rubrics.
+
+`no_duplicate_places` compares case-folded names with normalized whitespace across
+all days, excluding accommodation and flight categories. `interest_coverage`
+requires distinct place names for the requested categories; relabeling the same
+place as both museum and food does not satisfy it. Matching uses explicit lexical
+aliases (for example museums → museum and dining → food), not semantic inference
+or verification that a venue actually belongs to the claimed category. Unsupported
+category wording can fail and should be reviewed rather than silently inferred.
+
+The synthetic repeated-place agent regressions in
+`tests/unit/test_itinerary_quality.py` are strict expected failures pending D3.
+They exercise the current agent with a scripted provider and retrieved excerpt;
+they are not measurements of live model behavior.
