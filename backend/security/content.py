@@ -86,8 +86,8 @@ def allow_urls(text, allowed):
 
 def clean_tool_result(value):
     if isinstance(value, dict):
-        return {key: (safe_url(item) if key == 'url' else sanitize_text(item, 600 if key == 'excerpt' else 2000)
-                      if isinstance(item, str) and key in {'excerpt', 'title', 'attribution', 'display_name', 'name', 'message'}
+        return {key: (safe_url(item) if key == 'url' else sanitize_text(item, 600 if key == 'excerpt' else 300 if key == 'description' else 2000)
+                      if isinstance(item, str) and key in {'excerpt', 'title', 'attribution', 'display_name', 'name', 'message', 'description', 'alt_name', 'neighborhood', 'hours_text', 'raw_text', 'license', 'last_edit'}
                       else clean_tool_result(item)) for key, item in value.items()}
     if isinstance(value, list):
         return [clean_tool_result(item) for item in value]

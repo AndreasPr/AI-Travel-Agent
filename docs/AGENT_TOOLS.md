@@ -16,7 +16,7 @@ Every envelope contains tool_result_id, tool, status (ok/no_data/error), data, s
 | search_hotels | Only synthetic-v1 rows; city, nightly cap, rating and tier; computes nights and total quote | 15 s | 1 | none |
 | validate_itinerary | Deterministic structure, schedule, travel-time, budget and trusted result provenance checks | 10 s | 1 | none |
 
-All outputs are limited to 64 KiB of serialized envelope JSON; oversized results return output_too_large instead of silently cutting evidence. HTTP bodies are bounded to one MiB while streaming. Inventory queries fetch at most 51 rows and return 50 with an explicit truncated flag. HTTP requests retry only transport failures, 429 and 5xx with exponential delays and Retry-After. Input/HTTP client errors are not retried. Read-only database/retrieval/validation tools have a single attempt.
+Except for the 128-KiB search_places contract below, outputs are limited to 64 KiB of serialized envelope JSON; oversized results return output_too_large instead of silently cutting evidence. HTTP bodies are bounded to one MiB while streaming. Inventory queries fetch at most 51 rows and return 50 with an explicit truncated flag. HTTP requests retry only transport failures, 429 and 5xx with exponential delays and Retry-After. Input/HTTP client errors are not retried. Read-only database/retrieval/validation tools have a single attempt.
 
 The caller receives timeout on deadline expiry. In-flight Python threads cannot be forcibly killed: a non-cooperative retrieval/model call may continue until it returns. Workers check the deadline before saving successful results; HTTP read deadlines and Postgres statement_timeout provide additional bounds. The executor has eight workers. This is not a process-level hard-kill sandbox.
 
@@ -70,3 +70,70 @@ python -m backend.tools.cli search_hotels --city Lisbon --check_in 2027-04-10 --
 Inventory queries need migrated/seeded local Postgres. Destination retrieval also needs the populated RAG corpus and cached embedding/reranker models. HTTP tools need network access at runtime; all unit tests use synthetic fixtures, respx and a live-socket guard. Nominatim additionally needs M4 configuration. validate_itinerary accepts --json with an input object or --itinerary with JSON and --budget; evidence must already exist in the server ledger.
 
 The cache/result migration is 20261102_agent_tools. The integration test creates an isolated temporary schema, tests cache expiry and result persistence, and removes that schema afterward. It does not migrate or seed the application's normal schema.
+
+## Structured places search
+
+`search_places` is a read-only inventory query with a schema-derived input and output.
+It is available for new_trip, edit_trip and question_about_trip, never chitchat.
+The existing agent executor emits ToolStart/ToolEnd with argument **field names only**,
+status and duration; values and retrieved descriptions are not included in the summary.
+
+Input:
+- `city`: exact configured city, also approved in config/places.yaml.
+- `interests`: configured interest tags from config/place_tags.yaml (default empty).
+- `categories`: nonempty unique subset of see, do, eat, drink, buy (default all five).
+- `neighborhood`: optional exact effective-neighborhood filter.
+- `max_results`: 1–40, default 25.
+- `exclude_place_ids`: previously seen IDs to exclude, default empty.
+- `include_unlocated`: false by default; true permits unlocated results. It never
+  enables sleep/other or out_of_area rows, which are always excluded.
+
+Each `data.places` row contains place_id, name, alt_name, category, neighborhood,
+interest_tags, tags_confidence, lat/lon, coord_quality, hours_text/hours_status,
+price (kind, currency, min, max, tier, raw_text, as_of_year), flags, url, description,
+source (title, url, revision_id, license, last_edit), score and retrieval_mode.
+Description is sanitized and capped at 300 characters. Embeddings, phone numbers and
+internal database fields are not returned. Text remains untrusted data inside the
+agent's DATA delimiters; sanitization is not immunity to natural-language injection.
+
+Successful results and explicit no_data (data=null) are persisted with their normal
+ToolResult ID, provenance and fetched_at. Read-only local search uses cache_hit=false;
+this does not claim the source page was freshly downloaded. Errors also receive IDs
+and are saved when the ledger is available; database failure may prevent persistence.
+Search has a 120-second timeout, one attempt and a 128-KiB envelope limit. Other tools
+retain their existing limits. SQL transactions are read-only with a statement timeout.
+
+Retrieval settings live under `search` in config/places.yaml: candidate_pool_size 80,
+rerank true, mmr_lambda 0.7, same_neighborhood_penalty 0.1 and same_category_penalty 0.1.
+SQL applies all hard filters before bounded vector/FTS rankings. Interests and configured
+keyword aliases form the full-text query; interests are relevance hints, not an exact
+all-tags filter. With no interests, the filtered city inventory is eligible, with ID
+ordering for tied full-text scores. Existing RRF fuses the rankings. The optional existing
+cross-encoder reranks at most 40 fused candidates; MMR then selects max_results.
+MMR uses min-max-normalized relevance and maximum pairwise redundancy: embedding cosine
+plus soft same-neighborhood/category penalties. Null neighborhoods receive no penalty.
+Ties resolve by ID. Output score is the RRF score or cross-encoder score before MMR;
+it is not a probability, and scores across retrieval modes are not comparable.
+
+Local model loading is cache-only. PUBLIC_DEMO skips embedding and reranker loading;
+unavailable embedding models also fall back to full-text and label rows `fts_only`.
+Without a cached reranker, hybrid results remain `hybrid`; successful reranking labels
+`hybrid+rerank`. FTS-only MMR can use stored embeddings without loading an embedding
+model; missing stored vectors contribute no cosine redundancy.
+
+These source prices are crowd-sourced observations, not synthetic hotel quotes or live
+booking offers. This change does not make search_places evidence acceptable as a quoted
+itinerary cost or geocode_place coordinate proof in the existing validator. Integrating
+structured places into itinerary construction is a separate step; do not bypass validation.
+
+```bash
+python -m backend.tools.cli search_places --json '{"city":"Lisbon","interests":["museum","food"],"max_results":25}'
+PUBLIC_DEMO=true python -m backend.tools.cli search_places --json '{"city":"Lisbon","categories":["see","eat"]}'
+python -m pytest -q tests/unit/test_search_places.py tests/contract/test_tool_schemas.py
+python -m pytest -q -m integration tests/integration/test_search_places_integration.py
+```
+
+The CLI needs the migrated places table, ingested approved-city data and the ToolResult
+ledger migration. Unit tests use synthetic rows and fake models. The integration test
+creates and drops a temporary schema with synthetic places and a persistent evidence
+ledger; it makes no HTTP requests or real model calls. No new migration is required.

@@ -16,9 +16,10 @@ class FakeReranker:
 
 
 class CrossEncoderReranker:
-    def __init__(self, model_name: str | None = None, model: Any | None = None):
+    def __init__(self, model_name: str | None = None, model: Any | None = None, *, local_files_only: bool = False):
         self.model_name = model_name or get_reranker_model_name()
         self.model = model
+        self.local_files_only = local_files_only
         self._model = None
 
     def _load_model(self) -> Any:
@@ -30,7 +31,7 @@ class CrossEncoderReranker:
         except ImportError as exc:  # pragma: no cover - dependency guard
             raise RuntimeError("sentence-transformers is not installed. Install requirements before using reranking.") from exc
         try:
-            self._model = CrossEncoder(self.model_name)
+            self._model = CrossEncoder(self.model_name, **({"local_files_only": True} if self.local_files_only else {}))
         except Exception as exc:  # pragma: no cover - offline/download guard
             raise RuntimeError(
                 "Reranker model download failed because the environment is offline or the network is unavailable. "

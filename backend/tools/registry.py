@@ -4,6 +4,7 @@ from backend.tools.runtime import Policy, ToolDefinition
 from backend.tools.validator import validate_itinerary
 
 REGISTRY = {definition.name: definition for definition in [
+    ToolDefinition("search_places", "Search diverse attributed places; source prices are not booking quotes. Never returns hotels or practical information.", models.PlacesInput, models.PlacesOutput, handlers.search_places, "Wikivoyage/structured-places", Policy(timeout_seconds=120, attempts=1, cache_ttl_seconds=0, max_output_bytes=131072), persist_errors=True),
     ToolDefinition("search_destinations", "Retrieve cited destination excerpts; no embeddings or coordinates.", models.DestinationInput, models.DestinationOutput, handlers.search_destinations, "local-rag", Policy(timeout_seconds=120, attempts=1, cache_ttl_seconds=0)),
     ToolDefinition("get_weather", "Forecast or explicitly labeled previous-year weather; never returns coordinates.", models.WeatherInput, models.WeatherOutput, handlers.get_weather, "Open-Meteo", Policy(timeout_seconds=30, cache_ttl_seconds=3600)),
     ToolDefinition("convert_currency", "Convert using Frankfurter reference rates; returns the actual rate date.", models.CurrencyInput, models.CurrencyOutput, handlers.convert_currency, "Frankfurter", Policy(cache_ttl_seconds=86400)),

@@ -8,10 +8,11 @@ from backend.rag.config import get_embedding_model_name
 class LocalEmbedder:
     """Thin wrapper around sentence-transformers with offline-safe behavior."""
 
-    def __init__(self, model_name: str | None = None, cache_dir: str | Path | None = None):
+    def __init__(self, model_name: str | None = None, cache_dir: str | Path | None = None, *, local_files_only: bool = False):
         self.model_name = model_name or get_embedding_model_name()
         self.cache_dir = str(cache_dir) if cache_dir is not None else None
         self._model = None
+        self.local_files_only = local_files_only
 
     def _load_model(self):
         try:
@@ -22,7 +23,7 @@ class LocalEmbedder:
             ) from exc
 
         try:
-            model = SentenceTransformer(self.model_name, cache_folder=self.cache_dir)
+            model = SentenceTransformer(self.model_name, cache_folder=self.cache_dir, **({"local_files_only": True} if self.local_files_only else {}))
         except Exception as exc:  # pragma: no cover - network/download guard
             raise RuntimeError(
                 "Model download failed because the environment is offline or the network is unavailable. "
