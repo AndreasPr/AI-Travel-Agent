@@ -107,3 +107,17 @@ Playwright flow passed (1 test, 7.38s); no real model was called. Python lint
 passed; pytest reported 444 passed, 42 deselected, 3 xfailed, 3 warnings in 58.90s.
 The existing Node 20 Docker build emitted dev-tool engine warnings; this task
 did not migrate the runtime. The build itself succeeded.
+
+## BusyBox follow-up — 2026-12-02
+
+The supplied hosted web scan reported three HIGH entries for CVE-2026-140044:
+BusyBox, busybox-binsh and ssl-client at 1.37.0-r30. The runtime upgrade list now
+includes busybox and busybox-binsh. An amd64 disposable-container check confirmed
+both upgrade to 1.37.0-r31 and their ssl_client companion upgrades automatically.
+Do not request `ssl-client` as a standalone apk package: that name was not found.
+
+The rebuilt local web image passed the strict Trivy gate with zero findings and
+zero exceptions. This is a dated scan result, not a guarantee about future feeds.
+Hosted CI must still verify its built artifact. No npm dependencies, thresholds,
+or exception entries changed. Lint passed; pytest reported 476 passed, 43 deselected,
+3 xfailed, 3 warnings in 26.21s. The web Docker build completed successfully.
