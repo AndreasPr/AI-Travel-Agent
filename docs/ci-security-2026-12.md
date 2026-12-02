@@ -84,3 +84,26 @@ python scripts/ci_security.py --scanner trivy --report /tmp/trivy-after.json
 
 pip-audit exits 1 when it reports advisories; run the gate afterward to evaluate
 approved exceptions. Keep scanner errors distinct from advisory results.
+
+## Web follow-up — 2026-12-02
+
+The refreshed npm audit found two affected transitive packages: cross-spawn
+(CRITICAL, GHSA-ghv9-86vm-4v8m) and minimatch (HIGH GHSA-cf2h-pxjq-68xw;
+MODERATE GHSA-c859-jr93-m5j4). The targeted changes are cross-spawn 7.0.6 to
+7.1.2 and the existing minimatch override 11.0.1 to 11.0.8. No other locked
+package versions changed. Before: one CRITICAL and one HIGH affected package.
+After: npm audit reports zero vulnerabilities.
+
+The supplied CI image report contained four HIGH OpenSSL entries at Alpine
+3.5.9-r0. Alpine now supplies 3.5.10-r0. The Dockerfile already upgrades these
+packages; CI now disables cache only for the web runner stage to recheck updates.
+The rebuilt local ARM64 image has zero HIGH/CRITICAL findings, no exceptions,
+and three UNKNOWN findings. UNKNOWN does not mean harmless. No new exception
+was added. Re-run hosted CI to verify its own architecture and current feed.
+
+Verification: npm ci succeeded in a clean exported checkout and Docker build;
+26 frontend tests, frontend lint and production build passed. The scripted
+Playwright flow passed (1 test, 7.38s); no real model was called. Python lint
+passed; pytest reported 444 passed, 42 deselected, 3 xfailed, 3 warnings in 58.90s.
+The existing Node 20 Docker build emitted dev-tool engine warnings; this task
+did not migrate the runtime. The build itself succeeded.
