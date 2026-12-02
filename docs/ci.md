@@ -108,3 +108,23 @@ Chromium crash log alone does not establish the original crash cause; verify the
 next hosted run. k6 must complete at least one successful SSE session, retain zero
 SSE errors, and exit successfully. An aborted or zero-sample run is marked failed
 in its JSON artifact, even if an empty error-rate metric displays zero.
+
+## Optional notebook audit
+
+`requirements-notebooks.txt` contains the optional interactive notebook stack,
+removed from the application requirements. No application Dockerfile installs it.
+Install it separately when working on notebooks. Shared runtime dependencies remain
+in `requirements.txt`; development tools may still need notebook format libraries.
+The `notebooks-audit` job resolves and audits this optional file and uploads its JSON
+report. Advisory findings are informational and do not block merging; scanner errors
+still fail the job. Its time budget is ten minutes. No `continue-on-error` is used.
+Application and development dependency audits remain strict, as do the HIGH/CRITICAL
+image gates and their package/version/advisory-scoped exceptions.
+
+## December 2026 security maintenance
+
+The missing Trivy `Title` fallback is `no details available`; findings still block
+unless the normal exact exception matches. `virtualenv` moved from 21.14.10 to
+21.14.13, the fixed version reported by pip-audit for PYSEC-2026-4402.
+The runtime apt upgrade includes zlib1g, openssl, libssl3t64 and libzstd1.
+See [December verification](ci-security-2026-12.md) for measured counts and limits.

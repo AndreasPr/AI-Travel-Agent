@@ -12,5 +12,5 @@ playwright==1.51.0
 types-PyYAML==6.0.12.20241230
 
 # Security floor for pre-commit's transitive environment manager.
-virtualenv==21.14.10
+virtualenv==21.14.13
 pip==26.2.1

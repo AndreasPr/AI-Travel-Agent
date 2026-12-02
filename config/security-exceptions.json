@@ -819,6 +819,78 @@
       "reason": "Vulnerable copy is vendored inside setuptools; upgrading standalone package does not replace it. Build-tool major migration deferred pending approval.",
       "reachability": "Package archive extraction in setuptools vendored tooling; no application endpoint invokes package extraction. Risk remains for malicious build/install inputs.",
       "review_date": "2026-12-19"
+    },
+    {
+      "package": "openssl",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-107494",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
+    },
+    {
+      "package": "openssl",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-124709",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
+    },
+    {
+      "package": "libssl3t64",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-107494",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
+    },
+    {
+      "package": "libssl3t64",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-124709",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
+    },
+    {
+      "package": "openssl-provider-legacy",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-107494",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
+    },
+    {
+      "package": "openssl-provider-legacy",
+      "version": "3.5.9-1~deb13u1",
+      "advisory": "CVE-2026-124709",
+      "scanners": [
+        "trivy"
+      ],
+      "severity": "HIGH",
+      "reason": "Debian candidate is installed after apt-get --only-upgrade; the 2026-12-01 Trivy Debian feed lists no fixed version for this OpenSSL QUIC advisory.",
+      "reachability": "No QUIC/HTTP3 implementation or configuration found in backend or pinned requirements. Current outbound clients use HTTP over TCP/TLS; OpenSSL remains used for TLS. Absence of direct QUIC usage is not proof of non-reachability.",
+      "review_date": "2026-12-15"
     }
   ]
 }
