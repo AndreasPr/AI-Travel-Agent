@@ -100,6 +100,8 @@ jobs:
           push: false
           build-args: NEXT_PUBLIC_API_URL=http://localhost:18100
           outputs: type=docker,dest=/tmp/${{ matrix.image }}.tar
+          # Recheck Alpine security updates instead of reusing the runtime apk layer.
+          no-cache-filters: ${{ matrix.image == 'web' && 'runner' || '' }}
           cache-from: type=gha,scope=ci-${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=ci-${{ matrix.image }}
       - uses: actions/upload-artifact@v4
