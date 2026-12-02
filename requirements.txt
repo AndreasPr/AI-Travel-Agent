@@ -23,7 +23,7 @@ jsonpointer==3.0.0
 jsonschema==4.23.0
 jsonschema-specifications==2024.10.1
 locket==1.0.0
-MarkupSafe==3.0.2
+MarkupSafe==3.0.3
 psycopg[binary]==3.2.1
 pgvector==0.3.6
 alembic==1.14.0
