@@ -84,6 +84,7 @@ class ToolDefinition:
     handler: object
     source: str
     policy: Policy
+    persist_errors: bool = False
 
     def schema(self):
         schema = {"name": self.name, "description": self.description,
@@ -192,9 +193,17 @@ class ToolRuntime:
         self.client.close()
 
     def _error(self, name, source, code, message, retryable=False):
-        return ToolResult(tool_result_id=str(uuid4()), tool=name, status="error",
+        result = ToolResult(tool_result_id=str(uuid4()), tool=name, status="error",
                           data=Failure(error=ToolError(code=code, message=message, retryable=retryable)),
                           source=source, fetched_at=utcnow(), cache_hit=False)
+        definition = self.definitions.get(name)
+        if definition is not None and definition.persist_errors:
+            try:
+                self.store.save_result(result)
+            except Exception:
+                # A failed ledger/database must not prevent a safe error response.
+                pass
+        return result
 
     def execute(self, name, arguments):
         if name not in self.definitions:

@@ -7,7 +7,7 @@ from backend.security.content import sanitize_text
 # Only typed result fields can contribute facts. Never use excerpts, titles or URLs.
 FACT_FIELDS = {'city', 'country', 'origin', 'destination', 'destination_city', 'origin_city', 'name',
                'display_name', 'date', 'flight_date', 'check_in', 'check_out', 'lat', 'lon',
-               'currency', 'from_currency', 'to_currency', 'amount', 'tier', 'rating'}
+               'place_id', 'neighborhood', 'currency', 'from_currency', 'to_currency', 'amount', 'tier', 'rating'}
 DEFAULTS = {'k': 5}
 
 
@@ -62,6 +62,8 @@ def authorize_arguments(name, arguments, request, results):
         if not origin or result['origin'] != origin.group(1):
             raise ValueError('Flight origin must be explicitly requested')
     facts = facts_from(results)
+    if name == 'search_places':
+        return authorize_places_arguments(arguments, request, facts)
     for key, value in result.items():
         if key == 'query' and name == 'search_destinations':
             # Queries are generated from trusted request context, never copied from a chunk.
@@ -98,3 +100,33 @@ def candidate_has_unknown_url(candidate, allowed):
     from backend.security.content import allow_urls
     encoded = json.dumps(candidate, ensure_ascii=False)
     return allow_urls(encoded, allowed) != encoded
+
+
+def authorize_places_arguments(arguments, request, facts):
+    from backend.tools.models import PlacesInput
+    from backend.rag.config import read_yaml, CONFIG_DIR
+    validated = PlacesInput.model_validate(arguments)
+    tags = read_yaml(CONFIG_DIR / 'place_tags.yaml')
+    def requested_tag(tag):
+        words = [tag, *tags['keywords'].get(tag, [])]
+        return any(re.search(r'(?<!\w)' + re.escape(word) + r's?(?!\w)', request, re.I) for word in words)
+    if not (contains(request, validated.city) or validated.city in facts):
+        raise ValueError('Place city lacks trusted provenance')
+    if any(not requested_tag(tag) for tag in validated.interests):
+        raise ValueError('Place interests lack trusted provenance')
+    if validated.neighborhood and not (contains(request, validated.neighborhood) or validated.neighborhood in facts):
+        raise ValueError('Neighborhood lacks trusted provenance')
+    if any(value not in facts for value in validated.exclude_place_ids):
+        raise ValueError('Excluded IDs must come from earlier typed results')
+    if validated.max_results != 25 and not contains(request, validated.max_results):
+        raise ValueError('Result limit lacks trusted provenance')
+    if validated.include_unlocated and not re.search(r'\bunlocated\b|without coordinates', request, re.I):
+        raise ValueError('Unlocated results must be explicitly requested')
+    if set(validated.categories) != {'see', 'do', 'eat', 'drink', 'buy'}:
+        for category in validated.categories:
+            category_tags = tags['categories'].get(category, [])
+            if category == 'see':
+                category_tags = list(set(tags['keywords']) - {tag for values in tags['categories'].values() for tag in values})
+            if not contains(request, category) and not any(requested_tag(tag) for tag in category_tags):
+                raise ValueError('Categories lack trusted provenance')
+    return dict(arguments)

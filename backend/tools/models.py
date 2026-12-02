@@ -263,3 +263,85 @@ class ValidateOutput(Contract):
     total_cost: Decimal | None
     currency: str | None
     issues: list[Issue]
+
+
+def _place_choices():
+    from backend.rag.config import read_yaml, read_city_country_map, CONFIG_DIR
+    approved = read_yaml(CONFIG_DIR / 'places.yaml')['approved_cities']
+    tags = read_yaml(CONFIG_DIR / 'place_tags.yaml')
+    interests = set(tags['keywords']) | {tag for group in tags['categories'].values() for tag in group}
+    return sorted(set(approved) & set(read_city_country_map())), sorted(interests)
+
+
+_PLACE_CITIES, _PLACE_INTERESTS = _place_choices()
+PlaceCategory = Literal['see', 'do', 'eat', 'drink', 'buy']
+
+
+def _default_place_categories() -> list[PlaceCategory]:
+    return ['see', 'do', 'eat', 'drink', 'buy']
+
+
+class PlacesInput(Contract):
+    city: str = Field(min_length=1, max_length=200, json_schema_extra={'enum': _PLACE_CITIES})
+    interests: list[str] = Field(default_factory=list, max_length=40,
+                                json_schema_extra={'items': {'type': 'string', 'enum': _PLACE_INTERESTS}})
+    categories: list[PlaceCategory] = Field(default_factory=_default_place_categories, min_length=1, max_length=5)
+    neighborhood: str | None = Field(default=None, min_length=1, max_length=200)
+    max_results: int = Field(default=25, ge=1, le=40)
+    exclude_place_ids: list[str] = Field(default_factory=list, max_length=200)
+    include_unlocated: bool = False
+
+    @model_validator(mode='after')
+    def configured_values(self):
+        cities, interests = _place_choices()
+        if self.city not in cities or not set(self.interests) <= set(interests):
+            raise ValueError('City or interests are not configured and approved')
+        if len(set(self.categories)) != len(self.categories):
+            raise ValueError('Categories must be unique')
+        if any(not 1 <= len(value) <= 128 for value in self.exclude_place_ids):
+            raise ValueError('Invalid excluded place ID')
+        return self
+
+
+class PlacePrice(Contract):
+    kind: Literal['unknown', 'free', 'listed', 'range', 'tier_only']
+    currency: str | None
+    min: Decimal | None
+    max: Decimal | None
+    tier: str | None
+    raw_text: str | None
+    as_of_year: int | None
+
+
+class PlaceSource(Contract):
+    title: str
+    url: str | None
+    revision_id: str
+    license: str
+    last_edit: str | None
+
+
+class PlaceRow(Contract):
+    place_id: str
+    name: str
+    alt_name: str | None
+    category: PlaceCategory
+    neighborhood: str | None
+    interest_tags: list[str]
+    tags_confidence: str
+    lat: float | None = Field(ge=-90, le=90)
+    lon: float | None = Field(ge=-180, le=180)
+    coord_quality: Literal['listed', 'wikidata', 'geocoded', 'none']
+    hours_text: str | None
+    hours_status: str
+    price: PlacePrice
+    flags: list[str]
+    url: str | None
+    description: str = Field(max_length=300)
+    source: PlaceSource
+    score: float
+    retrieval_mode: Literal['hybrid', 'hybrid+rerank', 'fts_only']
+
+
+class PlacesOutput(Contract):
+    places: list[PlaceRow] = Field(max_length=40)

@@ -6,3 +6,10 @@ embedding_batch_size: 32
 maxlag:
   wikivoyage: 5
   wikidata: 30
+
+search:
+  candidate_pool_size: 80
+  rerank: true
+  mmr_lambda: 0.7
+  same_neighborhood_penalty: 0.1
+  same_category_penalty: 0.1

@@ -172,3 +172,10 @@ def search_hotels(request, ctx):
         hotels = [HotelQuote(id=row.id, name=row.name, city=row.city, district=row.district, tier=row.tier, price_per_night=row.price_per_night,
                              total_price=row.price_per_night * nights, nights=nights, rating=row.rating, currency=row.currency, source=row.source) for row in rows[:50]]
         return HotelsOutput(hotels=hotels, check_in=request.check_in, check_out=request.check_out, truncated=len(rows) > 50)
+
+
+def search_places(request, ctx):
+    from backend.places.search import search_places as retrieve
+    from backend.tools.models import PlacesOutput
+    rows = retrieve(request, ctx)
+    return PlacesOutput(places=rows) if rows else None
