@@ -37,7 +37,7 @@ def ingest(city, client, embedder, connection, settings, tag_config, *, allow_de
         reason = str(exc)
     kept = {}
     for row in rows:
-        resolve(row, bounds, coordinates, client.geocode, centers)
+        resolve(row, bounds, coordinates, client.geocode, centers, wikidata_read_ids=set(ids) - pending)
         if row['wikidata_id'] in pending and row['coord_quality'] == 'none':
             row['flags'].append('wikidata_deferred')
         if row['id'] in kept:
@@ -57,9 +57,18 @@ def report_for(rows, client, city, **extra):
     deferred = sum('wikidata_deferred' in row['flags'] for row in rows)
     observations = getattr(client, 'lag_observations', [])
     maximum = max((row['lag'] for row in observations if row['lag'] is not None), default=None)
+    def coverage(items):
+        count = sum(valid((row['lat'], row['lon']), (-90, 90, -180, 180)) for row in items)
+        return dict(places=len(items), with_coordinates=count, coverage=count / len(items) if items else None)
+    per_category = {category: coverage([row for row in rows if row['category'] == category])
+                    for category in sorted({row['category'] for row in rows})}
+    plannable = coverage([row for row in rows if row['category'] in {'see', 'do', 'eat', 'drink', 'buy'}])
     return dict(city=city, places_kept=total, complete=not deferred, deferred_places=deferred,
         coordinate_coverage_final=not deferred, max_observed_lag=maximum, lag_observations=observations, **extra,
         categories=dict(Counter(row['category'] for row in rows)),
+        category_coordinate_coverage=per_category, plannable_coverage=plannable['coverage'],
+        plannable_places=plannable['places'], plannable_with_coordinates=plannable['with_coordinates'],
+        places_with_neighborhood=sum(bool(row['neighborhood_effective']) for row in rows),
         coord_quality={quality: share(lambda row, quality=quality: row['coord_quality'] == quality) for quality in ('listed', 'wikidata', 'geocoded', 'none')},
         parsed_price=share(lambda row: row['price_kind'] in {'free', 'listed', 'range'}),
         parsed_hours=share(lambda row: row['hours_status'] == 'parsed'),
@@ -108,7 +117,7 @@ def enrich_rows(rows, city, client):
     for row in targets:
         if row['wikidata_id'] in pending:
             continue
-        resolve(row, bounds, coordinates, client.geocode, centers)
+        resolve(row, bounds, coordinates, client.geocode, centers, wikidata_read_ids=set(ids) - pending)
         # A successful entity read with no usable P625 is resolved absence, not deferral.
         row['flags'] = [flag for flag in row['flags'] if flag != 'wikidata_deferred']
         changed.append(row)

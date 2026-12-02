@@ -16,7 +16,7 @@ def valid(point, bounds):
     return math.isfinite(lat) and math.isfinite(lon) and (lat, lon) != (0, 0) and bounds[0] <= lat <= bounds[1] and bounds[2] <= lon <= bounds[3]
 
 
-def resolve(row, bounds, wikidata, geocode, centers):
+def resolve(row, bounds, wikidata, geocode, centers, *, wikidata_read_ids=()):
     listed = row['lat'] is not None and row['lon'] is not None
     point = (row['lat'], row['lon']) if listed else None
     source = 'wikivoyage' if listed else None
@@ -30,10 +30,16 @@ def resolve(row, bounds, wikidata, geocode, centers):
         if point is not None and not valid(point, bounds):
             row['flags'].append('out_of_area')
             point = None
-    # Never geocode a listing with a Wikidata ID or any listed coordinate.
-    if point is None and row['wikidata_id'] is None and row['lat'] is None and row['lon'] is None:
+    # Only confirmed reads may unlock the fallback for Wikidata-linked places.
+    can_geocode = (row['wikidata_id'] in wikidata_read_ids if row['wikidata_id']
+                   else row['lat'] is None and row['lon'] is None)
+    if point is None and can_geocode:
         query = ', '.join(v for v in (row['name'], row['address'], row['city']) if v)
-        for candidate in geocode(query):
+        candidates = geocode(query)
+        short_query = ', '.join(v for v in (row['name'], row['city']) if v)
+        if not candidates and short_query != query:
+            candidates = geocode(short_query)
+        for candidate in candidates:
             try:
                 candidate_point = (float(candidate['lat']), float(candidate['lon']))
             except (KeyError, TypeError, ValueError):
@@ -47,7 +53,12 @@ def resolve(row, bounds, wikidata, geocode, centers):
     else:
         row.update(lat=point[0], lon=point[1], coord_source=source, coord_quality=quality)
         center = row['district_center']
-        if center and distance(point, center) > 1.5 and centers:
+        if not row['neighborhood_listed'] and row.get('source_title') == row['city'] and centers:
+            nearest = min(centers, key=lambda name: distance(point, centers[name]))
+            if distance(point, centers[nearest]) <= 2:
+                row['neighborhood_effective'] = nearest
+                row['flags'].append('neighborhood_inferred')
+        elif center and distance(point, center) > 1.5 and centers:
             nearest = min(centers, key=lambda name: distance(point, centers[name]))
             if nearest != row['neighborhood_listed'] and distance(point, centers[nearest]) < distance(point, center):
                 row['neighborhood_effective'] = nearest

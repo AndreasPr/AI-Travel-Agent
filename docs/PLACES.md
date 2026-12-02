@@ -51,7 +51,7 @@ without expiry. Do not run independent bulk geocoders in parallel against the sa
 The city bounding box is taken from a cached Nominatim city/municipality result for the
 selected city/country; missing bounds stop ingestion. Review this administrative box:
 metro-area attractions can fall outside it. Nominatim is otherwise used only for the
-currently selected city's listings lacking both any listed coordinate and a Wikidata ID.
+currently selected city's unresolved listings under the fallback rules below.
 
 ## Parsing rules
 
@@ -63,22 +63,35 @@ currently selected city's listings lacking both any listed coordinate and a Wiki
   and adds `dead_link`.
 - Missing fields remain null. An explicit empty content field remains empty and receives
   `no_description`. The page suffix supplies neighborhood_listed. Budget/Mid-range/Splurge
-  subsection headings supply price_tier for eat and sleep. Category is the template name.
+  subsection headings supply price_tier for eat and sleep. Specific templates retain their category.
+- Generic listing templates use a recognized type (see, do, eat, drink, buy, sleep).
+  Without a type, use the nearest enclosing heading matching one of these categories,
+  including an ancestor above a subsection. An explicit unrecognized type, or no matching
+  heading, becomes `other` with `practical_info`. Cope listings such as embassies or
+  transport desks are not automatically attractions. D2 search_places must exclude
+  `other` by default; that future search behavior is not implemented by this parser change.
 - The page's own geo center (mapframe only when no geo exists) is retained separately as district_center. It is
   never substituted for a place coordinate and must not be mapped as a place marker.
 
 ## Coordinates
 
 Prefer valid listed coordinates, then an Earth P625 coordinate from Wikidata (batched
-in groups of up to 50 IDs). Only listings without listed coordinates and without a
-Wikidata ID may use Nominatim name/address/city lookup. A Wikidata miss therefore stays
-unlocated; it does not trigger geocoding. Keep quality listed/wikidata/geocoded/none and
+in groups of up to 50 IDs). Places without listed coordinates or Wikidata IDs may use
+Nominatim. A Wikidata-linked place may also use it after a successful read supplies no
+usable P625, including a rejected out-of-box coordinate. Failed/deferred reads never
+unlock this fallback. First query name/address/city; if the response is empty, retry
+once with name/city (skip an identical query). Nonempty out-of-box results are rejected,
+not retried with a broader query. Both queries use the existing miss cache, serial
+one-second request interval and bounding-box check. Keep quality listed/wikidata/geocoded/none and
 source wikivoyage/wikidata/nominatim/null. Reject zero-zero, nonfinite and outside-box
 coordinates; flag out_of_area and leave unresolved coordinates null.
 
 If a valid place is farther than 1.5 km from its page center and nearer another fetched
 district center, change neighborhood_effective and flag neighborhood_corrected, retaining
-neighborhood_listed. This is approximate geography, not an authoritative district boundary.
+neighborhood_listed. On the main city page only, if neighborhood_listed is absent,
+infer neighborhood_effective from the nearest district center within 2 km and add
+`neighborhood_inferred`; otherwise leave it null. Never overwrite neighborhood_listed.
+This is approximate geography, not an authoritative district boundary.
 
 ## Price and hours contracts
 
@@ -193,8 +206,8 @@ make places-stats
 
 Enrichment requests only IDs attached to deferred places, preserves flags on service
 failure, and clears flags on successful entity lookup. A successful lookup with no usable
-P625 is a resolved absence: coordinates remain null, quality remains none, and no Nominatim
-request is made for that Wikidata ID. Thus `complete` means all deferred lookups finished,
+P625 unlocks the bounded Nominatim fallback described above. Unresolved misses remain null.
+Thus `complete` means all deferred lookups finished,
 not that every place has coordinates. After Wikidata processing, places still lacking both
 coordinates and a Wikidata ID use the usual cached Nominatim fallback. Repeating enrichment
 does not duplicate rows or retry already resolved Wikidata IDs. It re-embeds changed rows
@@ -204,3 +217,29 @@ Enrichment updates the same per-city report, retaining prior ingestion counts an
 observations. No database migration is needed for this mode: flags use the existing array.
 Reports and observed service host names remain in the ignored raw-cache directory; do not
 commit live service diagnostics. The fixture and its provenance remain unchanged.
+
+## Category coverage verification
+
+Reports contain category counts and `category_coordinate_coverage` with places,
+with_coordinates and coverage per category. `plannable_coverage` is the fraction
+with valid coordinates across see, do, eat, drink and buy only; sleep and other are
+excluded. Counts and denominator accompany the fraction; an empty denominator is null.
+`places_with_neighborhood` counts nonempty effective neighborhoods. Deferred runs
+still mark coverage provisional. Old saved reports acquire these fields after ingestion.
+
+Use your own operator User-Agents. Capture the database baseline before re-ingestion:
+
+```bash
+export PYTHONPATH=.
+python -m scripts.places_snapshot > /tmp/places-before.json
+make places-ingest CITY=Lisbon
+make places-stats
+python -m scripts.places_snapshot > /tmp/places-after.json
+```
+
+The snapshot is read-only and prints aggregates, not contact details or connection strings.
+Compare categories, plannable_coverage (and its denominator), coord_quality.geocoded,
+and places_with_neighborhood. Counts are measured results, not fixed expectations.
+Review newly inferred districts and geocoded places against source pages under M17.
+No new migration is required. Re-ingestion updates category, flags, search text and
+embeddings; enrichment alone does not reparse old categories.

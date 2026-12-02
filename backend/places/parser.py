@@ -9,7 +9,8 @@ from mwparserfromhell.nodes import Heading, Template, Text
 
 from backend.places.parsing import plain, price, hours
 
-CATEGORIES = {'see', 'do', 'eat', 'drink', 'buy', 'sleep', 'listing'}
+ACTIVITY_CATEGORIES = {'see', 'do', 'eat', 'drink', 'buy', 'sleep'}
+CATEGORIES = ACTIVITY_CATEGORIES | {'listing'}
 
 
 def place_id(city, neighborhood, name):
@@ -49,9 +50,12 @@ def parse_page(page, city, country, tag_config, *, year=None, stale_years=3):
     places, rejected = [], Counter()
     heading, previous = None, None
     parsed = 0
+    headings = []
     for node in code.nodes:
         if isinstance(node, Heading):
             heading, previous = plain(str(node.title)), None
+            headings = [(level, title) for level, title in headings if level < node.level]
+            headings.append((node.level, (heading or "").strip().casefold()))
         elif isinstance(node, Template):
             category = str(node.name).strip().casefold()
             if category == 'dead link' and previous is not None:
@@ -63,6 +67,10 @@ def parse_page(page, city, country, tag_config, *, year=None, stale_years=3):
                 continue
             parsed += 1
             fields = {str(p.name).strip().casefold(): str(p.value).strip() for p in node.params}
+            if category == 'listing':
+                declared = (plain(fields.get('type')) or '').strip().casefold()
+                category = (declared if declared in ACTIVITY_CATEGORIES else 'other') if declared else next(
+                    (title for _, title in reversed(headings) if title in ACTIVITY_CATEGORIES), 'other')
             name = plain(fields.get('name'))
             if not name:
                 rejected['missing_name'] += 1
@@ -72,7 +80,7 @@ def parse_page(page, city, country, tag_config, *, year=None, stale_years=3):
                        neighborhood_listed=neighborhood, neighborhood_effective=neighborhood,
                        district_center=center, category=category, name=name, coord_source=None, coord_quality='none',
                        source_title=page['title'], source_url=page['url'], source_revision_id=str(page['revision_id']),
-                       license='CC BY-SA 4.0', retrieved_at=page['retrieved_at'], flags=[])
+                       license='CC BY-SA 4.0', retrieved_at=page['retrieved_at'], flags=['practical_info'] if category == 'other' else [])
             for source, target in [('alt', 'alt_name'), ('address', 'address'), ('url', 'url'), ('phone', 'phone'),
                                    ('wikidata', 'wikidata_id'), ('lastedit', 'last_edit'), ('content', 'description'), ('hours', 'hours_text')]:
                 value = plain(fields.get(source))
