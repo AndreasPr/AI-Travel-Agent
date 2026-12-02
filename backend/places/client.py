@@ -141,8 +141,12 @@ class Client:
                 claims = entity.get('claims', {}).get('P625', [])
                 for claim in sorted(claims, key=lambda c: c.get('rank') != 'preferred'):
                     value = claim.get('mainsnak', {}).get('datavalue', {}).get('value', {})
-                    if claim.get('rank') != 'deprecated' and value.get('globe', '').endswith('/Q2'):
-                        result[key] = (value['latitude'], value['longitude'])
+                    if not isinstance(value, dict):
+                        continue
+                    point = (value.get('latitude'), value.get('longitude'))
+                    if (claim.get('rank') != 'deprecated' and str(value.get('globe', '')).endswith('/Q2')
+                            and all(type(number) in (int, float) and math.isfinite(number) for number in point)):
+                        result[key] = point
                         break
         return result
 

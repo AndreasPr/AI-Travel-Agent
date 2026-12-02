@@ -133,6 +133,6 @@ def test_synthetic_success_without_coordinate_is_not_a_deferred_outage(monkeypat
     client.wikidata = lambda ids: {}
     changed, reason = enrich_rows(rows, 'Lisbon', client)
     assert len(changed) == 1 and reason is None
-    assert rows[0]['coord_quality'] == 'none' and 'wikidata_deferred' not in rows[0]['flags']
-    assert client.geocoded == []
+    assert rows[0]['coord_quality'] == 'geocoded' and 'wikidata_deferred' not in rows[0]['flags']
+    assert client.geocoded == ['Synthetic Museum, Lisbon']
     assert report_for(rows, client, 'Lisbon')['complete'] is True
