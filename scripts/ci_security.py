@@ -15,7 +15,7 @@ def findings(scanner, report):
         if not isinstance(report.get('Results'), list):
             raise ValueError('Trivy report has no Results array')
         return [dict(package=normalize(v['PkgName']), version=v['InstalledVersion'], ids=[v['VulnerabilityID']],
-                     severity=v['Severity'], title=v['Title'])
+                     severity=v['Severity'], title=v.get('Title') or 'no details available')
                 for result in report['Results'] for v in result.get('Vulnerabilities', [])]
     if scanner == 'pip':
         if not isinstance(report.get('dependencies'), list):
