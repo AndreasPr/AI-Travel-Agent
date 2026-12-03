@@ -290,6 +290,9 @@ def test_synthetic_pipeline_chooses_lowest_full_stay_quote_once():
     hotels=[i for d in result.itinerary.days for i in d.items if i.category=='hotel']
     assert len(hotels)==1 and hotels[0].place=='Synthetic Stay 2' and hotels[0].cost==400
     assert hotels[0].coords is None and hotels[0].note=='Check-in: synthetic quote'
+    saved = a.store.load(result.trip_id)['itinerary']
+    assert saved == result.itinerary.model_dump(mode='json')
+    assert saved['days'][0]['items'][0]['coord_tool_result_id'] is None
     assert result.budget_met is None
 
 

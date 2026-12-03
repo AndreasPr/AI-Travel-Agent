@@ -344,7 +344,7 @@ class Agent:
         if state['itinerary'] is not None:
             for day in state['itinerary']['days']:
                 for item in day['items']:
-                    for key in item['tool_result_ids'] + ([item['coord_tool_result_id']] if item['coord_tool_result_id'] else []):
+                    for key in item['tool_result_ids'] + ([item['coord_tool_result_id']] if item.get('coord_tool_result_id') else []):
                         if key not in evidence and key in state['evidence']:
                             saved = await asyncio.to_thread(self.runtime.store.get_result, key)
                             if saved and saved['status'] == 'ok':
@@ -418,7 +418,7 @@ class Agent:
                         row_grounded = any(r.get('tool') == 'search_places' and any(p.get('place_id') == item.get('place_id') and p.get('name') == item['place'] and p.get('category') == item['category'] for p in (r.get('data') or {}).get('places', [])) for key, r in evidence.items() if key in item['tool_result_ids'])
                         if not row_grounded and re.search(r'(?i)([$€£]|\b(?:USD|EUR|GBP|price|costs?|available|availability|confirmed|booked|free)\b)', item['place'] + ' ' + item['category']):
                             issues.append(dict(name='unverified_claim', severity='error', message='Keep price and availability claims out of place/category fields'))
-                        if any(key not in known for key in item['tool_result_ids']) or (item['coord_tool_result_id'] and item['coord_tool_result_id'] not in known):
+                        if any(key not in known for key in item['tool_result_ids']) or (item.get('coord_tool_result_id') and item['coord_tool_result_id'] not in known):
                             issues.append(dict(name='untrusted_tool_result', severity='error', message='Result ID does not belong to this conversation'))
                 result = await execute('validate_itinerary', {'itinerary': candidate, 'budget': str(budget)})
                 if result['status'] != 'ok':

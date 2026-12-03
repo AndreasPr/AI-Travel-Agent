@@ -13,6 +13,7 @@ from backend.llm.validation import parse_json
 from backend.observability.telemetry import span
 from backend.rag.config import CONFIG_DIR, read_yaml
 from backend.security.arguments import authorize_arguments, request_facts
+from backend.tools.models import Itinerary
 
 GROUPS = {'museums': 'museum', 'food': 'food', 'nature': 'nature', 'history': 'history',
           'art': 'art', 'shopping': 'shopping', 'beaches': 'beach', 'nightlife': 'nightlife'}
@@ -211,6 +212,8 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
             chosen, source = await select(rows, groups, target, len(dates), generate, repair)
         with span('agent.pipeline.scheduled'):
             candidate, issues, anchors = schedule(chosen, dates, currency, hotel=hotel, seed=attempt)
+            # Persist the same defaults returned by the public response model.
+            candidate = Itinerary.model_validate(candidate).model_dump(mode='json')
         with span('agent.pipeline.verified'):
             result = await execute('validate_itinerary', {'itinerary': candidate, 'budget': str(budget), 'interests': groups})
             issues.extend(result['data']['issues'] if result['status'] == 'ok' else [dict(name='validation_unavailable', severity='error', message='Validation unavailable')])

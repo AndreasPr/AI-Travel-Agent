@@ -262,3 +262,34 @@ def test_preference_update_preserves_other_confirmed_preferences(store):
     run(agent, 'confirm preferences', state['id'])
     assert store.load(state['id'])['preferences']['interests'] == ['museums']
     assert store.load(state['id'])['preferences']['pace'] == 'relaxed'
+
+
+def test_edit_reloaded_synthetic_plan_with_missing_coordinate_reference(store):
+    """Older pipeline hotel/unlocated items omit optional coordinate fields."""
+    from backend.agent.loop import Agent
+    from backend.agent.scheduler import schedule
+    from test_plan_pipeline import synthetic_places, SyntheticRuntime, DATES, MESSAGE
+
+    runtime = SyntheticRuntime()
+    candidate, issues, _ = schedule(synthetic_places()[:18], DATES, 'USD', hotel={
+        'name': 'Synthetic sample hotel', 'total_price': '300', 'currency': 'USD', '_result_id': 'quote'})
+    assert not issues
+    assert 'coord_tool_result_id' not in candidate['days'][0]['items'][0]
+    state = store.create()
+    state.update(itinerary=candidate, budget='1500', trip_request=MESSAGE,
+                 evidence=['quote', 'synthetic-places'])
+    store.save(state, state['revision'])
+    # Use a fresh store/session rather than the response model with populated defaults.
+    reloaded = PostgresTripStore(store.engine)
+    before = reloaded.load(state['id'])['itinerary']
+    target = before['days'][1]['items'][-1]['id']
+    extract = Script([{'intent': 'edit_trip', 'day': 2}])
+    plan = Script([{'day': 2, 'operations': [{'op': 'remove_item', 'item_id': target}]}])
+    agent = Agent(store=reloaded, runtime=runtime, providers=lambda role: extract if role == 'extract' else plan)
+    response = run(agent, 'Make day 2 cheaper', state['id'])
+    assert response.itinerary is not None, response.model_dump()
+    assert not [issue for issue in response.issues if issue['severity'] == 'error']
+    after = PostgresTripStore(store.engine).load(state['id'])['itinerary']
+    assert len(after['days'][1]['items']) == len(before['days'][1]['items']) - 1
+    for index in (0, 2, 3, 4):
+        assert json.dumps(after['days'][index]) == json.dumps(before['days'][index])
