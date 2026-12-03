@@ -3,10 +3,11 @@ import re
 from datetime import date
 from decimal import Decimal
 
-import mwparserfromhell
-
 
 def plain(value):
+    # Wikitext ingestion needs this dependency; offline hours validation does not.
+    import mwparserfromhell
+
     if value is None:
         return None
     code = mwparserfromhell.parse(value)
