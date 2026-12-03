@@ -37,6 +37,7 @@ def synthetic_single_place_response():
                       {'places': [{'name': 'Castelo', 'chunk_id': 'synthetic-chunk'}]}])
     plan = Script([calls('search_destinations'), deepcopy(synthetic_plan())])
     agent = Agent(store=MemoryTripStore(), runtime=DestinationRuntime(), providers=lambda role: extract if role == 'extract' else plan)
+    agent.settings = {**agent.settings, 'legacy_planning': True}
     response = run(agent, 'Plan five days in Lisbon from 2027-04-10 through 2027-04-14 under 1500 USD with museums and food. Leave unknown activity costs unpriced.')
     # Setup failures must be errors, not expected failures hiding a broken scenario.
     assert response.itinerary is not None
@@ -49,20 +50,30 @@ def activities(response):
     return [item for day in response.itinerary.days for item in day.items if item.category.casefold() != 'hotel']
 
 
-@pytest.mark.xfail(strict=True, reason='fixed in D3')
-def test_five_day_trip_has_no_repeated_place(synthetic_single_place_response):
-    names = [item.place.strip().casefold() for item in activities(synthetic_single_place_response)]
+@pytest.fixture
+def synthetic_pipeline_response():
+    from test_plan_pipeline import synthetic_agent, MESSAGE
+    response = run(synthetic_agent(), MESSAGE)
+    assert response.itinerary is not None
+    return response
+
+
+def test_legacy_repeated_castelo_characterization(synthetic_single_place_response):
+    names = [i.place for i in activities(synthetic_single_place_response)]
+    assert names == ['Castelo'] * 9
+
+
+def test_five_day_trip_has_no_repeated_place(synthetic_pipeline_response):
+    names = [item.place.strip().casefold() for item in activities(synthetic_pipeline_response)]
     assert len(names) == len(set(names))
 
 
-@pytest.mark.xfail(strict=True, reason='fixed in D3')
-def test_distinct_interest_categories_are_covered(synthetic_single_place_response):
-    items = activities(synthetic_single_place_response)
-    museums = {item.place.casefold() for item in items if item.category == 'museum'}
-    food = {item.place.casefold() for item in items if item.category == 'food'}
+def test_distinct_interest_categories_are_covered(synthetic_pipeline_response):
+    items = activities(synthetic_pipeline_response)
+    museums = {item.place.casefold() for item in items if item.category == 'see'}
+    food = {item.place.casefold() for item in items if item.category == 'eat'}
     assert any(museum != meal for museum in museums for meal in food)
 
 
-@pytest.mark.xfail(strict=True, reason='fixed in D3')
-def test_activity_names_not_all_equal(synthetic_single_place_response):
-    assert len({item.place.strip().casefold() for item in activities(synthetic_single_place_response)}) > 1
+def test_activity_names_not_all_equal(synthetic_pipeline_response):
+    assert len({item.place.strip().casefold() for item in activities(synthetic_pipeline_response)}) > 1

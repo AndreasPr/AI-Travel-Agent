@@ -26,11 +26,18 @@
               "coords": "NoneType",
               "cost": "NoneType",
               "currency": "str",
+              "duration_assumed": "bool",
               "end": "str",
+              "flags": [],
+              "hours_status": "str",
               "id": "str",
+              "note": "NoneType",
               "place": "str",
+              "place_id": "NoneType",
               "start": "str",
               "tool_result_ids": [],
+              "travel_estimate": "NoneType",
+              "travel_minutes": "float",
               "travel_mode": "str"
             }
           ]
@@ -144,11 +151,18 @@
               "coords": "NoneType",
               "cost": "NoneType",
               "currency": "str",
+              "duration_assumed": "bool",
               "end": "str",
+              "flags": [],
+              "hours_status": "str",
               "id": "str",
+              "note": "NoneType",
               "place": "str",
+              "place_id": "NoneType",
               "start": "str",
               "tool_result_ids": [],
+              "travel_estimate": "NoneType",
+              "travel_minutes": "float",
               "travel_mode": "str"
             }
           ]
@@ -179,11 +193,18 @@
                   "coords": "NoneType",
                   "cost": "NoneType",
                   "currency": "str",
+                  "duration_assumed": "bool",
                   "end": "str",
+                  "flags": [],
+                  "hours_status": "str",
                   "id": "str",
+                  "note": "NoneType",
                   "place": "str",
+                  "place_id": "NoneType",
                   "start": "str",
                   "tool_result_ids": [],
+                  "travel_estimate": "NoneType",
+                  "travel_minutes": "float",
                   "travel_mode": "str"
                 }
               ]
@@ -215,11 +236,18 @@
               "coords": "NoneType",
               "cost": "NoneType",
               "currency": "str",
+              "duration_assumed": "bool",
               "end": "str",
+              "flags": [],
+              "hours_status": "str",
               "id": "str",
+              "note": "NoneType",
               "place": "str",
+              "place_id": "NoneType",
               "start": "str",
               "tool_result_ids": [],
+              "travel_estimate": "NoneType",
+              "travel_minutes": "float",
               "travel_mode": "str"
             }
           ]
@@ -252,11 +280,18 @@
                   "coords": "NoneType",
                   "cost": "NoneType",
                   "currency": "str",
+                  "duration_assumed": "bool",
                   "end": "str",
+                  "flags": [],
+                  "hours_status": "str",
                   "id": "str",
+                  "note": "NoneType",
                   "place": "str",
+                  "place_id": "NoneType",
                   "start": "str",
                   "tool_result_ids": [],
+                  "travel_estimate": "NoneType",
+                  "travel_minutes": "float",
                   "travel_mode": "str"
                 }
               ]

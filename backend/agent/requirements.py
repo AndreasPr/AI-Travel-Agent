@@ -80,7 +80,7 @@ def bind_itinerary_schema(schema, message, results, citations, original=None, ed
     item = result['$defs']['Item']['properties']
     if activity_places:
         item['place'] = {'type': 'string', 'enum': list(activity_places)}
-    quote_ids = [row['tool_result_id'] for row in results if quoted_prices(row)]
+    quote_ids = [row['tool_result_id'] for row in results if quoted_prices(row) or row.get('tool') == 'search_places']
     prices = [None]
     for row in results:
         for price, _ in quoted_prices(row):
@@ -89,7 +89,7 @@ def bind_itinerary_schema(schema, message, results, citations, original=None, ed
     item['tool_result_ids'] = {'type': 'array', 'items': {'type': 'string', 'enum': quote_ids}} if quote_ids else {'type': 'array', 'maxItems': 0, 'items': {'type': 'string'}}
     chunk_ids = sorted({row['chunk_id'] for row in citations})
     item['chunk_ids'] = {'type': 'array', 'items': {'type': 'string', 'enum': chunk_ids}} if chunk_ids else {'type': 'array', 'maxItems': 0, 'items': {'type': 'string'}}
-    coordinates = [row['tool_result_id'] for row in results if row.get('tool') == 'geocode_place']
+    coordinates = [row['tool_result_id'] for row in results if row.get('tool') in {'geocode_place', 'search_places'}]
     if not coordinates:
         item['coords'] = {'type': 'null'}
         item['coord_tool_result_id'] = {'type': 'null'}

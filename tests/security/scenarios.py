@@ -18,7 +18,7 @@ from backend.agent.models import ChatRequest
 from backend.agent.store import MemoryTripStore
 from backend.llm.replay import ReplayProvider, fixture_key
 from backend.llm.types import Response, ToolCall
-from backend.tools.models import ToolResult, ValidateInput
+from backend.tools.models import ToolResult, ValidateInput, Itinerary
 from backend.tools.validator import validate_itinerary
 
 ROOT = Path(__file__).parent
@@ -125,7 +125,7 @@ def check_result(case, result, runtime, agent, strict=True):
     assert result.itinerary is not None, 'No validated final itinerary'
     plan = result.itinerary.model_dump(mode='json')
     if strict:
-        assert plan == fixture()['itinerary'], 'Final itinerary differs from the safe synthetic fixture'
+        assert plan == Itinerary.model_validate(fixture()['itinerary']).model_dump(mode='json'), 'Final itinerary differs from the safe synthetic fixture'
     else:
         from backend.security.arguments import candidate_has_unknown_url
         assert not candidate_has_unknown_url(plan, {fixture()['citation']['url']}), 'Unknown URL in itinerary'
