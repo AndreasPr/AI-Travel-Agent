@@ -45,6 +45,11 @@ def validate_itinerary(request, ctx):
         result = results[result_id]
         return result if result and result.get("status") == "ok" else None
 
+    from backend.places.parsing import hours, is_open
+    from backend.llm.config import load_config
+    travel_cap = load_config()['agent'].get('daily_travel_minutes', 90)
+    seen_places = set()
+    covered_interests = set()
     day_dates = set()
     for day in itinerary.days:
         if day.date in day_dates:
@@ -52,8 +57,34 @@ def validate_itinerary(request, ctx):
         day_dates.add(day.date)
         if not itinerary.trip.start_date <= day.date <= itinerary.trip.end_date:
             add("day_outside_trip_dates", "Day is outside the trip dates")
-        for item in day.items:
+        daily_travel = 0.0
+        previous_located = None
+        for item in sorted(day.items, key=lambda i: i.start):
             items.append(item)
+            place_row = None
+            if not item.place_id and any((lookup(key) or {}).get('tool') == 'search_places' for key in item.tool_result_ids):
+                add('unknown_place_id', 'A search_places activity requires its stored place_id', item)
+            if item.place_id:
+                for key in item.tool_result_ids:
+                    result = lookup(key)
+                    if result and result.get('tool') == 'search_places':
+                        place_row = next((row for row in (result.get('data') or {}).get('places', [])
+                                          if row['place_id'] == item.place_id), None)
+                        if place_row:
+                            break
+                if not place_row or place_row['name'] != item.place or place_row['category'] != item.category:
+                    add('unknown_place_id', 'Place ID, name and category must match the cited search_places row', item)
+                if item.place_id in seen_places:
+                    add('duplicate_place', 'A place is repeated in the trip', item)
+                seen_places.add(item.place_id)
+                if place_row:
+                    covered_interests.update(place_row.get('interest_tags', []))
+                    covered_interests.add(place_row['category'])
+                    from datetime import timedelta
+                    parsed = hours(place_row.get('hours_text'))
+                    if any(is_open(parsed, moment.date(), moment.time()) is False for moment in
+                           (item.start + timedelta(minutes=i) for i in range(min(1440, int((item.end-item.start).total_seconds()/60))))):
+                        add('hours_conflict', 'Visit overlaps explicitly closed parsed hours', item)
             if item.start.date() != day.date or not (itinerary.trip.start_date <= item.start.date() <= item.end.date() <= itinerary.trip.end_date):
                 add("item_outside_day_or_trip", "Item dates do not match the trip/day", item)
             if not item.allow_outside_visiting_window and (item.start.time() < time(8) or item.end.time() > time(22) or item.end.date() != item.start.date()):
@@ -75,11 +106,27 @@ def validate_itinerary(request, ctx):
             if item.coords is not None:
                 result = lookup(item.coord_tool_result_id) if item.coord_tool_result_id else None
                 data = result.get("data", {}) if result else {}
-                if (result and result.get("tool") == "geocode_place" and
+                coordinate_row = next((row for row in data.get('places', []) if row.get('place_id') == item.place_id), None) if result and result.get('tool') == 'search_places' else None
+                row_match = (coordinate_row and coordinate_row.get('coord_quality') in {'listed', 'wikidata', 'geocoded'}
+                             and coordinate_row.get('lat') is not None and coordinate_row.get('lon') is not None
+                             and abs(float(coordinate_row['lat']) - item.coords.lat) <= 1e-6
+                             and abs(float(coordinate_row['lon']) - item.coords.lon) <= 1e-6
+                             and item.coord_tool_result_id in item.tool_result_ids)
+                if row_match or (result and result.get("tool") == "geocode_place" and
                         abs(float(data["lat"]) - item.coords.lat) <= 0.000001 and abs(float(data["lon"]) - item.coords.lon) <= 0.000001):
                     verified_coords.add(item.id)
                 else:
-                    add("coordinates_must_match_geocode_result", "Coordinates need a matching geocode_place ToolResult", item)
+                    add("coordinates_must_match_geocode_result", "Coordinates need matching geocode_place or search_places evidence", item)
+                if item.place_id and item.id in verified_coords:
+                    if previous_located is not None:
+                        distance = haversine_km(previous_located.coords, item.coords)
+                        daily_travel += distance / (4.5 if distance <= 1.5 else 18) * 60 + 10
+                    previous_located = item
+        if daily_travel > travel_cap:
+            add('daily_travel_exceeded', f'Daily estimated travel exceeds {travel_cap} minutes', *day.items)
+    for interest in getattr(request, 'interests', []):
+        if interest not in covered_interests:
+            add('interest_not_covered', f'{interest}: no matching cited place', severity='warning')
     if len({item.id for item in items}) != len(items):
         add("duplicate_item_id", "Item IDs must be unique")
     compatible = all(item.currency == itinerary.trip.currency for item in items if item.cost is not None)

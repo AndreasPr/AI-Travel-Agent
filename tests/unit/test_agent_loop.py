@@ -659,6 +659,7 @@ def test_activity_extraction_only_admits_names_present_in_cited_excerpt():
         day['items'][0].update(place='Synthetic Museum', chunk_ids=['synthetic-chunk'])
     plan = Script([calls('search_destinations'), candidate])
     agent = Agent(store=MemoryTripStore(), runtime=DestinationRuntime(), providers=lambda role: extract if role == 'extract' else plan)
+    agent.settings = {**agent.settings, 'legacy_planning': True}
     response = run(agent, 'Lisbon museums 2027-04-10 through 2027-04-12 under 1500 USD')
     assert response.itinerary is not None
     assert plan.calls[-1][1]['response_schema']['$defs']['Item']['properties']['place']['enum'] == ['Synthetic Museum']

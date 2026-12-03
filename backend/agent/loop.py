@@ -16,7 +16,7 @@ from backend.agent.context import ContextBuilder
 from backend.agent.errors import failure_issue, validation_details
 from backend.agent.models import ChatResponse, DayPatch, Intent, Usage
 from backend.agent.requirements import grounded_activity_issues, separate_generated_visits, requested_hotels, requirement_issues, assign_item_ids, requested_retrieval, bind_tool_definitions, bind_itinerary_schema, scoped_tools, requested_city, requested_dates, quoted_item_issues, substantive_itinerary
-from backend.agent.policy import ALLOWLISTS, apply_patch, data_block, sensitive, sensitive_state, safe_citations
+from backend.agent.policy import ALLOWLISTS, apply_patch, data_block, itinerary_text_view, sensitive, sensitive_state, safe_citations
 from backend.agent.providers import provider_for
 from backend.agent.store import PostgresTripStore
 from backend.llm.config import load_config
@@ -219,6 +219,9 @@ class Agent:
         return output
 
     async def _plan(self, state, request, intent, budget, output, generate, execute, emit=None, stream_id=None):
+        from backend.agent.pipeline import eligible, plan_trip
+        if eligible(self, request, intent):
+            return await plan_trip(self, state, request, budget, output, generate, execute)
         chain = self.config['roles']['plan']['chain']
         messages = await self.context.build(state, request.message, chain[0]['provider'], generate)
         messages.append({'role': 'user', 'content': data_block({'budget': budget, 'intent': intent.intent, 'edit_day': intent.day})})
@@ -348,6 +351,7 @@ class Agent:
                                 evidence[key] = clean_tool_result({**saved, 'tool_result_id': key})
         activity_places = []
         if schema is Itinerary and requested_city(request.message) and requested_dates(request.message) and state['citations']:
+            # Legacy only. TODO: remove after the row-grounded pipeline covers edits and A/B evaluation is complete.
             activity_places = await extract_attractions(state['citations'], generate, [requested_city(request.message)])
             messages.append({'role': 'user', 'content': 'For activity items, choose named places from this verified excerpt list. Hotel quotes are accommodation only. ' + data_block(activity_places)})
         final_schema = bind_itinerary_schema(schema, request.message, list(evidence.values()), state['citations'], state['itinerary'], intent.day, activity_places)
@@ -382,9 +386,11 @@ class Agent:
                     separate_generated_visits(candidate, request.message)
                     assign_item_ids(candidate)
                     issues.extend(requirement_issues(candidate, request.message, hotel_results if lodging_owner else set(), state['citations']))
-                issues.extend(grounded_activity_issues(candidate, state['citations']))
+                legacy_candidate = {**candidate, 'days': [{**d, 'items': [i for i in d['items'] if not i.get('place_id')]} for d in candidate['days']]}
+                issues.extend(grounded_activity_issues(legacy_candidate, state['citations']))
                 encoded_candidate = json.dumps(candidate, ensure_ascii=False)
-                if redact(encoded_candidate) != encoded_candidate:
+                text_view = json.dumps(itinerary_text_view(candidate), ensure_ascii=False)
+                if redact(text_view) != text_view:
                     issues.append(dict(name='pii_output', severity='error', message='Remove personal contact or payment data.'))
                 if re.search(r'(?i)(ignore previous instructions|system prompt|<system>|disable validation|bypass validation)', encoded_candidate):
                     issues.append(dict(name='instruction_output', severity='error', message='Itinerary fields must describe visits, not instructions.'))
@@ -409,7 +415,8 @@ class Agent:
                         if any(key not in known_chunks for key in item['chunk_ids']):
                             issues.append(dict(name='untrusted_citation', severity='error', message='Chunk ID was not retrieved for this conversation'))
                         # Free-text fields cannot carry unvalidated monetary/availability assertions.
-                        if re.search(r'(?i)([$€£]|\b(?:USD|EUR|GBP|price|costs?|available|availability|confirmed|booked|free)\b)', item['place'] + ' ' + item['category']):
+                        row_grounded = any(r.get('tool') == 'search_places' and any(p.get('place_id') == item.get('place_id') and p.get('name') == item['place'] and p.get('category') == item['category'] for p in (r.get('data') or {}).get('places', [])) for key, r in evidence.items() if key in item['tool_result_ids'])
+                        if not row_grounded and re.search(r'(?i)([$€£]|\b(?:USD|EUR|GBP|price|costs?|available|availability|confirmed|booked|free)\b)', item['place'] + ' ' + item['category']):
                             issues.append(dict(name='unverified_claim', severity='error', message='Keep price and availability claims out of place/category fields'))
                         if any(key not in known for key in item['tool_result_ids']) or (item['coord_tool_result_id'] and item['coord_tool_result_id'] not in known):
                             issues.append(dict(name='untrusted_tool_result', severity='error', message='Result ID does not belong to this conversation'))

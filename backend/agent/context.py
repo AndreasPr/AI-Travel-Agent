@@ -16,7 +16,7 @@ class Summary(Contract):
 def itinerary_summary(itinerary):
     if itinerary is None:
         return None
-    keys = {'id', 'start', 'end', 'place', 'category', 'cost', 'currency', 'tool_result_ids', 'chunk_ids', 'coords', 'coord_tool_result_id'}
+    keys = {'id', 'start', 'end', 'place', 'category', 'cost', 'currency', 'tool_result_ids', 'chunk_ids', 'coords', 'coord_tool_result_id', 'place_id', 'hours_status', 'duration_assumed', 'travel_minutes', 'flags', 'note'}
     return {'trip': itinerary['trip'], 'days': [
         {'date': day['date'], 'items': [{key: value for key, value in item.items() if key in keys} for item in day['items']]}
         for day in itinerary['days']]}

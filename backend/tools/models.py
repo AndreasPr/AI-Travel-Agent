@@ -211,6 +211,13 @@ class Trip(Contract):
 
 
 class Item(Contract):
+    place_id: str | None = None
+    duration_assumed: bool = False
+    hours_status: Literal["known", "unknown"] = "unknown"
+    flags: list[str] = Field(default_factory=list)
+    travel_minutes: float = Field(default=0.0, ge=0)
+    travel_estimate: Literal["estimated, not routed"] | None = None
+    note: str | None = None
     id: str
     start: datetime
     end: datetime
@@ -246,6 +253,7 @@ class Itinerary(Contract):
 
 
 class ValidateInput(Contract):
+    interests: list[str] = Field(default_factory=list, max_length=20)
     # Keep invalid itineraries parseable so the tool can return a named schema issue.
     itinerary: dict
     budget: Decimal = Field(ge=0)

@@ -137,13 +137,30 @@ def hours(raw):
 
 
 def is_open(parsed, day, local_time):
-    """Only fully parsed, non-seasonal schedules can establish a simple open result."""
-    if parsed['hours_status'] != 'parsed' or parsed['hours_json']['seasons']:
+    """Evaluate known intervals; absent days/seasons remain unconfirmed.
+
+    A date selects seasonal tables. Weekday strings retain the non-seasonal API.
+    Partial text only establishes the intervals actually parsed by ingestion.
+    """
+    schedule = parsed.get('hours_json')
+    if not schedule or parsed.get('hours_status') not in {'parsed', 'partial'}:
         return None
-    table = parsed['hours_json']['weekly']
-    if day not in table:
+    table = schedule.get('weekly', {})
+    if schedule.get('seasons'):
+        if not isinstance(day, date):
+            return None
+        matches = [season for season in schedule['seasons']
+                   if (season['month_start'] <= day.month <= season['month_end']
+                       if season['month_start'] <= season['month_end']
+                       else day.month >= season['month_start'] or day.month <= season['month_end'])]
+        if len(matches) != 1:
+            return None
+        table = matches[0]['weekly']
+    weekday = DAYS[day.weekday()] if isinstance(day, date) else day
+    if weekday not in table:
         return None
-    current = any(row['start'] <= local_time and (row['overnight'] or local_time < row['end']) for row in table[day])
-    previous = DAYS[(DAYS.index(day) - 1) % 7]
+    local_time = local_time.strftime('%H:%M') if hasattr(local_time, 'strftime') else local_time
+    current = any(row['start'] <= local_time and (row['overnight'] or local_time < row['end']) for row in table[weekday])
+    previous = DAYS[(DAYS.index(weekday) - 1) % 7]
     carry = any(row['overnight'] and local_time < row['end'] for row in table.get(previous, []))
     return current or carry

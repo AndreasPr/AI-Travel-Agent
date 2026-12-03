@@ -337,18 +337,63 @@
           "title": "Currency",
           "type": "string"
         },
+        "duration_assumed": {
+          "default": false,
+          "title": "Duration Assumed",
+          "type": "boolean"
+        },
         "end": {
           "format": "date-time",
           "title": "End",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "hours_status": {
+          "default": "unknown",
+          "enum": [
+            "known",
+            "unknown"
+          ],
+          "title": "Hours Status",
           "type": "string"
         },
         "id": {
           "title": "Id",
           "type": "string"
         },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
         "place": {
           "title": "Place",
           "type": "string"
+        },
+        "place_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Place Id"
         },
         "start": {
           "format": "date-time",
@@ -361,6 +406,25 @@
           },
           "title": "Tool Result Ids",
           "type": "array"
+        },
+        "travel_estimate": {
+          "anyOf": [
+            {
+              "const": "estimated, not routed",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Travel Estimate"
+        },
+        "travel_minutes": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Travel Minutes",
+          "type": "number"
         },
         "travel_mode": {
           "default": "walking",

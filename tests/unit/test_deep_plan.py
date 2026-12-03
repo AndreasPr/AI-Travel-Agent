@@ -117,6 +117,7 @@ def test_synthetic_day_worker_reuses_loop_and_enforces_assigned_day():
     value['days'] = value['days'][:1]
     script = AsyncScript([{'intent': 'new_trip', 'budget': 250}, {}, value])
     planner = DeepPlanAgent(Agent(store=MemoryTripStore(), runtime=SyntheticRuntime(), providers=lambda role: script))
+    planner.config['agent']['legacy_planning'] = True
     planner.turn_state = planner.store.create()
     async def noop(event):
         pass

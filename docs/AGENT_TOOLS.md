@@ -22,7 +22,7 @@ The caller receives timeout on deadline expiry. In-flight Python threads cannot 
 
 ## Weather and currency semantics
 
-Open-Meteo city geocoding is used internally to locate weather data; its coordinates are not returned to callers. Only geocode_place provides coordinates that the itinerary validator accepts. Explicit weather lat/lon inputs are not promoted to itinerary coordinate evidence. Weather dates use UTC. Requests crossing the forecast boundary split into forecast/archive groups. Each output day has both the requested date and basis_date. February 29 maps to February 28 in a non-leap baseline year. Past dates use actual archived dates and the historical label. Unavailable baseline dates (including dates still in the future), missing city matches and missing daily series yield no_data. A five-day archive freshness margin is used conservatively.
+Open-Meteo city geocoding is used internally to locate weather data; its coordinates are not returned to callers. The validator accepts geocode_place coordinates and matching attributed search_places coordinates. Explicit weather lat/lon inputs are not promoted to itinerary coordinate evidence. Weather dates use UTC. Requests crossing the forecast boundary split into forecast/archive groups. Each output day has both the requested date and basis_date. February 29 maps to February 28 in a non-leap baseline year. Past dates use actual archived dates and the historical label. Unavailable baseline dates (including dates still in the future), missing city matches and missing daily series yield no_data. A five-day archive freshness margin is used conservatively.
 
 Typical means one previous year's observations, not a multi-year climate average or a prediction. Weather output includes Open-Meteo/GeoNames attribution. Use the public Open-Meteo service for this non-commercial demo under its free-use terms.
 
@@ -122,9 +122,9 @@ Without a cached reranker, hybrid results remain `hybrid`; successful reranking 
 model; missing stored vectors contribute no cosine redundancy.
 
 These source prices are crowd-sourced observations, not synthetic hotel quotes or live
-booking offers. This change does not make search_places evidence acceptable as a quoted
-itinerary cost or geocode_place coordinate proof in the existing validator. Integrating
-structured places into itinerary construction is a separate step; do not bypass validation.
+booking offers. They do not establish itinerary costs. The row-grounded pipeline may use
+matching search_places coordinates, checked against the stored place ID and result ID;
+it never promotes source prices to quotes.
 
 ```bash
 python -m backend.tools.cli search_places --json '{"city":"Lisbon","interests":["museum","food"],"max_results":25}'
@@ -137,3 +137,12 @@ The CLI needs the migrated places table, ingested approved-city data and the Too
 ledger migration. Unit tests use synthetic rows and fake models. The integration test
 creates and drops a temporary schema with synthetic places and a persistent evidence
 ledger; it makes no HTTP requests or real model calls. No new migration is required.
+
+### Row-grounded itinerary validation
+
+The new-trip pipeline uses `search_places` result IDs for activity identity and
+coordinates. The validator requires the same `place_id`, exact name/category,
+and matching coordinates within `1e-6`; the existing `geocode_place` evidence
+path remains supported. Source prices remain descriptive: activity `cost` is
+null. Optional validator `interests` produce coverage warnings. See
+[PLAN_PIPELINE.md](PLAN_PIPELINE.md) for scheduling, repairs and legacy A/B mode.

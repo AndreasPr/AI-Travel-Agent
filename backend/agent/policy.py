@@ -29,6 +29,18 @@ def safe_citations(chunks):
     return [chunk for chunk in chunks if not sensitive(json.dumps(chunk, default=str))]
 
 
+def itinerary_text_view(itinerary):
+    """Mask only validated numeric coordinates before scanning serialized free text."""
+    result = deepcopy(itinerary)
+    if isinstance(result, dict):
+        for day in result.get('days', []):
+            for item in day.get('items', []):
+                coords = item.get('coords')
+                if isinstance(coords, dict) and all(isinstance(coords.get(k), (int, float)) and abs(coords[k]) <= bound for k, bound in [('lat', 90), ('lon', 180)]):
+                    item['coords'] = '[typed coordinates]'
+    return result
+
+
 def sensitive_state(state, *, diagnostics=False):
     """Scan content while excluding canonical internal UUID fields, not free text."""
     from uuid import UUID
@@ -55,8 +67,10 @@ def sensitive_state(state, *, diagnostics=False):
                 if item.get('coord_tool_result_id') in trusted:
                     item['coord_tool_result_id'] = '[internal UUID]'
 
+    checked['itinerary'] = itinerary_text_view(checked.get('itinerary'))
     scrub_references(checked.get('itinerary'))
     for version in checked.get('versions', []):
+        version['itinerary'] = itinerary_text_view(version.get('itinerary'))
         scrub_references(version.get('itinerary'))
     if diagnostics:
         # Only fixed component names may enter logs; never include keys or values
