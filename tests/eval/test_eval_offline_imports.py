@@ -14,10 +14,15 @@ class NoLiveDependencies(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
         if fullname.split('.')[0] in {
             'jsonschema', 'httpx', 'google', 'anthropic', 'boto3', 'psycopg',
-            'pgvector', 'sqlalchemy', 'torch', 'sentence_transformers',
+            'pgvector', 'sqlalchemy', 'torch', 'sentence_transformers', 'mwparserfromhell',
         }:
             raise ModuleNotFoundError('Offline evaluation imported live dependency: ' + fullname)
 sys.meta_path.insert(0, NoLiveDependencies())
+from datetime import date
+from backend.places.parsing import hours, is_open
+assert is_open(hours('Nov-Feb daily 10:00-18:00'), date(2027, 1, 10), '11:00') is True
+assert is_open(hours('Mon-Fri 09:00-18:00'), date(2027, 4, 10), '10:00') is None
+assert 'mwparserfromhell' not in sys.modules
 import eval.run
 import eval.report
 from eval.gate import snapshot, gate
