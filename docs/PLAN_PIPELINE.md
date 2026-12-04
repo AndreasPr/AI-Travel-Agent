@@ -6,7 +6,7 @@ selects the previous excerpt/extraction path for A/B comparisons. Unsupported
 cities, requests without dates, questions and edits retain the existing loop.
 
 The pipeline derives interest groups from the configured tags and confirmed
-preferences. It retrieves `search_places` evidence separately per group, merges
+preferences. It retrieves independent `search_places` evidence concurrently per group, merges
 unique place IDs/names, and keeps at most 40 candidates. Sparse results produce
 an explicit count instead of repeated visits. The normal runtime supplies tool
 start/end events and stores the evidence. Stages have observability spans:
@@ -76,3 +76,44 @@ centroid anchors. Inspect place IDs, evidence IDs, unique activity names, day
 counts and unknown activity costs. Hotel coordinates must remain absent. Repeat
 with `legacy_planning: true` only for deliberate A/B testing, then restore false.
 Live model quality and corpus sufficiency must be measured separately.
+
+## Plan-quality constraints
+
+Geographic clustering uses non-eat stops only. Lunch is allocated to every day
+before optional dinners, from unused restaurants near the preliminary midday
+position. Dinner uses the last sight as its reference on evening days, except
+departure. Within 1.5 km, selected restaurants are preferred, then proximity and
+retrieval rank. When none is nearby, the nearest available restaurant is marked
+`meal_far`; unknown locations retain `approximate_location`. Opening hours and
+remaining time still determine whether a meal can actually be scheduled.
+
+`day_without_meal` is an error. Requested interests must occur every day on trips
+up to five days; longer trips require coverage on at least half the days. A first
+verification repair changes the scheduling seed without another selection call;
+the next repair reselects. Unresolved constraints remain errors, never warnings.
+
+Selected non-eat aliases within 150 metres collapse when accent-normalized names
+share a token of at least five letters or contain one another. A shared available
+Wikidata ID also establishes a complex. D2 does not expose Wikidata IDs, so the
+normal tool path uses names and distance. Higher retrieval score wins; trace
+`dropped_aliases` records both aliases. Restaurants are exempt. Generic shared
+name tokens can still cause false positives; review the trace.
+
+Unknown-hours category and meal windows live in `config/places.yaml`. Missing
+weekdays use the same defaults. Non-meal visits cannot end after 18:30 while
+dinner remains pending. These defaults are scheduling assumptions, not confirmed
+opening hours.
+
+Trace and diff `duration_ms` contain cumulative elapsed milliseconds for
+`candidates`, `selection`, `scheduling`, and `verification`, including repairs.
+Concurrent retrieval duration is wall-clock elapsed time, not the sum of calls.
+The cross-encoder is lazily cached per instance; the places service shares its
+instance under its existing model lock. Lightweight hosted mode remains FTS-only
+and does not load a cross-encoder. A slow live call cannot be attributed to loading
+from tool duration alone; compare traces and profile the deployment separately.
+
+Run the synthetic regressions with:
+
+```bash
+python -m pytest -q tests/unit/test_plan_quality.py tests/unit/test_plan_pipeline.py
+```
