@@ -15,12 +15,33 @@ def haversine_km(a, b):
     return 6371.0088 * 2 * math.asin(min(1, math.sqrt(max(0, term))))
 
 
-def quoted_prices(result):
+def quoted_prices(result, item=None, evidence=()):
     data = result.get("data") or {}
     if result.get("tool") == "search_flights":
         return [(Decimal(str(row["price"])), row["currency"]) for row in data.get("outbound", []) + data.get("inbound", [])]
     if result.get("tool") == "search_hotels":
         return [(Decimal(str(row[key])), row["currency"]) for row in data.get("hotels", []) for key in ("price_per_night", "total_price")]
+    if result.get('tool') == 'search_places' and item is not None:
+        from backend.agent.pricing import listed_bounds
+        row = next((r for r in data.get('places', []) if r['place_id'] == item.place_id), None)
+        bounds = listed_bounds(row, item.currency) if row else None
+        if not bounds:
+            return []
+        low, high, source, basis = bounds
+        if item.cost_basis != basis or item.cost_max is None:
+            return []
+        converted = []
+        for value, expected in [(low, item.cost), (high, item.cost_max)]:
+            receipt = next((r for r in evidence if r and r.get('tool') == 'convert_currency'
+                            and r.get('data', {}).get('from_currency') == source
+                            and r['data'].get('to_currency') == item.currency
+                            and abs(Decimal(str(r['data']['amount']))-value*item.cost_travelers) <= Decimal('0.01')
+                            and abs(Decimal(str(r['data']['converted_amount']))-expected) <= Decimal('0.01')
+                            and abs(Decimal(str(r['data']['rate']))*Decimal(str(r['data']['amount']))-expected) <= Decimal('0.01')), None)
+            if receipt is None:
+                return []
+            converted.append((Decimal(str(receipt['data']['converted_amount'])), item.currency))
+        return converted
     return []
 
 
@@ -89,6 +110,8 @@ def validate_itinerary(request, ctx):
                 add("item_outside_day_or_trip", "Item dates do not match the trip/day", item)
             if not item.allow_outside_visiting_window and (item.start.time() < time(8) or item.end.time() > time(22) or item.end.date() != item.start.date()):
                 add("outside_visiting_window", "Item is outside 08:00–22:00 without an exception", item)
+            if item.cost_basis in {'listed', 'free_listed'} and not item.place_id:
+                add('price_must_match_tool_result', 'Listed costs require a place ID and conversion evidence', item)
             if item.cost is not None:
                 if not item.tool_result_ids:
                     add("missing_tool_result_id", "Priced item must reference a ToolResult", item)
@@ -97,7 +120,8 @@ def validate_itinerary(request, ctx):
                     if not any(evidence):
                         add("missing_tool_result_id", "No successful stored ToolResult exists for the supplied IDs", item)
                     elif not any(abs(amount - item.cost) <= Decimal("0.01") and currency == item.currency
-                                 for result in evidence if result for amount, currency in quoted_prices(result)):
+                                 for result in evidence if result and (not item.place_id or result.get('tool') == 'search_places')
+                                 for amount, currency in quoted_prices(result, item, evidence)):
                         add("price_must_match_tool_result", "Cost/currency does not match a quoted value within 0.01", item)
                 if item.currency != itinerary.trip.currency:
                     add("currency_mismatch", "Budget requires costs in the trip currency; conversion must be explicit", item)
@@ -112,11 +136,15 @@ def validate_itinerary(request, ctx):
                              and abs(float(coordinate_row['lat']) - item.coords.lat) <= 1e-6
                              and abs(float(coordinate_row['lon']) - item.coords.lon) <= 1e-6
                              and item.coord_tool_result_id in item.tool_result_ids)
-                if row_match or (result and result.get("tool") == "geocode_place" and
+                hotel_match = result and result.get('tool') == 'search_hotels' and item.category == 'hotel' and item.coord_tool_result_id in item.tool_result_ids and any(
+                    row.get('name') == item.place and row.get('latitude') is not None and row.get('longitude') is not None
+                    and abs(float(row['latitude'])-item.coords.lat) <= 1e-6 and abs(float(row['longitude'])-item.coords.lon) <= 1e-6
+                    for row in data.get('hotels', []))
+                if hotel_match or row_match or (result and result.get("tool") == "geocode_place" and
                         abs(float(data["lat"]) - item.coords.lat) <= 0.000001 and abs(float(data["lon"]) - item.coords.lon) <= 0.000001):
                     verified_coords.add(item.id)
                 else:
-                    add("coordinates_must_match_geocode_result", "Coordinates need matching geocode_place or search_places evidence", item)
+                    add("coordinates_must_match_geocode_result", "Coordinates need matching geocode_place, search_places or synthetic hotel evidence", item)
                 if item.place_id and item.id in verified_coords:
                     if previous_located is not None:
                         distance = haversine_km(previous_located.coords, item.coords)

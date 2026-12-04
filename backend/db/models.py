@@ -115,6 +115,9 @@ class Flight(Base):
 
 
 class Hotel(Base):
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    neighborhood = Column(String(255), nullable=True)
     __tablename__ = "hotels"
     __table_args__ = (UniqueConstraint("source", "name", "city", "country", name="uq_hotels_inventory_key"),)
     district = Column(String(255), nullable=True)

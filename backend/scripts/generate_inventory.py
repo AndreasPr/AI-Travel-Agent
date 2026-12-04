@@ -6,6 +6,8 @@ import argparse
 import json
 import math
 import random
+from statistics import median
+from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -40,7 +42,7 @@ def season_for(day: date, config: dict) -> tuple[str, float]:
     raise ValueError(f"No synthetic season configured for month {day.month}")
 
 
-def generate_inventory(seed: int | None = None, config_dir: Path = ROOT / "config") -> dict[str, list[dict]]:
+def generate_inventory(seed: int | None = None, config_dir: Path = ROOT / "config", *, located_places=()) -> dict[str, list[dict]]:
     config = read_config("inventory.yaml", config_dir)
     mapping = read_config("airports.yaml", config_dir)
     cities = sorted(read_config("cities.yaml", config_dir)["cities"], key=lambda city: city["name"])
@@ -82,6 +84,7 @@ def generate_inventory(seed: int | None = None, config_dir: Path = ROOT / "confi
                     "duration_minutes": minutes, "is_nonstop": nonstop, "price": money(fare),
                     "currency": "USD", "source": SOURCE,
                 })
+    centers, extents = neighborhood_centers(located_places)
     hotels = []
     adjectives = ["Amber", "Azure", "Coral", "Ivory"]
     nouns = ["Lantern", "Orchard", "Pebble"]
@@ -92,14 +95,49 @@ def generate_inventory(seed: int | None = None, config_dir: Path = ROOT / "confi
         names = rng.sample(combinations, config["hotels_per_city"])
         for index, (adjective, noun) in enumerate(names):
             tier = tiers[index % len(tiers)]
-            price = config["cost_index"][city["name"]]["value"] * config["hotel_tiers"][tier]["base_usd"] * multiplier
-            hotels.append({
+            price = config["hotel_city_tiers"][city["name"]][tier] * multiplier
+            location = sample_location(city['name'], index, centers, extents,
+                                       config['seed'] if seed is None else seed, config['hotel_locations']['radius_m'])
+            hotels.append({**location,
                 "name": f"Synthetic {adjective} {noun} Stay", "city": city["name"], "country": city["country"],
                 "district": f"Synthetic District {index % 4 + 1}", "tier": tier,
                 "price_per_night": money(price), "rating": round(rng.uniform(3.0, 4.9), 1), "season": season,
                 "currency": "USD", "source": SOURCE,
             })
     return {"flights": flights, "hotels": hotels}
+
+
+def neighborhood_centers(rows):
+    """Medians of trusted located D1 places; extents bound synthetic sampling."""
+    groups, cities = defaultdict(list), defaultdict(list)
+    for row in rows:
+        if (row.get('coord_quality') not in {'listed', 'wikidata', 'geocoded'} or 'out_of_area' in (row.get('flags') or [])
+                or row.get('lat') is None or row.get('lon') is None):
+            continue
+        lat, lon = float(row['lat']), float(row['lon'])
+        if not math.isfinite(lat+lon) or not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            continue
+        cities[row['city']].append((lat, lon))
+        if row.get('neighborhood_effective'):
+            groups[(row['city'], row['neighborhood_effective'])].append((lat, lon))
+    centers = defaultdict(list)
+    for (city, name), points in sorted(groups.items()):
+        centers[city].append((name, median(p[0] for p in points), median(p[1] for p in points)))
+    extents = {city: (min(p[0] for p in points), max(p[0] for p in points),
+                      min(p[1] for p in points), max(p[1] for p in points)) for city, points in cities.items()}
+    return centers, extents
+
+
+def sample_location(city, index, centers, extents, seed, radius_m):
+    if not centers.get(city):
+        return dict(latitude=None, longitude=None, neighborhood=None)
+    rng = random.Random(f'{seed}:{city}:{index}:location')
+    name, lat, lon = centers[city][index % len(centers[city])]
+    angle, radius = rng.uniform(0, 2*math.pi), math.sqrt(rng.random()) * radius_m / 1000
+    low_lat, high_lat, low_lon, high_lon = extents[city]
+    return dict(neighborhood=name,
+                latitude=min(high_lat, max(low_lat, lat + radius*math.cos(angle)/111.32)),
+                longitude=min(high_lon, max(low_lon, lon + radius*math.sin(angle)/(111.32*max(.01, math.cos(math.radians(lat)))))))
 
 
 def canonical_json(inventory: dict) -> str:

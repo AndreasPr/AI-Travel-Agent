@@ -17,7 +17,13 @@ HOTEL_KEY = ["source", "name", "city", "country"]
 
 def seed_inventory(connection, inventory: dict | None = None) -> dict[str, int]:
     """Caller owns the transaction; natural keys exclude mutable prices."""
-    rows = generate_inventory() if inventory is None else inventory
+    if inventory is None:
+        from sqlalchemy import inspect, text
+        # Migration precedes seeding; absent places on a legacy/test DB stay unlocated.
+        located = connection.execute(text("SELECT city, neighborhood_effective, lat, lon, coord_quality, flags FROM places")).mappings().all() if inspect(connection).has_table('places') else []
+        rows = generate_inventory(located_places=located)
+    else:
+        rows = inventory
     insert = pg_insert if connection.dialect.name == "postgresql" else sqlite_insert
     if connection.dialect.name not in {"postgresql", "sqlite"}:
         raise ValueError("Inventory seeding supports PostgreSQL and SQLite")

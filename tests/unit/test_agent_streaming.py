@@ -207,7 +207,7 @@ def test_non_streaming_endpoint_unchanged():
     assert events[-1]['message'] == expected['message']
     assert events[-1]['usage'] == expected['usage']
     assert next(e for e in events if e['type'] == 'itinerary_update')['itinerary'] == expected['itinerary']
-    assert set(expected) == {'trip_id', 'message', 'itinerary', 'diff', 'citations', 'tool_trace', 'budget_met', 'usage', 'issues', 'preference_proposal'}
+    assert set(expected) == {'trip_id', 'message', 'itinerary', 'diff', 'citations', 'tool_trace', 'budget_met', 'budget_status', 'cost_breakdown', 'usage', 'issues', 'preference_proposal'}
 
 
 def test_no_secrets_in_tool_start_events():

@@ -116,8 +116,11 @@ class DeepPlanAgent:
         state['citations'] = list(citations.values())
         state['evidence'] = list(dict.fromkeys([*state['evidence'], *(r['tool_result_id'] for r in output.tool_trace if r.get('tool_result_id') and r['status'] == 'ok')]))
         self.agent._accept(state, candidate.model_dump(mode='json'), budget, None, output.issues, output)
+        from backend.tools.budget import apply_budget
+        from backend.agent.pricing import traveler_count
+        count, assumed = traveler_count(request.message)
+        apply_budget(output, budget, travelers=count, assumed=assumed)
         if errors:
-            output.budget_met = False
             output.message = 'The merged plan exceeds your budget; budget_met=false. Review or edit it before use.'
         if any(r['status'] == 'no_data' for r in output.tool_trace):
             output.message += ' I cannot find matching data for some requested tools.'
@@ -126,7 +129,7 @@ class DeepPlanAgent:
         state['history'].extend([{'role': 'user', 'content': request.message}, {'role': 'assistant', 'content': output.message}])
         if sensitive_state(state):
             output.itinerary = None
-            output.budget_met = None
+            apply_budget(output, budget)
             output.citations = []
             output.message = 'Generated sensitive content was rejected and was not saved.'
             output.issues = [dict(name='sensitive_content', severity='error', message=output.message)]

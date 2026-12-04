@@ -71,7 +71,7 @@ export default function ChatApp({ userId, demoConfig = null }) {
         if (event.type === "citations") { current = { ...current, citations: event.citations }; setTrip(current); }
         if (event.type === "error") { setError(event.message); setPhase("Could not complete this turn."); }
         if (event.type === "done") {
-          current = { ...current, id: event.trip_id, budget: event.budget_met, messages: [...current.messages, { role: "assistant", text: event.message }] };
+          current = { ...current, id: event.trip_id, budget: event.budget_met, budgetStatus: event.budget_status, costBreakdown: event.cost_breakdown, messages: [...current.messages, { role: "assistant", text: event.message }] };
           setTrip(current); remember(current); setPartial(""); setProposal(event.preference_proposal);
           setPhase("Ready for your next idea."); retry.current = null;
         }
@@ -104,7 +104,7 @@ export default function ChatApp({ userId, demoConfig = null }) {
       }
       const data = await response.json();
       const itinerary = undo ? data.itinerary : data.versions.at(-1)?.itinerary;
-      const current = { ...trip, itinerary: itinerary || null, budget: null };
+      const current = { ...trip, itinerary: itinerary || null, budget: null, budgetStatus: "unknown", costBreakdown: null };
       setChanges(changesBetween(trip.itinerary, current.itinerary)); setTrip(current); remember(current);
       setPhase(undo ? "Previous itinerary restored. Budget status will be checked on your next turn." : "Showing the latest saved itinerary.");
     } catch (failure) { if (!abort.signal.aborted) setError(failure.message); else setPhase("Request stopped."); }
@@ -143,7 +143,7 @@ export default function ChatApp({ userId, demoConfig = null }) {
           {phase && <p className="phase" role="status">{phase}</p>}
           {error && <div className="error-box" role="alert"><p>{error}</p>{retry.current && <button disabled={busy} onClick={() => send(retry.current, true)}>Retry message</button>}</div>}
           {proposal && <div className="proposal"><p>Save these preferences?</p><pre>{JSON.stringify(proposal, null, 2)}</pre><button disabled={busy} onClick={() => send("confirm preferences")}>Confirm preferences</button></div>}
-          {trip.itinerary && <><div className="itinerary-heading"><div><p className="eyebrow">The day-by-day</p><h2>Your itinerary</h2></div><span className="budget-label">{trip.budget === true ? "Within stated budget" : trip.budget === false ? "Over budget" : "Total cost not confirmed"}</span></div>
+          {trip.itinerary && <><div className="itinerary-heading"><div><p className="eyebrow">The day-by-day</p><h2>Your itinerary</h2></div><span className="budget-label" title={trip.costBreakdown ? `${trip.itinerary.trip.currency} ${trip.costBreakdown.headroom_for_unpriced} left for ${trip.costBreakdown.unpriced_count} unpriced items; ${trip.costBreakdown.traveler_assumption}` : undefined}>{budgetLabel(trip)}</span></div>
             <div className="edit-actions"><button disabled={busy || trip.itinerary.days.length < 2} onClick={() => send("Make day 2 cheaper")}>Make day 2 cheaper</button><button disabled={busy} onClick={() => send("Add more museums")}>Add more museums</button></div>
             {changes.removed.length > 0 && <div className="removed-items"><strong>Removed in this edit</strong><ul>{changes.removed.map(item => <li key={item.id}>{item.place}</li>)}</ul></div>}
             {trip.itinerary.days.map((day, index) => <ItineraryCard key={day.date} day={day} number={index + 1} citations={trip.citations} onCitation={setCitation} changed={changes.changed} />)}
@@ -158,4 +158,9 @@ export default function ChatApp({ userId, demoConfig = null }) {
     </main>
     {citation && <CitationPanel citation={citation} onClose={() => setCitation(null)} />}
   </div>;
+}
+
+function budgetLabel(trip) {
+  const labels = { confirmed_within_budget: "Confirmed within budget", likely_within_budget: "Likely within budget · unpriced costs remain", over_budget: "Over budget", unknown: "Total cost not confirmed" };
+  return labels[trip.budgetStatus] || (trip.budget === true ? "Within stated budget" : trip.budget === false ? "Over budget" : labels.unknown);
 }

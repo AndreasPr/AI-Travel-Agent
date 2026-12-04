@@ -124,7 +124,7 @@ def schedule_day(rows, day, currency, overall_center, *, hotel=None):
             meals += 1
     items, issues = [], []
     cursor = datetime.combine(day, time(8, 15) if hotel else time(8))
-    previous = None
+    previous = hotel_anchor(hotel)
     anchor = centroid(rows)
     while pending:
         options = []
@@ -264,12 +264,22 @@ def schedule(rows, dates, currency, *, hotel=None, seed=0, eat_pool=None, intere
             meal(index, 'dinner', reference[1])
     days, issues, anchors = [], [], []
     for index, (day, group) in enumerate(zip(dates, groups, strict=True)):
-        items, errors = schedule_day(group, day, currency, center, hotel=hotel if index == 0 else None)
+        items, errors = schedule_day(group, day, currency, center, hotel=hotel)
         if index == 0 and hotel:
-            items.insert(0, dict(id=f'{day}:hotel', start=f'{day}T08:00:00', end=f'{day}T08:15:00',
+            check_in = dict(id=f'{day}:hotel', start=f'{day}T08:00:00', end=f'{day}T08:15:00',
                                 place=hotel['name'], category='hotel', cost=str(hotel['total_price']), currency=hotel['currency'],
-                                tool_result_ids=[hotel['_result_id']], chunk_ids=[], note='Check-in: synthetic quote'))
+                                tool_result_ids=[hotel['_result_id']], chunk_ids=[], cost_basis='quoted', cost_max=str(hotel['total_price']),
+                                duration_assumed=True, note='Synthetic hotel; bag drop; check-in time assumed')
+            if hotel_anchor(hotel):
+                check_in.update(coords={'lat': hotel['latitude'], 'lon': hotel['longitude']}, coord_tool_result_id=hotel['_result_id'])
+            items.insert(0, check_in)
         days.append({'date': day.isoformat(), 'items': items})
         issues.extend(errors)
-        anchors.append({'date': day.isoformat(), 'anchor': 'centroid', 'center': centroid([r for r in group if r['category'] != 'eat'])})
+        anchors.append({'date': day.isoformat(), 'anchor': 'hotel' if hotel_anchor(hotel) else 'centroid', 'center': ({'lat': hotel['latitude'], 'lon': hotel['longitude']} if hotel_anchor(hotel) else centroid([r for r in group if r['category'] != 'eat']))})
     return {'trip': {'start_date': dates[0].isoformat(), 'end_date': dates[-1].isoformat(), 'currency': currency}, 'days': days}, issues, anchors
+
+
+def hotel_anchor(hotel):
+    if hotel and hotel.get('latitude') is not None and hotel.get('longitude') is not None:
+        return {'lat': hotel['latitude'], 'lon': hotel['longitude'], 'coord_quality': 'listed'}
+    return None

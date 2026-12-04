@@ -177,6 +177,11 @@ class HotelsInput(Contract):
 
 
 class HotelQuote(Contract):
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    neighborhood: str | None = None
+    distance_to_center_km: float | None = Field(default=None, ge=0)
+    coordinate_provenance: str | None = None
     id: int
     name: str
     city: str
@@ -211,6 +216,9 @@ class Trip(Contract):
 
 
 class Item(Contract):
+    cost_max: Decimal | None = Field(default=None, ge=0)
+    cost_basis: Literal['quoted', 'listed', 'free_listed', 'unknown'] | None = None
+    cost_travelers: int = Field(default=1, ge=1, le=100)
     place_id: str | None = None
     duration_assumed: bool = False
     hours_status: Literal["known", "unknown"] = "unknown"
@@ -237,6 +245,8 @@ class Item(Contract):
         # Local wall-clock times avoid mixing offset-aware and offset-naive day schedules.
         if self.start.tzinfo is not None or self.end.tzinfo is not None:
             raise ValueError("Use local wall-clock datetimes without offsets")
+        if self.cost_max is not None and (self.cost is None or self.cost_max < self.cost):
+            raise ValueError('Cost maximum must be at least the known minimum')
         if self.end <= self.start:
             raise ValueError("Item end must follow start")
         return self

@@ -1,4 +1,5 @@
 """Typed public stream events. Tool arguments are summarized by schema field names only."""
+from backend.tools.budget import BudgetStatus, CostBreakdown
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -70,6 +71,8 @@ class Done(BaseEvent):
     usage: Usage
     message: str
     budget_met: bool | None
+    budget_status: BudgetStatus = 'unknown'
+    cost_breakdown: CostBreakdown | None = None
     preference_proposal: Preferences | None = None
 
 
