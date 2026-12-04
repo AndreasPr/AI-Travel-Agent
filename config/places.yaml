@@ -13,3 +13,12 @@ search:
   mmr_lambda: 0.7
   same_neighborhood_penalty: 0.1
   same_category_penalty: 0.1
+
+scheduling:
+  windows:
+    see: ['09:30', '18:00']
+    do: ['10:00', '18:00']
+    buy: ['10:00', '19:30']
+    lunch: ['12:00', '14:30']
+    dinner: ['19:00', '21:30']
+    evening: ['18:00', '22:00']

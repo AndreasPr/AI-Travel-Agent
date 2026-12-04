@@ -31,7 +31,7 @@ def synthetic_places():
         rows.append(dict(place_id=f'synthetic-place-{i}', alias=f'p{i+1:02d}', name=f'Synthetic {"Cafe" if food else "Museum"} {i}',
             category='eat' if food else 'see', neighborhood=None, interest_tags=['food' if food else 'museum'],
             tags_confidence='synthetic', lat=38.70 + (i//18)*.04 + (i%6)*.0005 if i < 33 else None,
-            lon=-9.14+(i%6)*.0005 if i < 33 else None, coord_quality='listed' if i < 33 else 'none',
+            lon=-9.14+(i%18)*.002 if i < 33 else None, coord_quality='listed' if i < 33 else 'none',
             hours_text='daily 08:00-22:00' if i < 3 else None, hours_status='parsed' if i < 3 else 'absent',
             price={'tier': None}, flags=[], url=None, description='Synthetic test place.',
             source={'title':'Synthetic guide', 'url':None, 'revision_id':'synthetic', 'license':'synthetic', 'last_edit':None},

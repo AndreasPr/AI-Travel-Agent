@@ -2,12 +2,13 @@
 import asyncio
 import math
 import re
+from time import perf_counter
 from datetime import date, timedelta
 from decimal import Decimal
 
 from backend.agent.policy import data_block
 from backend.agent.requirements import requested_city, requested_dates, requested_hotels, bind_tool_definitions
-from backend.agent.scheduler import located, schedule
+from backend.agent.scheduler import located, schedule, collapse_complexes
 from backend.llm.types import InvalidOutput
 from backend.llm.validation import parse_json
 from backend.observability.telemetry import span
@@ -61,8 +62,8 @@ def selection_issues(value, rows, groups, days):
         if c['slot'] in {'lunch', 'dinner'} and row['category'] not in {'eat', 'drink'}:
             issues.append(f"{c['alias']}: meals require eat or drink")
     for group in groups:
-        if sum(group in by_alias[c['alias']]['_groups'] for c in choices) < math.ceil(days/2):
-            issues.append(f'{group}: at least one choice per two days required')
+        if sum(group in by_alias[c['alias']]['_groups'] for c in choices) < (days if days <= 5 else math.ceil(days/2)):
+            issues.append(f'{group}: insufficient choices for daily interest coverage')
     return issues
 
 
@@ -177,12 +178,17 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
     hotel = await lodging(agent, request, output, generate, execute, budget, currency)
     merged = {}
     names = set()
+    timings = dict(candidates=0.0, selection=0.0, scheduling=0.0, verification=0.0)
+    started = perf_counter()
     with span('agent.pipeline.candidates'):
+        arguments_by_group = []
         for group in groups:
             arguments = {'city': requested_city(message), 'interests': [group], 'max_results': min(40, 8*len(dates)), 'include_unlocated': True}
             if group == 'see':
                 arguments.update(interests=[tag for tag in read_yaml(CONFIG_DIR / 'place_tags.yaml')['keywords'] if tag not in {'food', 'drinks', 'nightlife', 'shopping'}], categories=['see'])
-            result = await execute('search_places', arguments)
+            arguments_by_group.append(arguments)
+        results = await asyncio.gather(*(execute('search_places', arguments) for arguments in arguments_by_group))
+        for group, result in zip(groups, results, strict=True):
             if result['status'] != 'ok':
                 continue
             for row in (result.get('data') or {}).get('places', []):
@@ -199,6 +205,7 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
                 # Retrieval may return weak matches; only tags establish interest membership.
                 if group in row.get('interest_tags', []) or (group == 'see' and row['category'] == 'see'):
                     merged[key]['_groups'].append(group)
+    timings['candidates'] = (perf_counter()-started)*1000
     rows = fallback(list(merged.values()), groups, 40)
     rows = [{**r, 'alias': f'p{i:02d}'} for i, r in enumerate(rows, 1)]
     if len(rows) < 2*len(dates):
@@ -207,22 +214,29 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
         return
     target = min(target, len(rows))
     best, repair = None, None
+    chosen, source = [], 'fallback'
     for attempt in range(3):
-        with span('agent.pipeline.selected'):
-            chosen, source = await select(rows, groups, target, len(dates), generate, repair)
+        # First repair reschedules the existing selection; only then reselect.
+        if attempt != 1:
+            started = perf_counter()
+            with span('agent.pipeline.selected'):
+                chosen, source = await select(rows, groups, target, len(dates), generate, repair)
+            timings['selection'] += (perf_counter()-started)*1000
+        unique, dropped = collapse_complexes(chosen)
+        started = perf_counter()
         with span('agent.pipeline.scheduled'):
-            candidate, issues, anchors = schedule(chosen, dates, currency, hotel=hotel, seed=attempt)
-            # Persist the same defaults returned by the public response model.
+            candidate, issues, anchors = schedule(unique, dates, currency, hotel=hotel, seed=attempt,
+                                                  eat_pool=list(merged.values()), interests=groups)
             candidate = Itinerary.model_validate(candidate).model_dump(mode='json')
+        timings['scheduling'] += (perf_counter()-started)*1000
+        started = perf_counter()
         with span('agent.pipeline.verified'):
             result = await execute('validate_itinerary', {'itinerary': candidate, 'budget': str(budget), 'interests': groups})
             issues.extend(result['data']['issues'] if result['status'] == 'ok' else [dict(name='validation_unavailable', severity='error', message='Validation unavailable')])
-        for group in groups:
-            scheduled_ids = {item.get('place_id') for day in candidate['days'] for item in day['items']}
-            count = sum(group in r['_groups'] and r['place_id'] in scheduled_ids for r in chosen)
-            if count < math.ceil(len(dates)/2):
-                issues.append(dict(name='interest_not_covered', severity='warning', message=f'{group}: {count} scheduled matches; need at least one per two days'))
-        trace = {'stage': 'verified', 'selection_source': source, 'anchor': 'centroid', 'days': anchors}
+            issues.extend(coverage_issues(candidate, list(merged.values()), groups))
+        timings['verification'] += (perf_counter()-started)*1000
+        trace = {'stage': 'verified', 'selection_source': source, 'anchor': 'centroid', 'days': anchors,
+                 'dropped_aliases': dropped, 'duration_ms': dict(timings)}
         output.tool_trace.append({'tool': 'plan_pipeline', 'status': 'ok' if not any(i['severity'] == 'error' for i in issues) else 'error', 'data': trace})
         errors = sum(i['severity'] == 'error' for i in issues)
         if best is None or errors < best[0]:
@@ -235,10 +249,26 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
     if worker_day:
         candidate['days'] = [d for d in candidate['days'] if d['date'] == worker_day]
     agent._accept(state, candidate, budget, None, issues, output)
-    output.diff = {'selection_source': trace['selection_source'], 'anchor': 'centroid'}
+    output.diff = {'selection_source': trace['selection_source'], 'anchor': 'centroid',
+                   'duration_ms': dict(timings), 'dropped_aliases': trace['dropped_aliases']}
     state['trip_request'] = request.message
     if any(i['severity'] == 'error' for i in issues):
         output.message = 'This is the best candidate after two repairs; unresolved issues are listed. It is not a validated plan.'
     if requested_hotels(message) and hotel is None:
         output.message += ' I cannot find a synthetic hotel quote in the requested currency within budget; lodging is not included.'
         output.budget_met = False
+
+
+def coverage_issues(candidate, rows, groups):
+    by_id = {r['place_id']: r for r in rows}
+    issues = []
+    days = candidate['days']
+    for day in days:
+        if not any(item['category'] == 'eat' for item in day['items']):
+            issues.append(dict(name='day_without_meal', severity='error', message=f"{day['date']}: no meal scheduled"))
+    for group in groups:
+        covered = [any(group in by_id.get(item.get('place_id'), {}).get('_groups', []) for item in day['items']) for day in days]
+        missing = [day['date'] for day, has_match in zip(days, covered, strict=True) if not has_match]
+        if (len(days) <= 5 and missing) or (len(days) > 5 and sum(covered) < math.ceil(len(days)/2)):
+            issues.append(dict(name='interest_not_covered', severity='error', message=f"{group}: insufficient daily coverage; missing {', '.join(missing)}"))
+    return issues

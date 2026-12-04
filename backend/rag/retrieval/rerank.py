@@ -23,6 +23,8 @@ class CrossEncoderReranker:
         self._model = None
 
     def _load_model(self) -> Any:
+        if self._model is not None:
+            return self._model
         if self.model is not None:
             self._model = self.model
             return self._model
