@@ -63,6 +63,7 @@ async def stream_events(agent, request, request_id, *, sleep=asyncio.sleep, user
                 await emit(Citations(request_id=request_id, citations=result.citations))
                 await emit(Done(request_id=request_id, trip_id=result.trip_id, usage=result.usage,
                                 message=result.message, budget_met=result.budget_met,
+                                budget_status=result.budget_status, cost_breakdown=result.cost_breakdown,
                                 preference_proposal=result.preference_proposal))
         except TimeoutError:
             await error('timeout')

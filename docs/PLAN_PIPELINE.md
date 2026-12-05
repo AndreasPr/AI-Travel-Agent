@@ -25,18 +25,18 @@ alternatives, not permission to increase pace. Hours are reparsed with ingestion
 `hours()` function; unknown weekdays or unparsed text never establish opening.
 Known closed windows are moved or swapped; unresolved conflicts remain visible.
 
-Each day records `anchor='centroid'`. Its cluster centroid is diagnostic; the
-first route stop is chosen nearest the overall center among feasible stops.
-**Hotel-anchored routing is out of scope.** Hotel inventory and `HotelQuote`
-remain unchanged. Synthetic hotels have no invented location or map marker;
-the selected full-stay quote appears once as a short check-in. D4 can decide
-whether synthetic hotels receive explicitly labeled coordinates later.
+After activity selection, hotel choice minimizes median distance to selected
+located stops among quotes within the configured hotel budget share. Price then
+ID break ties. Days record `anchor='hotel'` when the chosen synthetic hotel has
+coordinates, otherwise `anchor='centroid'`. The hotel quote appears once as a
+non-overlapping assumed bag drop, never a confirmed check-in time. Synthetic
+coordinates are sampled from D1 neighborhood centers, not real addresses.
 
 Activities copy the exact stored name and place ID, retain the originating
-search result ID, and leave cost null. Coordinates are accepted only when they
+search result ID, and price only numeric listed bounds with conversion evidence. Unpriced costs stay null. Coordinates are accepted only when they
 match the cited row within the validator tolerance. This is estimated travel,
 not routed directions. Unknown activity costs mean the full budget is unknown.
-No activity price is inferred from source text or a model.
+No activity price is invented by a model or inferred from a price tier. Listed prices originate in the parsed place row; see [budget status](HOTELS_AND_BUDGET.md).
 
 Verification checks identity, duplicates, hours, travel cap, overlap, budget and
 evidence. `agent.daily_travel_minutes` controls the daily travel cap. At most two

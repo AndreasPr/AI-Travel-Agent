@@ -196,6 +196,14 @@ class Agent:
             output.message = f"I could not complete the {stage} stage: {issue['message']}"
             output.itinerary = None
             output.diff = None
+        from backend.tools.budget import apply_budget
+        from backend.agent.pricing import traveler_count
+        try:
+            count, assumed = traveler_count(state.get('trip_request') or request.message)
+        except ValueError:
+            count, assumed = 1, True
+        apply_budget(output, state.get('budget'), travelers=count, assumed=assumed,
+                     missing_lodging=bool(output.itinerary and requested_hotels(state.get('trip_request') or request.message) and not any(i.category == 'hotel' for d in output.itinerary.days for i in d.items)))
         if any(row['status'] == 'no_data' for row in output.tool_trace):
             names = sorted({row['tool'] for row in output.tool_trace if row['status'] == 'no_data'})
             output.message += ' I cannot find matching data from: ' + ', '.join(names) + '.'
@@ -211,6 +219,7 @@ class Agent:
                 ','.join(sensitive_state(state, diagnostics=True)) or 'state',
             )
             output.itinerary, output.diff, output.budget_met = None, None, None
+            apply_budget(output, state.get('budget'))
             output.message = 'The generated content contained sensitive information and was not saved.'
             output.issues.insert(0, dict(name='sensitive_content', severity='error', message=output.message))
             output.citations = []
@@ -335,7 +344,6 @@ class Agent:
                 if result['status'] == 'ok' and result['data']['valid']:
                     output.itinerary = Itinerary.model_validate(state['itinerary'])
                     output.issues = result['data']['issues']
-                    output.budget_met = None if any(issue['name'] == 'unpriced_item' for issue in result['data']['issues']) else True
             return
         schema = DayPatch if intent.intent == 'edit_trip' else Itinerary
         messages.append({'role': 'user', 'content': 'Return the final JSON now. ' + ('Return only a patch for the requested day. For a cheaper request on a day with only unpriced activities, remove one optional activity; savings remain unknown. Never treat unknown costs as free.' if intent.intent == 'edit_trip' else 'Plan actual traveler visits to named places, never tool calls or software tasks. Return a concise Itinerary with at most three items per day. Schedule distinct, non-overlapping times for each item. Choose ONE hotel and include its total stay quote ONCE as a short check-in item on the first day. The other items should be the requested activities with retrieved chunk_ids, NOT a list of hotel alternatives. Leave unknown activity costs null. Every cost and coordinate needs trusted tool evidence.')})
@@ -461,7 +469,6 @@ class Agent:
             self._accept(state, candidate, budget, diff, issues, output)
             if intent.intent == 'new_trip':
                 state['trip_request'] = request.message
-            output.budget_met = False
             output.message = 'I could not meet the budget after two repairs. This is the lowest-cost otherwise-valid plan produced; it exceeds your budget.'
             if any(issue['name'] == 'unpriced_item' for issue in issues):
                 output.message += ' Some items are unpriced, so the full cost is also unknown.'
@@ -476,7 +483,8 @@ class Agent:
         output.itinerary = Itinerary.model_validate(candidate)
         output.diff, output.issues = diff, issues
         unknown = any(issue['name'] == 'unpriced_item' for issue in issues)
-        output.budget_met = None if unknown else not any(issue['name'] == 'budget_exceeded' for issue in issues)
+        from backend.tools.budget import apply_budget
+        apply_budget(output, budget)
         output.message = 'Here is the validated itinerary.' if not unknown else 'Here is the itinerary. Some items are unpriced, so the full budget cannot be verified.'
         if diff is not None and unknown:
             output.message += ' The edit does not establish cost savings for unpriced items.'

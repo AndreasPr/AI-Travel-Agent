@@ -144,3 +144,15 @@ it('shows the public demo banner and sends a synthetic deep-plan request', async
   expect(fetch.mock.calls[0][1].headers.Accept).toBe('text/event-stream');
   await waitFor(() => expect(screen.getByRole('checkbox', { name: /Deep plan/ })).toBeDisabled());
 });
+
+it('shows the synthetic budget-status event and useful unpriced headroom without claiming confirmation', async () => {
+  const events = successEvents().map(value => value.type === 'done' ? {
+    ...value, budget_met: null, budget_status: 'likely_within_budget',
+    cost_breakdown: { headroom_for_unpriced: '1268', unpriced_count: 12, traveler_assumption: 'per traveler, 1 traveler assumed' },
+  } : value);
+  fetch.mockResolvedValueOnce(streamResponse(events));
+  render(<ChatApp />);
+  await submit();
+  expect(await screen.findByText('Likely within budget · unpriced costs remain')).toHaveAttribute('title', expect.stringContaining('1268 left for 12 unpriced items'));
+  expect(screen.queryByText('Confirmed within budget')).not.toBeInTheDocument();
+});

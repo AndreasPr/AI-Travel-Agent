@@ -105,6 +105,48 @@
           "default": null,
           "title": "Cost"
         },
+        "cost_basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "quoted",
+                "listed",
+                "free_listed",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Basis"
+        },
+        "cost_max": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Max"
+        },
+        "cost_travelers": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Cost Travelers",
+          "type": "integer"
+        },
         "currency": {
           "pattern": "^[A-Z]{3}$",
           "title": "Currency",
@@ -194,7 +236,7 @@
           "title": "Travel Estimate"
         },
         "travel_minutes": {
-          "default": 0,
+          "default": 0.0,
           "minimum": 0,
           "title": "Travel Minutes",
           "type": "number"

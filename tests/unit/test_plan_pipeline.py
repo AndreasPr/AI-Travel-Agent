@@ -197,7 +197,7 @@ def test_no_hotel_coordinates_uses_centroid_anchor():
     assert all(a['anchor']=='centroid' and a['center'] for a in anchors)
     item=candidate['days'][0]['items'][0]
     assert item['category']=='hotel' and item.get('coords') is None
-    assert item['note']=='Check-in: synthetic quote'
+    assert item['note']=='Synthetic hotel; bag drop; check-in time assumed'
     assert 'near your hotel' not in json.dumps(candidate)
 
 
@@ -289,7 +289,7 @@ def test_synthetic_pipeline_chooses_lowest_full_stay_quote_once():
     assert result.itinerary is not None, result.model_dump()
     hotels=[i for d in result.itinerary.days for i in d.items if i.category=='hotel']
     assert len(hotels)==1 and hotels[0].place=='Synthetic Stay 2' and hotels[0].cost==400
-    assert hotels[0].coords is None and hotels[0].note=='Check-in: synthetic quote'
+    assert hotels[0].coords is None and hotels[0].note=='Synthetic hotel; bag drop; check-in time assumed'
     saved = a.store.load(result.trip_id)['itinerary']
     assert saved == result.itinerary.model_dump(mode='json')
     assert saved['days'][0]['items'][0]['coord_tool_result_id'] is None

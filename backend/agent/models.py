@@ -1,4 +1,5 @@
 """Conversation, patch and response contracts."""
+from backend.tools.budget import BudgetStatus, CostBreakdown
 from typing import Literal
 from decimal import Decimal
 
@@ -61,6 +62,8 @@ class ChatResponse(Contract):
     citations: list[dict] = Field(default_factory=list)
     tool_trace: list[dict] = Field(default_factory=list)
     budget_met: bool | None = None
+    budget_status: BudgetStatus = 'unknown'
+    cost_breakdown: CostBreakdown | None = None
     usage: Usage = Field(default_factory=Usage)
     issues: list[dict] = Field(default_factory=list)
     preference_proposal: Preferences | None = None

@@ -90,3 +90,11 @@ it('exports escaped ICS with local times and synthetic labeling; diffs include r
   expect(changesBetween(itinerary, plan)).toEqual({ changed: [item.id], removed: [itinerary.days[1].items[0]] });
   expect(safeUrl('javascript:alert(1)')).toBeNull();
 });
+
+it('labels a synthetic listed-price test activity separately from synthetic inventory', () => {
+  const activity = { ...itinerary.days[0].items[0], category: 'see', cost: '12', cost_max: '24', cost_basis: 'listed', note: 'Frankfurter: 1.2 on 2027-02-26' };
+  render(<ItineraryCard day={{ ...itinerary.days[0], items: [activity] }} number={1} />);
+  expect(screen.getByText('Listed price')).toHaveAttribute('title', activity.note);
+  expect(screen.queryByText('Synthetic data')).not.toBeInTheDocument();
+  expect(screen.getByText(/12.00–24.00/)).toBeInTheDocument();
+});

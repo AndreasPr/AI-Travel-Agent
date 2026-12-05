@@ -169,8 +169,21 @@ def search_hotels(request, ctx):
         if not rows:
             return None
         nights = (request.check_out - request.check_in).days
+        center = None
+        if any(row.latitude is not None and row.longitude is not None for row in rows):
+            from sqlalchemy import inspect, text
+            from statistics import median
+            if inspect(session.bind).has_table('places'):
+                points = session.execute(text("SELECT lat, lon, flags FROM places WHERE city=:city AND lat IS NOT NULL AND lon IS NOT NULL AND coord_quality IN ('listed','wikidata','geocoded')"), {'city': request.city}).mappings().all()
+                points = [p for p in points if 'out_of_area' not in (p['flags'] or [])]
+                if points:
+                    center = {'lat': median(p['lat'] for p in points), 'lon': median(p['lon'] for p in points)}
+        from backend.scripts.generate_inventory import great_circle_km
         hotels = [HotelQuote(id=row.id, name=row.name, city=row.city, district=row.district, tier=row.tier, price_per_night=row.price_per_night,
-                             total_price=row.price_per_night * nights, nights=nights, rating=row.rating, currency=row.currency, source=row.source) for row in rows[:50]]
+                             total_price=row.price_per_night * nights, nights=nights, rating=row.rating, currency=row.currency, source=row.source,
+                             latitude=row.latitude, longitude=row.longitude, neighborhood=row.neighborhood,
+                             distance_to_center_km=great_circle_km(center, {'lat': row.latitude, 'lon': row.longitude}) if center and row.latitude is not None and row.longitude is not None else None,
+                             coordinate_provenance='coordinates sampled from Wikivoyage neighborhood centers, not real addresses' if row.latitude is not None and row.longitude is not None else None) for row in rows[:50]]
         return HotelsOutput(hotels=hotels, check_in=request.check_in, check_out=request.check_out, truncated=len(rows) > 50)
 
 

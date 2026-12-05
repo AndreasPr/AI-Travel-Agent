@@ -146,3 +146,23 @@ and matching coordinates within `1e-6`; the existing `geocode_place` evidence
 path remains supported. Source prices remain descriptive: activity `cost` is
 null. Optional validator `interests` produce coverage warnings. See
 [PLAN_PIPELINE.md](PLAN_PIPELINE.md) for scheduling, repairs and legacy A/B mode.
+
+## Hotel locations and listed-price evidence
+
+`HotelQuote` optionally includes `latitude`, `longitude`, `neighborhood`,
+`distance_to_center_km`, and `coordinate_provenance`. Source stays `synthetic-v1`;
+NULL locations on old rows are valid. Hotel coordinates are accepted only against
+the named hotel in the cited successful `search_hotels` result.
+
+Itinerary items add optional `cost_max`, `cost_basis` (`quoted`, `listed`,
+`free_listed`, `unknown`) and `cost_travelers` (default one). Listed amounts must
+reference both their `search_places` evidence and successful `convert_currency`
+receipts for the lower and upper bound. Same-currency conversion is local identity
+conversion with rate one. Price validation checks original currency, trip currency,
+quantity, both amounts and rate arithmetic within 0.01. A tier is never a price;
+free requires an explicitly free listing.
+
+Chat and done events include `budget_status` and `cost_breakdown`, retaining
+`budget_met`. See [HOTELS_AND_BUDGET.md](HOTELS_AND_BUDGET.md) for rules and
+operator verification. These additive schema changes require new request hashes
+for replay fixtures; synthetic re-keyed copies preserve existing response payloads.

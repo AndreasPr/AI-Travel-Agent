@@ -53,3 +53,43 @@ cost_index:
   Dublin: {value: 1.25, label: 'synthetic, not real pricing'}
   Athens: {value: 0.85, label: 'synthetic, not real pricing'}
   Brussels: {value: 1.10, label: 'synthetic, not real pricing'}
+
+# Budget thresholds are product assumptions, not measured affordability guarantees.
+budget:
+  hotel_budget_share: 0.6
+  max_unpriced_share: 0.5
+# Coordinates are synthetic: median of located D1 rows grouped by neighborhood.
+# Sample uniformly in a 150 m disk, clipped to the city's observed located-place
+# extent (not an administrative boundary). Exclude out_of_area rows. No centers
+# means NULL coordinates. A separate per-hotel seeded RNG preserves natural IDs.
+hotel_locations:
+  radius_m: 150
+  provenance: 'coordinates sampled from Wikivoyage neighborhood centers, not real addresses'
+# USD per night before seasonal multiplier. Fictional demo assumptions only:
+# retain previous cost-index times tier-base levels; not market estimates/offers.
+hotel_city_tiers:
+  Lisbon: {budget: 49.5, mid: 99.0, upscale: 189.0}
+  Porto: {budget: 46.75, mid: 93.5, upscale: 178.5}
+  Madrid: {budget: 55.0, mid: 110.0, upscale: 210.0}
+  Barcelona: {budget: 60.5, mid: 121.0, upscale: 231.0}
+  Valencia: {budget: 49.5, mid: 99.0, upscale: 189.0}
+  Seville: {budget: 46.75, mid: 93.5, upscale: 178.5}
+  Rome: {budget: 60.5, mid: 121.0, upscale: 231.0}
+  Florence: {budget: 60.5, mid: 121.0, upscale: 231.0}
+  Naples: {budget: 46.75, mid: 93.5, upscale: 178.5}
+  Milan: {budget: 66.0, mid: 132.0, upscale: 252.0}
+  Paris: {budget: 77.0, mid: 154.0, upscale: 294.0}
+  Lyon: {budget: 57.75, mid: 115.5, upscale: 220.5}
+  Berlin: {budget: 57.75, mid: 115.5, upscale: 220.5}
+  Munich: {budget: 66.0, mid: 132.0, upscale: 252.0}
+  Prague: {budget: 44.0, mid: 88.0, upscale: 168.0}
+  Vienna: {budget: 63.25, mid: 126.5, upscale: 241.5}
+  Budapest: {budget: 41.25, mid: 82.5, upscale: 157.5}
+  Krakow: {budget: 38.5, mid: 77.0, upscale: 147.0}
+  Amsterdam: {budget: 74.25, mid: 148.5, upscale: 283.5}
+  Copenhagen: {budget: 82.5, mid: 165.0, upscale: 315.0}
+  Stockholm: {budget: 74.25, mid: 148.5, upscale: 283.5}
+  Helsinki: {budget: 68.75, mid: 137.5, upscale: 262.5}
+  Dublin: {budget: 68.75, mid: 137.5, upscale: 262.5}
+  Athens: {budget: 46.75, mid: 93.5, upscale: 178.5}
+  Brussels: {budget: 60.5, mid: 121.0, upscale: 231.0}

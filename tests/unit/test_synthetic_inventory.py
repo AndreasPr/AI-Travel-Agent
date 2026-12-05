@@ -115,7 +115,9 @@ def test_seed_is_idempotent(inventory):
         seed_inventory(connection, inventory)
         first = {model.__tablename__: connection.scalar(select(func.count()).select_from(model)) for model in (Flight, Hotel, Airport)}
         ids = connection.execute(select(Flight.id).order_by(Flight.id)).scalars().all()
+        hotel_ids = connection.execute(select(Hotel.id).order_by(Hotel.id)).scalars().all()
         seed_inventory(connection, inventory)
+        assert hotel_ids == connection.execute(select(Hotel.id).order_by(Hotel.id)).scalars().all()
         second = {model.__tablename__: connection.scalar(select(func.count()).select_from(model)) for model in (Flight, Hotel, Airport)}
         assert first == second == {"flights": 8000, "hotels": 250, "airports": 33}
         assert ids == connection.execute(select(Flight.id).order_by(Flight.id)).scalars().all()
