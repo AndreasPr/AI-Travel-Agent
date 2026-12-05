@@ -52,10 +52,10 @@ def listed_bounds(row, currency):
     return (low, high, source, 'free_listed' if kind == 'free' else 'listed') if source else None
 
 
-async def price_activities(candidate, rows, execute, travelers=1):
+async def price_activities(candidate, rows, execute, travelers=1, *, converted=None):
     by_id = {r['place_id']: r for r in rows}
     currency = candidate['trip']['currency']
-    converted = {}
+    converted = {} if converted is None else converted
     for day in candidate['days']:
         for item in day['items']:
             if item['category'] in {'hotel', 'flight'}:
@@ -69,7 +69,7 @@ async def price_activities(candidate, rows, execute, travelers=1):
             receipts = []
             for value in (low, high):
                 amount = value*travelers
-                key = (str(amount), source, currency)
+                key = (amount, source, currency)
                 if key not in converted:
                     converted[key] = await execute('convert_currency', {'amount': str(amount), 'from': source, 'to': currency})
                 result = converted[key]

@@ -1,0 +1,1064 @@
+{
+  "hotel_coordinates": {
+    "lat": 38.713133961518004,
+    "lon": -9.13783135463593
+  },
+  "places": [
+    {
+      "place_id": "2201674d90450ca7412e668bcd0607db808dce60c89f2699eabfcda8afcd077b",
+      "name": "Mercado Oriental",
+      "category": "eat",
+      "lat": 38.716,
+      "lon": -9.1369,
+      "hours_text": "12:00–22:30",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "food",
+        "shopping"
+      ],
+      "score": 6.324212074279785
+    },
+    {
+      "place_id": "e15fb1525b7976bff5e1c8019ef5d90f2864b0f4d8907071ce3a220adbb4488c",
+      "name": "Pois Café",
+      "category": "drink",
+      "lat": 38.70946,
+      "lon": -9.13184,
+      "hours_text": "Tue-Sun 10:30-23:00, Mon 12:00-23:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "drinks",
+        "food",
+        "nightlife"
+      ],
+      "score": 5.539008140563965
+    },
+    {
+      "place_id": "ff3a5080783e7ad97d2b5932e0aeb2804e907ea3084ec9cdb1b4dbc240c7001c",
+      "name": "Restaurante Terra",
+      "category": "eat",
+      "lat": 38.71473,
+      "lon": -9.14909,
+      "hours_text": "Tue-Sun 12:30-15:30 19:30-24:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": 5.950416564941406
+    },
+    {
+      "place_id": "fcc42b5e12dad46b6896cf8bc27e54fc33853c0ddc76d5bacbd986dcc9762ae4",
+      "name": "Time Out Market",
+      "category": "eat",
+      "lat": 38.706944,
+      "lon": -9.145556,
+      "hours_text": "Sun-Wed 10:00-24:00, Thu-Sat 10:00-02:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food",
+        "shopping"
+      ],
+      "score": 4.746827602386475
+    },
+    {
+      "place_id": "fb35996ae76eab23dc4b37c6a05f61624e336b814e1ddabf2eb79801abf6fb77",
+      "name": "Restaurante Gambrinus",
+      "category": "eat",
+      "lat": 38.7153,
+      "lon": -9.13977,
+      "hours_text": "Daily 12:00-01:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "drinks",
+        "food"
+      ],
+      "score": 4.212375164031982
+    },
+    {
+      "place_id": "3ee7b2fc2794dfe0c88a7b2014367dfdcf1d2d42378a5e71fa05faf3b9a29c46",
+      "name": "Armazéns do Chiado",
+      "category": "buy",
+      "lat": 38.711,
+      "lon": -9.139444,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food",
+        "history",
+        "shopping"
+      ],
+      "score": 2.10599422454834
+    },
+    {
+      "place_id": "3313da6a4fc063309a7a9c31e65da5af0929791d4cd12cf177d3b368f08f48b9",
+      "name": "Café A Brasileira",
+      "category": "drink",
+      "lat": 38.71071,
+      "lon": -9.14203,
+      "hours_text": "Daily 08:00-02:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "drinks",
+        "food",
+        "nightlife"
+      ],
+      "score": 2.014237403869629
+    },
+    {
+      "place_id": "c4de69dc82971790062f76c516ad9edf68dcb725e96214ddb0da4ac29e21d794",
+      "name": "Café Martinho da Arcada",
+      "category": "drink",
+      "lat": 38.70869,
+      "lon": -9.13586,
+      "hours_text": "Mon-Sat 12:00-15:00 19:00-22:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "drinks",
+        "food",
+        "history",
+        "nightlife"
+      ],
+      "score": -0.6589778661727905
+    },
+    {
+      "place_id": "95bdaeb7752c4d0a10569219d84f46ae5f667c5300437953a193afb8ad5e4a2c",
+      "name": "Restaurante Tascardoso",
+      "category": "eat",
+      "lat": 38.71599,
+      "lon": -9.1477,
+      "hours_text": "Mon-Fri 12:00-24:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -2.4827117919921875
+    },
+    {
+      "place_id": "6268a89a9147c63f675bcfe67e44deb3875d74867cda049500a71ee19ab46cfc",
+      "name": "Restaurante Lisboa À Noite",
+      "category": "eat",
+      "lat": 38.71216,
+      "lon": -9.14346,
+      "hours_text": "Mon-Thu 19:30-24:00, Fri Sat and holidays 19:30-01:00",
+      "hours_status": "partial",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -2.7957732677459717
+    },
+    {
+      "place_id": "b57da885c2f15de680e1181f62de27b30c510e867fc6c5280ab05ab271d696fe",
+      "name": "Loco Restaurante",
+      "category": "eat",
+      "lat": 38.7125,
+      "lon": -9.1606,
+      "hours_text": "Mon–Fri 19:00–23:00, closed Sat Sun",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -3.2206199169158936
+    },
+    {
+      "place_id": "5d5899b2086fed5cef18ce667bcc910e873ecb3b8f6d3c23f3d0a84673f7e316",
+      "name": "Farol de Santa Luzia",
+      "category": "eat",
+      "lat": 38.71178,
+      "lon": -9.13063,
+      "hours_text": "Mon-Sat 17:30-23:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food",
+        "history"
+      ],
+      "score": -4.396975517272949
+    },
+    {
+      "place_id": "7ccaf641cd04fb1d94fb6852884154af5afc56e916961c06bee612219f92813a",
+      "name": "Faca & Garfo",
+      "category": "eat",
+      "lat": 38.71251,
+      "lon": -9.14098,
+      "hours_text": "Mon-Sat 08:00-24:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -4.055269241333008
+    },
+    {
+      "place_id": "85a39240846926f1b1f34ff680a72cd438b28c1e62513908bc87ae8cb8fd0565",
+      "name": "Páteo Restaurante",
+      "category": "eat",
+      "lat": 38.7637,
+      "lon": -9.0985,
+      "hours_text": "Mon–Fri 12:00–15:30 & 19:00–22:30, Sat 12:00–15:30, closed Sun",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -5.065646648406982
+    },
+    {
+      "place_id": "55ef945e3dcd2abd6c441f1295dfa14dad444593c17860e632f5849837ac4847",
+      "name": "Rosa da Rua Restaurante",
+      "category": "eat",
+      "lat": 38.71469,
+      "lon": -9.14598,
+      "hours_text": "Mon-Fri 12:00-15:30 19:30-22:30, Sat 19:30-22:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -4.804696083068848
+    },
+    {
+      "place_id": "ab4df7344a873889dffc2cad5251f3aab0b2cf83af5b969b01c31c535cefaead",
+      "name": "Restaurante Sinal Vermelho",
+      "category": "eat",
+      "lat": 38.71237,
+      "lon": -9.14349,
+      "hours_text": "Mon 19:00-00:30, Tue-Fri 12:30-00:30, Sat 19:00-00:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -5.693477630615234
+    },
+    {
+      "place_id": "32e654c17479fc738eefb13f82479d91079b6837e5b96f5ccfa9d79cf3035dd1",
+      "name": "Restaurante Santa Rita",
+      "category": "eat",
+      "lat": 38.711364,
+      "lon": -9.134798,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -6.495234489440918
+    },
+    {
+      "place_id": "6326d1fcd121ba55936505c5cd4ea00379807f180fda1a9237df1f08ac465bb1",
+      "name": "Leitaria Camponeza",
+      "category": "eat",
+      "lat": 38.71165,
+      "lon": -9.13858,
+      "hours_text": "Daily 19:00-23:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -7.803278923034668
+    },
+    {
+      "place_id": "479c7f19ef2ed582595127ea86dac5f9251603892ba29ebf93fb4982a32e34c5",
+      "name": "Café Buenos Aires",
+      "category": "eat",
+      "lat": 38.7134,
+      "lon": -9.1416,
+      "hours_text": "Mon–Fri 16:00–23:00, Sat 12:00–16:00, closed Sun",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -7.467732906341553
+    },
+    {
+      "place_id": "73ba00984b3d5d4815ad25f1e67ad85bb762b5178bfb995c6b896f2affa04bba",
+      "name": "Restaurante Brasuca",
+      "category": "eat",
+      "lat": 38.71204,
+      "lon": -9.1473,
+      "hours_text": "Tue-Sun 12:00-15:00 19:00-23:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -8.365165710449219
+    },
+    {
+      "place_id": "7c9d69fb2ecdcb53a405c49a16b5ffe56952142bfa54285e6e9d0350596493f8",
+      "name": "Cervejaria da Trindade",
+      "category": "eat",
+      "lat": 38.71244,
+      "lon": -9.14242,
+      "hours_text": "Sun-Thu 12:00-24:00, Fri Sat 12:00-01:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food",
+        "religious"
+      ],
+      "score": -8.951025009155273
+    },
+    {
+      "place_id": "3a1554c159cc2d1ce650c4334046e9ac496e5ef2d55a5013d7742be98a5dfcbe",
+      "name": "Mercado de Campo de Ourique",
+      "category": "buy",
+      "lat": 38.716152,
+      "lon": -9.166832,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food",
+        "shopping"
+      ],
+      "score": -9.504382133483887
+    },
+    {
+      "place_id": "1780e70d2b7140c02a31ce90c5d2b60ef9ec8aae87bd7d4e9607b932341e36b2",
+      "name": "A Marítima do Restelo",
+      "category": "eat",
+      "lat": 38.6953,
+      "lon": -9.2124,
+      "hours_text": "Tue–Sat 12:00–15:30 & 19:00–22:30, Sun 12:00–15:30, closed Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.389595031738281
+    },
+    {
+      "place_id": "dc32139c323bb544582df1d5c47225b85286de01559598da0643b3e62eb08740",
+      "name": "Restaurante Calcutá 2",
+      "category": "eat",
+      "lat": 38.71128,
+      "lon": -9.14478,
+      "hours_text": "Daily 18:30-23:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -9.882657051086426
+    },
+    {
+      "place_id": "4db2d3a33922195bf5019234eb72716d23e7df5c0f8ce50e552b48848cf26121",
+      "name": "Restaurante Sacramento do Chiado",
+      "category": "eat",
+      "lat": 38.71147,
+      "lon": -9.14025,
+      "hours_text": "Mon-Fri 12:30-15:00 19:30-24:00, Sat Sun 19:30-24:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "architecture",
+        "food"
+      ],
+      "score": -10.496001243591309
+    },
+    {
+      "place_id": "c4505d66d0bd6be069c7d62e35a749a89acc6e9043af653a5e09ff8a339a3353",
+      "name": "Café Parreirinha",
+      "category": "eat",
+      "lat": 38.7159988,
+      "lon": -9.1340794,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.396934509277344
+    },
+    {
+      "place_id": "2f5e2eda964d56d72e36398b44cd498166313a167aaf8ee1c0ac4418b642e67b",
+      "name": "Il Gattopardo",
+      "category": "eat",
+      "lat": 38.7249,
+      "lon": -9.1604,
+      "hours_text": "Daily 07:30–10:00 (Sat Sun until 10:30), 12:30–15:00, 19:30–22:00",
+      "hours_status": "partial",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.182258605957031
+    },
+    {
+      "place_id": "2564be0698422249abbd00382133546661b63f21bb6fe9f8a55b5c23c92bdcfc",
+      "name": "Eneko Lisboa",
+      "category": "eat",
+      "lat": 38.7037,
+      "lon": -9.1765,
+      "hours_text": "Wed–Sat 19:00–22:30, closed Sun–Tue",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.495315551757812
+    },
+    {
+      "place_id": "8aaca3141475f56f25ed939e7b53ae4ffe6e70715171a2fd010a4a14d3df6844",
+      "name": "Restaurante Cantinho da Rosa",
+      "category": "eat",
+      "lat": 38.7145427,
+      "lon": -9.1458429,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -9.988424301147461
+    },
+    {
+      "place_id": "cc54592806921f3e65f20982893280a8d75e7a36381c1693942ab431d36bd090",
+      "name": "100 Maneiras",
+      "category": "eat",
+      "lat": 38.7147,
+      "lon": -9.145,
+      "hours_text": "Thu–Mon 19:00–22:30, closed Tue Wed",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.549572944641113
+    },
+    {
+      "place_id": "5aeddc4e356c1de3d10ca6a39814388d39c01daf7596a61e45ed7a7e76baad00",
+      "name": "Fifty Seconds",
+      "category": "eat",
+      "lat": 38.7746,
+      "lon": -9.0918,
+      "hours_text": "Tue–Thu 19:00–21:30, Fri Sat 12:30–14:00 & 19:00–21:30, closed Sun Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.926007270812988
+    },
+    {
+      "place_id": "3b80b13d6e22e642f265c1206a790fb86fb8a94474481d83021cdc848abc91e3",
+      "name": "Eleven",
+      "category": "eat",
+      "lat": 38.7307,
+      "lon": -9.1559,
+      "hours_text": "Daily 12:30–14:30 & 19:30–22:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food",
+        "nature"
+      ],
+      "score": -10.84967041015625
+    },
+    {
+      "place_id": "b8a903d9920c8a8e6fa2e27cc2520a4287b1a6ef36f393bb3b87a9f26ad6e95f",
+      "name": "Chapitô à Mesa",
+      "category": "eat",
+      "lat": 38.7116,
+      "lon": -9.134,
+      "hours_text": "Mon–Fri 12:00–00:00, Sat Sun 19:30–24:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.995012283325195
+    },
+    {
+      "place_id": "b984837bf36c1e7632468304479283081148c8e9e66409ca1ebe8a5bce5619c4",
+      "name": "Os Tibetanos",
+      "category": "eat",
+      "lat": 38.7197,
+      "lon": -9.14873,
+      "hours_text": "Mon-Fri 12:15-14:45 19:30-22:30, Sat 12:45-15:30 20:00-23:00, Sun and holidays 19:30-22:30",
+      "hours_status": "partial",
+      "interest_tags": [
+        "drinks",
+        "food"
+      ],
+      "score": -10.763206481933594
+    },
+    {
+      "place_id": "d0b42ecba789b8e49dce73331dd61fc0402d34f78c71f0985c1c62b3f3b4c90e",
+      "name": "Epur",
+      "category": "eat",
+      "lat": 38.7088,
+      "lon": -9.1399,
+      "hours_text": "Tue–Sat 19:30–23:00, closed Sun Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.745094299316406
+    },
+    {
+      "place_id": "295945c4843ab4552979d3dcc2173a8cee404cf0a769b0ea31d1ce62be58c26e",
+      "name": "Taberna Minhota",
+      "category": "eat",
+      "lat": 38.7135664,
+      "lon": -9.1437582,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.987479209899902
+    },
+    {
+      "place_id": "532830f78a12913172c38edcf0b77f57d48a7f73f54e213dd319743f9194a2e3",
+      "name": "Portas do Sol",
+      "category": "drink",
+      "lat": 38.711939,
+      "lon": -9.130035,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "drinks",
+        "food",
+        "nightlife",
+        "views"
+      ],
+      "score": -11.102680206298828
+    },
+    {
+      "place_id": "e4c94694ab763d07c94e86e6e8003cbacc8d8b7b3ecef7815b78d1f79ffff904",
+      "name": "Feitoria",
+      "category": "eat",
+      "lat": 38.6934,
+      "lon": -9.2105,
+      "hours_text": "Tue–Sat 19:00–22:30, closed Sun Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -10.715810775756836
+    },
+    {
+      "place_id": "549f70d50c104290eee050e8813444be760bd859b164aeb6122a8b8e48227d02",
+      "name": "Tamarind",
+      "category": "eat",
+      "lat": 38.71676,
+      "lon": -9.14426,
+      "hours_text": "Tue-Sun 11:30-15:00 18:30-23:30, Mon 18:30-23:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "food"
+      ],
+      "score": -11.197572708129883
+    },
+    {
+      "place_id": "81304a9bae79a474c77ddda27a9e3c22a3977deac467c6a0c1f62d61549e9ea7",
+      "name": "Mercado da Praça da Figueira",
+      "category": "eat",
+      "lat": 38.7141,
+      "lon": -9.1372,
+      "hours_text": "Mon–Sat 08:30–20:00, closed Sun",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "activity",
+        "food",
+        "shopping"
+      ],
+      "score": -11.124267578125
+    },
+    {
+      "place_id": "57c3f3c5270d928e4f03d9343211a34e7c376fc9ed1c9c565a3b946942a86a25",
+      "name": "Calouste Gulbenkian Museum",
+      "category": "see",
+      "lat": 38.736666666667,
+      "lon": -9.1541666666667,
+      "hours_text": "Wed–Mon 10:00–18:00, closed Tue",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "art",
+        "museum"
+      ],
+      "score": 8.239012718200684
+    },
+    {
+      "place_id": "b925dbe178e2adb04e8fa56f7bd4e1725d03c36485e53e4671dcc61c0b150ae4",
+      "name": "Quake - Lisbon Earthquake Centre",
+      "category": "do",
+      "lat": 38.697324,
+      "lon": -9.197069,
+      "hours_text": "10:00-18:00",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "activity",
+        "museum"
+      ],
+      "score": 5.6542205810546875
+    },
+    {
+      "place_id": "89b60ee4c7851cc2599b519dbe8cab98e38a727c71a5ab9d0aff5a11b169bb9a",
+      "name": "Museu Nacional dos Coches",
+      "category": "see",
+      "lat": 38.697778,
+      "lon": -9.199722,
+      "hours_text": "10:00-18:00",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "architecture",
+        "museum"
+      ],
+      "score": 5.929272651672363
+    },
+    {
+      "place_id": "889cf2fcfa9a18344105187eaf624844c08af67922d064da2c9db088836634e7",
+      "name": "Lisbon Oceanarium",
+      "category": "see",
+      "lat": 38.763526,
+      "lon": -9.09375,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "family"
+      ],
+      "score": 3.892404079437256
+    },
+    {
+      "place_id": "e6fd6b74ce5273fba46bfe8864dc59872bfd1e4bbbe35ff29f94bd0ebd90cece",
+      "name": "Cemitério dos Prazeres",
+      "category": "see",
+      "lat": 38.714016,
+      "lon": -9.169985,
+      "hours_text": "daily 09:00–16:30",
+      "hours_status": "parsed",
+      "interest_tags": [],
+      "score": 1.794607400894165
+    },
+    {
+      "place_id": "8dfc4f3305184155a43353e7dbacb5efe2a3e46ea22dfa914f5b555e644e6cdd",
+      "name": "Teatro Nacional Dona Maria II",
+      "category": "do",
+      "lat": 38.714807,
+      "lon": -9.139794,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "activity"
+      ],
+      "score": 0.6565921902656555
+    },
+    {
+      "place_id": "f5be4fab760bb32bf6353a075ed85ca4fe0051db3ded3af6dc2714ba10aff2a7",
+      "name": "Lisbon Cathedral",
+      "category": "see",
+      "lat": 38.70985,
+      "lon": -9.132983,
+      "hours_text": "Mon–Sat 10:00–18:30",
+      "hours_status": "parsed",
+      "interest_tags": [],
+      "score": 1.1615577936172485
+    },
+    {
+      "place_id": "48b09f8cdd90858546e706fe23078f07bc3c7fafd39d28b27f79609834570bf3",
+      "name": "Praça Dom Pedro IV",
+      "category": "see",
+      "lat": 38.713888888889,
+      "lon": -9.1394444444444,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [],
+      "score": 0.6199561357498169
+    },
+    {
+      "place_id": "67f1e11d0b24f02860b58838d4890041660e0c4bc68c1fbd8b2745efceffea93",
+      "name": "Lisbon Botanical Gardens",
+      "category": "see",
+      "lat": 38.7181,
+      "lon": -9.14895,
+      "hours_text": "Daily 10:00-17:00",
+      "hours_status": "parsed",
+      "interest_tags": [],
+      "score": 1.4507226943969727
+    },
+    {
+      "place_id": "03d40dec8d2bc944c97fb20385d1bea60de3725b4c9a6ece85bc85f844bd61af",
+      "name": "Museu da Marioneta",
+      "category": "see",
+      "lat": 38.7079,
+      "lon": -9.1561,
+      "hours_text": "Tue–Fri 10:00–18:00, Sat Sun closed Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "history",
+        "museum"
+      ],
+      "score": 0.42841678857803345
+    },
+    {
+      "place_id": "a4bf94a15421439ba6b82aa7f1dfa2a83ccae0ca15d128b18c26693a51f7b197",
+      "name": "Tejo Power Station",
+      "category": "see",
+      "lat": 38.695823,
+      "lon": -9.194977,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "history",
+        "museum"
+      ],
+      "score": -0.09931043535470963
+    },
+    {
+      "place_id": "7ad6cc361fafce48cac0258ff1315474cda1fef838f1987c85ddc8198a88eab2",
+      "name": "Aqueduto das Aguas Livres",
+      "category": "see",
+      "lat": 38.7223,
+      "lon": -9.1591,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "history",
+        "museum"
+      ],
+      "score": -0.8580262064933777
+    },
+    {
+      "place_id": "f846f468a4b29a3693efa3bc9ccb5a9fe10b2ea6a4f54ec09961acf95adb709b",
+      "name": "Museu Nacional de Arte Antiga",
+      "category": "see",
+      "lat": 38.704167,
+      "lon": -9.161667,
+      "hours_text": "Tue to Sun: 10:00-18:00; Closed Mon",
+      "hours_status": "partial",
+      "interest_tags": [
+        "art",
+        "museum"
+      ],
+      "score": -0.47346311807632446
+    },
+    {
+      "place_id": "08e8db910156e25b266b34bc78f49eebbec2a59a4b41ce2448cecdfe1f665af8",
+      "name": "Moda Lisboa",
+      "category": "do",
+      "lat": 38.7323393,
+      "lon": -9.1295133,
+      "hours_text": "March",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "activity"
+      ],
+      "score": -1.884828805923462
+    },
+    {
+      "place_id": "42d6a514eca643abd550589927292ad61a9d8ec7ba39330b074372e5deb5cf30",
+      "name": "Museu Militar de Lisboa",
+      "category": "see",
+      "lat": 38.713195,
+      "lon": -9.124201,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "history",
+        "museum"
+      ],
+      "score": -1.6114826202392578
+    },
+    {
+      "place_id": "9b21f1180cc4d0195599a01eb6584649697ee609ce66eb50f69abcf055e4127d",
+      "name": "Panteão Nacional",
+      "category": "see",
+      "lat": 38.715,
+      "lon": -9.125,
+      "hours_text": "Tue-Sun 10:00-17:00, platform 10:00-18:00 (closed Mondays, shorter hours in winter)",
+      "hours_status": "partial",
+      "interest_tags": [
+        "religious",
+        "views"
+      ],
+      "score": -1.5438898801803589
+    },
+    {
+      "place_id": "b52a4d37277440bbfa402ec8aeb34f1c0a33bd532279b99612ac58318e36848d",
+      "name": "Centro de Arte Moderna",
+      "category": "see",
+      "lat": 38.7354647,
+      "lon": -9.1540155,
+      "hours_text": "Daily 10:00 – 18:00, closed on Tuesdays, 10:00 – 21:00 on Saturdays",
+      "hours_status": "partial",
+      "interest_tags": [
+        "art",
+        "museum"
+      ],
+      "score": -2.7766096591949463
+    },
+    {
+      "place_id": "8127c3560ec05872c233e79cb8a0b48f49b6d0c4fa2fac6f2ce5c43cd168274c",
+      "name": "Museu de Sociedade de Geografia",
+      "category": "see",
+      "lat": 38.7167,
+      "lon": -9.1408,
+      "hours_text": "Mon–Fri 10:00–12:45 & 14:00–16:45, closed Sat Sun",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -3.2245373725891113
+    },
+    {
+      "place_id": "c2a45c52803dba7f3a4a364a13c20ef11650657a7031a29634470f4168a82168",
+      "name": "Fundação Arpad Szenes / Vieira da Silva",
+      "category": "see",
+      "lat": 38.72223,
+      "lon": -9.15576,
+      "hours_text": "Mon-Sat 11:00-19:00, Sun 10:00-18:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -3.9327635765075684
+    },
+    {
+      "place_id": "24a17ca91081430fd0a0c7be1117f85a88e4a053475868f34bf85f9982072c2c",
+      "name": "Museu Nacional do Azulejo",
+      "category": "see",
+      "lat": 38.7244,
+      "lon": -9.11389,
+      "hours_text": "Tue–Sun 10:00–13:00 & 14:00–18:00, closed Mon",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -4.018513202667236
+    },
+    {
+      "place_id": "ff3cec43ca279b1151df3836ddbb2e6485561c2a9f334fa552d1be8a94d82b6f",
+      "name": "Museu da Marinha",
+      "category": "see",
+      "lat": 38.69709722,
+      "lon": -9.20813889,
+      "hours_text": "May–Sep 10:00–18:00 daily, Oct–Apr 10:00–17 daily",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "museum",
+        "religious"
+      ],
+      "score": -4.549850940704346
+    },
+    {
+      "place_id": "d23f15f5160e1ac4a216556386a6f9a87e8228bd5366f4a29e8d790968c32bba",
+      "name": "Lisboa em Fado",
+      "category": "do",
+      "lat": 38.710545,
+      "lon": -9.13881,
+      "hours_text": "14:00-19:00",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "activity"
+      ],
+      "score": -5.682773590087891
+    },
+    {
+      "place_id": "801001302c80036305cb3f9b5eb2a9e48b20997948e2eb08af4745cdb90cd661",
+      "name": "Castelo de São Jorge",
+      "category": "see",
+      "lat": 38.71389,
+      "lon": -9.13333,
+      "hours_text": "Mar–Oct: daily 10:00–21:00, Nov–Feb daily 09:00–18:00",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "activity",
+        "architecture",
+        "history",
+        "nature"
+      ],
+      "score": -5.653780937194824
+    },
+    {
+      "place_id": "fcfc291a7fd0bb438f2f5cd312f9ea483aea73395490602d141d20ef11086c26",
+      "name": "Pavilhão do Conhecimento - Centro Ciência Viva",
+      "category": "see",
+      "lat": 38.762233,
+      "lon": -9.095607,
+      "hours_text": "Mon–Fri 10:00–18:00, Sat Sun & holidays 10:00–19:00",
+      "hours_status": "partial",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -6.787412643432617
+    },
+    {
+      "place_id": "6636b2762c375459cd873d7890aae2d433e8edf8bc420e066dbcc17001190c64",
+      "name": "Museu Colecção Berardo",
+      "category": "see",
+      "lat": 38.695521,
+      "lon": -9.208378,
+      "hours_text": "10:00-19:00",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "art",
+        "museum"
+      ],
+      "score": -6.758903980255127
+    },
+    {
+      "place_id": "c259f24e334a003b70a8bcd009fe9238ccb39f767fb616787cc2e407666b4acd",
+      "name": "Museum of Art, Architecture and Technology",
+      "category": "see",
+      "lat": 38.695908,
+      "lon": -9.193504,
+      "hours_text": "Wed–Mon 11:00–19:00 (Jun–Sep: Fri Sat until 22:00), closed Tue",
+      "hours_status": "partial",
+      "interest_tags": [
+        "architecture",
+        "art",
+        "museum"
+      ],
+      "score": -6.263068199157715
+    },
+    {
+      "place_id": "10c93607d5ea935f1d388d247cf0aa9d2174086d1a88bba1cfb16290cd716496",
+      "name": "Praça dos Restauradores",
+      "category": "see",
+      "lat": 38.715833,
+      "lon": -9.141667,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [],
+      "score": -6.8154072761535645
+    },
+    {
+      "place_id": "dd3fdb11be1bdf10cc5874cd924193eb25dd552a107080884729202cbeca42ac",
+      "name": "Museu da Carris",
+      "category": "see",
+      "lat": 38.702317,
+      "lon": -9.180492,
+      "hours_text": "Mon-Sat, 1000-1300 and 1400-1800",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -7.683972358703613
+    },
+    {
+      "place_id": "981d3f82c907946360c5ad5b9da3a43669eacb874015fadcae75a9529e06e3ee",
+      "name": "Praça da Figueira",
+      "category": "see",
+      "lat": 38.71373985,
+      "lon": -9.13786769,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [],
+      "score": -9.049324035644531
+    },
+    {
+      "place_id": "9ae3a4192dd2c690cd365454d131b05cec9b37f6f0fa9b34f679cfaf6ba4dba8",
+      "name": "Statue to Afonso de Albuquerque",
+      "category": "see",
+      "lat": 38.69667,
+      "lon": -9.20027,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "architecture"
+      ],
+      "score": -10.137968063354492
+    },
+    {
+      "place_id": "be6785a6d9797ca1111e96bc6e3b7c2af145a37ceb5bef49dc37718e5d5b8947",
+      "name": "Teleférico do Parque das Nações",
+      "category": "do",
+      "lat": 38.77339167,
+      "lon": -9.09143889,
+      "hours_text": "Summer 10:30–20:00, spring & autumn 11:00–19:00, winter 11:00–18:00",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "activity",
+        "nature"
+      ],
+      "score": -10.809418678283691
+    },
+    {
+      "place_id": "97640aba8d209182d22f5b1516fa4c5834c2e8b74064eeeba0d2d62b4b61970f",
+      "name": "Jardim Garcia de Orta",
+      "category": "see",
+      "lat": 38.77193,
+      "lon": -9.09185,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "nature"
+      ],
+      "score": -10.789606094360352
+    },
+    {
+      "place_id": "440a6a2e3c52e03854b2205c93a9617becfc26b030bee5f4a00b2f4f181ff060",
+      "name": "MUDE – Museu do Design e da Moda",
+      "category": "see",
+      "lat": 38.709145,
+      "lon": -9.1367,
+      "hours_text": "Temporarily closed for renovations; planned reopening 2023",
+      "hours_status": "unparsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -11.075757026672363
+    },
+    {
+      "place_id": "9718e8da923ad65743f59470b2023503b4092db226cbf65be2961ad0faf4eede",
+      "name": "Mosteiro dos Jerónimos",
+      "category": "see",
+      "lat": 38.69832,
+      "lon": -9.20665,
+      "hours_text": "Oct-May: Tue-Sun 10:00-17:30; May-Sep: Tue-Sun 10:00-18:30; last entry 30 min before closing; closed 1 Jan, Easter, 1 May, 13 Jun, and 25 Dec",
+      "hours_status": "partial",
+      "interest_tags": [
+        "religious"
+      ],
+      "score": -10.341182708740234
+    },
+    {
+      "place_id": "9d07086830ae4471e470f52a4d4c47eeb69fff1d28fcdafb1ca5d18a4c2ac332",
+      "name": "Monument to the Discoveries",
+      "category": "see",
+      "lat": 38.693611,
+      "lon": -9.205556,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [],
+      "score": -10.793203353881836
+    },
+    {
+      "place_id": "338ef1c3b35c956201c211f86c187571eaf825a5ebcc47a32ba54d9bf84f8cf9",
+      "name": "Igreja do Carmo",
+      "category": "see",
+      "lat": 38.712,
+      "lon": -9.14057,
+      "hours_text": "Oct-May: Mon-Sat 10:00-18:00; Jun-Sep: Mon-Sat 10:00-19:00; closed Sun, 1 Jan, 1 May, 25 Dec",
+      "hours_status": "partial",
+      "interest_tags": [
+        "museum",
+        "religious"
+      ],
+      "score": -11.01331615447998
+    },
+    {
+      "place_id": "8fbcfb7552948889e57d633471a256b8d71d0c189b0f4e2b9948f5d7a5091038",
+      "name": "Museu do Teatro Romano",
+      "category": "see",
+      "lat": 38.710469,
+      "lon": -9.132408,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "history",
+        "museum"
+      ],
+      "score": -10.954998970031738
+    },
+    {
+      "place_id": "4ef623e5e8827da41cec7bc48c4624dc223c784ef3fdc53812851e19d9afb30e",
+      "name": "Museu da Água",
+      "category": "see",
+      "lat": 38.719167,
+      "lon": -9.119167,
+      "hours_text": "Mon–Fri 10:00–12:30 & 13:30–17:30",
+      "hours_status": "parsed",
+      "interest_tags": [
+        "museum"
+      ],
+      "score": -10.802547454833984
+    },
+    {
+      "place_id": "4c4af31113e0f85f1fc0393b31edf36a646808e91b708730f3e8f78aeb5cec42",
+      "name": "Praça do Comércio",
+      "category": "see",
+      "lat": 38.7075,
+      "lon": -9.136389,
+      "hours_text": null,
+      "hours_status": "absent",
+      "interest_tags": [
+        "architecture"
+      ],
+      "score": -10.781423568725586
+    }
+  ]
+}

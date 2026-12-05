@@ -1,7 +1,8 @@
 """Pure deterministic clustering and conservative wall-clock scheduling."""
-from datetime import date, datetime, time, timedelta
+from datetime import date, timedelta
 import math
 import re
+import random
 import unicodedata
 
 from backend.rag.config import CONFIG_DIR, read_yaml
@@ -34,26 +35,83 @@ def travel(a, b):
     return math.ceil(km / (4.5 if km <= 1.5 else 18) * 60 + 10), 'walking' if km <= 1.5 else 'transit'
 
 
-def cluster(rows, days):
-    """Balanced nearest-neighbour clusters; null locations are allocated last."""
-    remaining = [r for r in rows if located(r)]
-    unlocated = [r for r in rows if not located(r)]
-    center = centroid(remaining)
-    sizes = [len(rows) // days] * days
-    order = [*range(1, days-1), 0, days-1] if days > 1 else [0]
-    for i in order[:len(rows) % days]:
-        sizes[i] += 1
-    groups = []
-    for size in sizes:
-        group = []
-        while remaining and len(group) < size:
-            anchor = centroid(group) or center
-            chosen = min(remaining, key=lambda r: (distance(anchor, r), r['place_id']))
-            group.append(chosen)
-            remaining.remove(chosen)
-        while unlocated and len(group) < size:
-            group.append(unlocated.pop(0))
-        groups.append(group)
+def cluster(rows, days, seed=0):
+    """Seeded k-means++ and capacity-constrained Lloyd iterations (+/- one)."""
+    points = sorted([r for r in rows if located(r)], key=lambda r: r['place_id'])
+    others = sorted([r for r in rows if not located(r)], key=lambda r: r['place_id'])
+    if not points:
+        return [others[i::days] for i in range(days)]
+    rng = random.Random(seed)
+    centers = [rng.choice(points)]
+    while len(centers) < days:
+        weights = [min(distance(r, c)**2 for c in centers) for r in points]
+        centers.append(rng.choices(points, weights=weights)[0] if sum(weights) else points[len(centers) % len(points)])
+    sizes = [len(rows)//days + int(i < len(rows) % days) for i in range(days)]
+    previous = None
+    for _ in range(20):
+        groups = [[] for _ in range(days)]
+        assigned = set()
+        edges = sorted((distance(r, c), r['place_id'], i, r) for r in points for i, c in enumerate(centers))
+        for _, key, i, row in edges:
+            if key not in assigned and len(groups[i]) < sizes[i]:
+                groups[i].append(row)
+                assigned.add(key)
+        for row in others:
+            i = next(i for i, g in enumerate(groups) if len(g) < sizes[i])
+            groups[i].append(row)
+        signature = tuple(tuple(sorted(r['place_id'] for r in g)) for g in groups)
+        if signature == previous:
+            break
+        previous = signature
+        centers = [centroid(g) or centers[i] for i, g in enumerate(groups)]
+    return groups
+
+
+def objective(groups, dates, table, interests=()):
+    """Estimated travel minutes plus 10,000 per hard scheduling violation.
+
+    Missing visits, missing required daily interests and excess daily travel are
+    violations. Route search already enforces opening hours and the 08:00–22:00
+    boundary. Meals are evaluated separately against the complete daily route.
+    """
+    from backend.agent.feasibility import route
+    return sum(route(group, day, table)[2] + 10000*hard_violations(group, day, dates, table, interests)
+               for group, day in zip(groups, dates, strict=True))
+
+
+def hard_violations(group, day, dates, table, interests):
+    from backend.agent.feasibility import route
+    count = len(route(group, day, table)[1])
+    # Dinner ends no earlier than 20:15; two subsequent hour-long drinks
+    # cannot finish by 22:00 even before travel is added.
+    if day != dates[-1]:
+        count += max(0, sum(r['category'] == 'drink' for r in group)-1)
+    if len(dates) <= 5:
+        count += sum(tag not in {'food', 'drinks', 'nightlife'} and not any(
+            tag in r.get('interest_tags', []) or tag == 'see' and r['category'] == 'see' for r in group) for tag in interests)
+    return count
+
+
+def local_search(groups, dates, table, interests=()):
+    """Accept only strictly improving balanced swaps, never worsening a day."""
+    groups = [list(g) for g in groups]
+    current = objective(groups, dates, table, interests)
+    for _ in range(4):
+        improved = False
+        for i in range(len(groups)):
+            for j in range(i+1, len(groups)):
+                for a in range(len(groups[i])):
+                    for b in range(len(groups[j])):
+                        before = [hard_violations(groups[k], dates[k], dates, table, interests) for k in (i, j)]
+                        groups[i][a], groups[j][b] = groups[j][b], groups[i][a]
+                        after = [hard_violations(groups[k], dates[k], dates, table, interests) for k in (i, j)]
+                        value = objective(groups, dates, table, interests)
+                        if value < current and all(a <= b for a, b in zip(after, before, strict=True)):
+                            current, improved = value, True
+                        else:
+                            groups[i][a], groups[j][b] = groups[j][b], groups[i][a]
+        if not improved:
+            break
     return groups
 
 
@@ -116,155 +174,124 @@ def fits_hours(row, start, end):
 
 
 def schedule_day(rows, day, currency, overall_center, *, hotel=None):
-    pending = [dict(row) for row in rows]
+    from backend.agent.feasibility import Feasibility, route, render
+    rows = [dict(r) for r in rows]
     meals = 0
-    for row in pending:
+    for row in rows:
         if row['category'] == 'eat':
             row['slot'] = row.get('slot') if row.get('slot') in {'lunch', 'dinner'} else ('lunch' if meals == 0 else 'dinner')
             meals += 1
-    items, issues = [], []
-    cursor = datetime.combine(day, time(8, 15) if hotel else time(8))
-    previous = hotel_anchor(hotel)
-    anchor = centroid(rows)
-    while pending:
-        options = []
-        for row in pending:
-            # Unlocated visits cannot interrupt a route with verified coordinates.
-            if not located(row) and any(located(r) for r in pending):
-                continue
-            minutes, mode = travel(previous, row)
-            earliest, latest = window(row)
-            if row['category'] != 'eat' and any(r['category'] == 'eat' and r.get('slot') == 'dinner' for r in pending):
-                latest = min(latest, 18*60+30)
-            start = max(cursor + timedelta(minutes=minutes), datetime.combine(day, time()) + timedelta(minutes=earliest))
-            finish = datetime.combine(day, time()) + timedelta(minutes=latest)
-            while start + timedelta(minutes=duration(row)) <= finish:
-                end = start + timedelta(minutes=duration(row))
-                known = fits_hours(row, start, end)
-                if known is None:
-                    low, high = default_window(row)
-                    midnight = datetime.combine(day, time())
-                    if start < midnight + timedelta(minutes=low):
-                        start = midnight + timedelta(minutes=low)
-                        continue
-                    if end > midnight + timedelta(minutes=high):
-                        break
-                if known is not False:
-                    origin = previous or overall_center or anchor
-                    proximity = distance(origin, row) if origin and located(row) else 0
-                    options.append((start, proximity, row['place_id'], row, end, known, minutes, mode))
-                    break
-                start += timedelta(minutes=5)
-        if not options:
-            issues.extend(dict(name='hours_conflict', severity='error', item_ids=[r['place_id']],
-                               message=f"{r['name']}: no feasible opening/visiting slot on {day}.") for r in pending)
-            break
-        # Do not consume a meal's last feasible window with a flexible visit.
-        meals_due = [o for o in options if o[3]['category'] in {'eat', 'drink'}]
-        flexible = [o for o in options if o[3]['category'] not in {'eat', 'drink'}]
-        if meals_due and flexible:
-            urgent = [meal for meal in meals_due if any(
-                other[4] + timedelta(minutes=travel(other[3], meal[3])[0] + duration(meal[3])) >
-                datetime.combine(day, time()) + timedelta(minutes=window(meal[3])[1]) for other in flexible)]
-            if urgent:
-                options = urgent
-        # Earliest feasible slots reserve lunch/dinner; proximity breaks ties.
-        start, _, _, row, end, known, minutes, mode = min(options, key=lambda value: value[:3])
-        pending.remove(row)
-        item = dict(id=f"{day}:{row['place_id']}", place_id=row['place_id'], start=start.isoformat(), end=end.isoformat(),
-                    place=row['name'], category=row['category'], cost=None, currency=currency,
-                    chunk_ids=[], tool_result_ids=[row['_result_id']], duration_assumed=True,
-                    hours_status='known' if known is True else 'unknown', travel_minutes=minutes,
-                    travel_mode=mode, travel_estimate='estimated, not routed', flags=list(row.get('_schedule_flags', [])))
-        if located(row):
-            item.update(coords={'lat': row['lat'], 'lon': row['lon']}, coord_tool_result_id=row['_result_id'])
-        else:
-            item['flags'].append('approximate_location')
-        items.append(item)
-        cursor, previous = end, row
-    return items, issues
+    table = Feasibility(rows, [day])
+    visits, missing, _ = route(rows, day, table, hotel, overall_center)
+    issues = [dict(name='hours_conflict', severity='error', item_ids=[r['place_id']],
+                   message=f"{r['name']}: no feasible opening/visiting slot on {day}.") for r in missing]
+    return render(visits, day, currency, table), issues
 
 
 def schedule(rows, dates, currency, *, hotel=None, seed=0, eat_pool=None, interests=()):
-    """No model calls. Seed selects deterministic cluster order during repair."""
-    assert all(r['category'] in DURATIONS for r in rows), 'Only activity categories can be scheduled'
+    """Construct feasible routes, substituting retrieved alternatives without a model."""
+    from backend.agent.feasibility import Feasibility, route, render
     dates = [date.fromisoformat(d) if isinstance(d, str) else d for d in dates]
-    groups = cluster([r for r in rows if r['category'] != 'eat'], len(dates))
-    if seed:
-        shift = seed % len(groups)
-        groups = groups[shift:] + groups[:shift]
-    center = centroid([r for r in rows if r['category'] != 'eat'])
-    # Spread requested interests without moving meals into geographic clusters.
-    if len(dates) <= 5:
-        for tag in interests:
-            for group in groups:
-                if any(tag in r.get('interest_tags', []) for r in group):
-                    continue
-                donor = next((g for g in groups if sum(tag in r.get('interest_tags', []) for r in g) > 1), None)
-                if donor:
-                    row = next(r for r in donor if tag in r.get('interest_tags', []))
-                    replacement = next((r for r in group if not (set(interests) & set(r.get('interest_tags', [])))), None)
-                    donor.remove(row)
-                    group.append(row)
-                    if replacement:
-                        group.remove(replacement)
-                        donor.append(replacement)
-    # Exchange visits when their assigned day is explicitly closed, preserving balance.
-    def usable(row, day):
-        low, high = window(row)
-        return any(fits_hours(row, datetime.combine(day, time()) + timedelta(minutes=m),
-                             datetime.combine(day, time()) + timedelta(minutes=m+duration(row))) is not False
-                   for m in range(low, high-duration(row)+1, 15))
-    for i, group in enumerate(groups):
-        for j, row in enumerate(list(group)):
-            if usable(row, dates[i]):
-                continue
-            swapped = False
-            for k, other in enumerate(groups):
-                if k == i or not usable(row, dates[k]):
-                    continue
-                for n, replacement in enumerate(other):
-                    if usable(replacement, dates[i]):
-                        group[j], other[n] = replacement, row
-                        swapped = True
-                        break
-                if swapped:
-                    break
+    pool = {r['place_id']: r for r in (eat_pool or rows)}
+    pool.update({r['place_id']: r for r in rows})
+    table = Feasibility(list(pool.values()), dates)
+    sights = [r for r in rows if r['category'] != 'eat']
+    center = centroid(sights)
+    alternatives = [local_search(cluster(sights, len(dates), seed+i), dates, table, interests) for i in range(3)]
+    groups = min(alternatives, key=lambda g: objective(g, dates, table, interests))
     selected_eats = {r['place_id'] for r in rows if r['category'] == 'eat'}
-    eats = {r['place_id']: r for r in (eat_pool or []) if r['category'] == 'eat'}
-    eats.update({r['place_id']: r for r in rows if r['category'] == 'eat'})
-    references = []
-    for day, group in zip(dates, groups, strict=True):
-        preliminary, _ = schedule_day(group, day, currency, center)
-        by_id = {r['place_id']: r for r in group}
-        ordered = [by_id[item['place_id']] for item in preliminary if item['category'] != 'drink']
-        midday = next((by_id[item['place_id']] for item in preliminary if item['start'][11:16] >= '12:00' and item['category'] != 'drink'), None)
-        references.append((midday or (ordered[len(ordered)//2] if ordered else None), ordered[-1] if ordered else None))
+    used = {r['place_id'] for g in groups for r in g}
+    substitutions = [[] for _ in dates]
+    errors = [[] for _ in dates]
 
-    def meal(index, slot, reference):
-        if not eats:
-            return
-        available = list(eats.values())
-        nearby = [r for r in available if reference and located(reference) and located(r) and distance(reference, r) <= 1.5]
+    def meal_options(group, day, slot):
+        visits, _, _ = route(group, day, table, hotel, center)
+        ordered = [v for v in visits if v[0]['category'] not in {'eat', 'drink'}]
+        reference = (next((v[0] for v in ordered if v[1] >= 720), ordered[len(ordered)//2][0] if ordered else None)
+                     if slot == 'lunch' else ordered[-1][0] if ordered else None)
+        reference = reference or hotel_anchor(hotel)
+        available = [r for r in pool.values() if r['category'] == 'eat' and r['place_id'] not in used and table.allowed(r, day, slot)]
         def proximity(r):
-            return distance(reference, r) if reference and located(reference) and located(r) else math.inf
-        if nearby:
-            chosen = min(nearby, key=lambda r: (r['place_id'] not in selected_eats, proximity(r), -float(r.get('score', 0)), r['place_id']))
-        else:
-            chosen = min(available, key=lambda r: (proximity(r), r['place_id'] not in selected_eats, -float(r.get('score', 0)), r['place_id']))
-        flags = ['meal_far'] if math.isfinite(proximity(chosen)) and proximity(chosen) > 1.5 else []
-        groups[index].append({**chosen, 'slot': slot, '_schedule_flags': flags})
-        del eats[chosen['place_id']]
+            return distance(reference, r) if reference and located(reference) and located(r) else (distance(reference, r) if reference and located(r) else math.inf)
+        def key(r):
+            km = proximity(r)
+            return (km > 1.5, r['place_id'] not in selected_eats if km <= 1.5 else km,
+                    km if km <= 1.5 else r['place_id'] not in selected_eats, -float(r.get('score', 0)), r['place_id'])
+        return [{**r, 'slot': slot, '_schedule_flags': ['meal_far'] if proximity(r) > 1.5 else []} for r in sorted(available, key=key)]
 
-    # Reserve a lunch for each day before allocating optional dinners.
-    for index, reference in enumerate(references):
-        meal(index, 'lunch', reference[0])
-    for index, reference in enumerate(references):
-        if index < len(dates)-1 and (any(slot_for(r) == 'evening' for r in groups[index]) or len(groups[index]) >= 4):
-            meal(index, 'dinner', reference[1])
+    def replacements(row, day):
+        tags = set(row.get('interest_tags', []))
+        return sorted((r for r in pool.values() if r['place_id'] not in used and r['category'] == row['category']
+                       and (not tags or tags & set(r.get('interest_tags', []))) and table.allowed(r, day, slot_for(r))),
+                      key=lambda r: (-float(r.get('score', 0)), r['place_id']))
+
+    def improve(index, slot=None):
+        group, day = groups[index], dates[index]
+        # Replace one unschedulable sight at a time; only accept fewer omissions.
+        for _ in range(len(group)+1):
+            visits, missing, _ = route(group, day, table, hotel, center)
+            options = meal_options(group, day, slot) if slot else [None]
+            for meal in options:
+                trial = group + ([meal] if meal else [])
+                if not route(trial, day, table, hotel, center)[1]:
+                    if meal:
+                        group.append(meal)
+                        used.add(meal['place_id'])
+                    return
+            changed = False
+            # If the meal cannot fit, any existing stop may be responsible.
+            blocked = missing or list(group)
+            for old in blocked:
+                for replacement in replacements(old, day):
+                    new = {**replacement, 'slot': slot_for(old)}
+                    trial = [new if r['place_id'] == old['place_id'] else r for r in group]
+                    meals = meal_options(trial, day, slot) if slot else [None]
+                    for meal in meals:
+                        augmented = trial + ([meal] if meal else [])
+                        omissions = route(augmented, day, table, hotel, center)[1]
+                        if (not omissions if slot else len(omissions) < len(missing)):
+                            used.remove(old['place_id'])
+                            used.add(new['place_id'])
+                            group[:] = augmented
+                            if meal:
+                                used.add(meal['place_id'])
+                            reason = 'closed_or_window' if not table.allowed(old, day, slot_for(old)) else 'hours_or_daily_travel_cap'
+                            substitutions[index].append(dict(dropped=old['place_id'], reason=reason, replacement=new['place_id']))
+                            changed = True
+                            break
+                    if changed:
+                        break
+                if changed:
+                    break
+            if slot and changed:
+                return
+            if not changed:
+                break
+        if slot:
+            errors[index].append(dict(name='day_without_meal', severity='error',
+                                      message=f'{day}: no open eating place can be placed for {slot} within the daily travel cap.'))
+
+    # Reserve mandatory lunches before optional dinners, avoiding cross-day reuse.
+    for index in range(len(dates)):
+        improve(index)
+        if eat_pool is not None or 'food' in interests or selected_eats:
+            improve(index, 'lunch')
+    for index, group in enumerate(groups):
+        evening = any(r['category'] == 'drink' for r in group)
+        extra_selected_meal = any(r['place_id'] in selected_eats for r in meal_options(group, dates[index], 'dinner'))
+        if index < len(dates)-1 and (evening or extra_selected_meal):
+            before = len(errors[index])
+            improve(index, 'dinner')
+            if not evening:
+                del errors[index][before:]
     days, issues, anchors = [], [], []
     for index, (day, group) in enumerate(zip(dates, groups, strict=True)):
-        items, errors = schedule_day(group, day, currency, center, hotel=hotel)
+        visits, missing, minutes = route(group, day, table, hotel, center)
+        items = render(visits, day, currency, table)
+        issues.extend(errors[index])
+        for row in missing:
+            issues.append(dict(name='hours_conflict', severity='error', item_ids=[row['place_id']],
+                               message=f"{row['name']}: no feasible opening/visiting slot on {day} within the daily travel cap; alternatives exhausted."))
         if index == 0 and hotel:
             check_in = dict(id=f'{day}:hotel', start=f'{day}T08:00:00', end=f'{day}T08:15:00',
                                 place=hotel['name'], category='hotel', cost=str(hotel['total_price']), currency=hotel['currency'],
@@ -274,8 +301,9 @@ def schedule(rows, dates, currency, *, hotel=None, seed=0, eat_pool=None, intere
                 check_in.update(coords={'lat': hotel['latitude'], 'lon': hotel['longitude']}, coord_tool_result_id=hotel['_result_id'])
             items.insert(0, check_in)
         days.append({'date': day.isoformat(), 'items': items})
-        issues.extend(errors)
-        anchors.append({'date': day.isoformat(), 'anchor': 'hotel' if hotel_anchor(hotel) else 'centroid', 'center': ({'lat': hotel['latitude'], 'lon': hotel['longitude']} if hotel_anchor(hotel) else centroid([r for r in group if r['category'] != 'eat']))})
+        anchors.append({'date': day.isoformat(), 'anchor': 'hotel' if hotel_anchor(hotel) else 'centroid',
+                        'center': ({'lat': hotel['latitude'], 'lon': hotel['longitude']} if hotel_anchor(hotel) else centroid([r for r in group if r['category'] != 'eat'])),
+                        'substitutions': substitutions[index], 'travel_minutes': minutes})
     return {'trip': {'start_date': dates[0].isoformat(), 'end_date': dates[-1].isoformat(), 'currency': currency}, 'days': days}, issues, anchors
 
 
