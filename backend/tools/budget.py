@@ -42,7 +42,7 @@ def calculate_budget(itinerary, budget, *, travelers=1, assumed=True, missing_lo
         listed_activity_min=sum((i.cost for i in listed), Decimal(0)),
         listed_activity_max=sum((i.cost_max if i.cost_max is not None else i.cost for i in listed), Decimal(0)),
         unpriced_count=sum(i.cost is None or i.cost_basis == 'unknown' or i.currency != itinerary.trip.currency for i in items), headroom_for_unpriced=amount-high,
-        traveler_assumption='per traveler, 1 traveler assumed' if assumed else f'per traveler, totals for {travelers} travelers requested')
+        traveler_assumption='per traveler, 1 traveler assumed' if assumed else f"per traveler, totals for {travelers} {'traveler' if travelers == 1 else 'travelers'} requested")
     return status, True if status == 'confirmed_within_budget' else False if status == 'over_budget' else None, breakdown
 
 

@@ -10,7 +10,7 @@ preferences. It retrieves independent `search_places` evidence concurrently per 
 unique place IDs/names, and keeps at most 40 candidates. Sparse results produce
 an explicit count instead of repeated visits. The normal runtime supplies tool
 start/end events and stores the evidence. Stages have observability spans:
-`agent.pipeline.candidates`, `.selected`, `.scheduled`, `.verified`.
+`agent.pipeline.candidates`, `.selected`, `.scheduled`, `.pricing`, `.verified`.
 
 One structured selection call receives bounded aliases, compact untrusted data
 and explicitly synthetic examples. Unknown aliases, duplicate selections,
@@ -18,8 +18,8 @@ missing interest coverage and invalid meal categories receive at most two
 repairs. Retrieval-order round-robin selection is the deterministic fallback.
 The trace and response diff expose `selection_source` and `anchor`.
 
-Scheduling is pure Python: balanced geographic groups, nearest-neighbour order,
-meal windows, conservative travel estimates and assumed visit durations. The
+Scheduling is pure Python: seeded balanced k-means++ groups, opening-window
+feasibility tables, conservative travel estimates and assumed visit durations. The
 arrival/departure days have fewer activity stops. Extra model choices are
 alternatives, not permission to increase pace. Hours are reparsed with ingestion's
 `hours()` function; unknown weekdays or unparsed text never establish opening.
@@ -39,9 +39,11 @@ not routed directions. Unknown activity costs mean the full budget is unknown.
 No activity price is invented by a model or inferred from a price tier. Listed prices originate in the parsed place row; see [budget status](HOTELS_AND_BUDGET.md).
 
 Verification checks identity, duplicates, hours, travel cap, overlap, budget and
-evidence. `agent.daily_travel_minutes` controls the daily travel cap. At most two
-selection/scheduling repairs follow verification failure; the best remaining
-candidate exposes its issues and explicitly says it is not validated.
+evidence. `agent.daily_travel_minutes` controls the daily travel cap. Scheduling
+repairs do not call the model. Selection-level deficiencies permit at most two
+selection repairs. Stop after two attempts without a lower error count, or eight
+total attempts. Return the earliest candidate with the fewest error issues; an
+unresolved candidate explicitly says it is not validated.
 
 ## Offline verification
 
@@ -52,8 +54,10 @@ make typecheck
 pytest -q
 ```
 
-The fixtures are synthetic scripted tests of the pipeline, not measured model
-behavior. The Alfama wikitext fixture is unchanged and retains its existing
+Scripted provider fixtures test the pipeline, not model behavior. The saved
+Lisbon feasibility pool contains real Wikivoyage listings and synthetic hotel
+coordinates, with revisions and attribution in its README. The Alfama wikitext
+fixture is unchanged and retains its existing
 provenance. Contract snapshots intentionally add itinerary metadata and optional
 validator interests; the D2 `search_places` schema is unchanged.
 
@@ -73,7 +77,8 @@ python -m backend.agent.cli 'Plan five days in Lisbon from 2027-04-10 through 20
 
 Inspect `tool_trace` for distinct `search_places` calls, the selection source and
 centroid anchors. Inspect place IDs, evidence IDs, unique activity names, day
-counts and unknown activity costs. Hotel coordinates must remain absent. Repeat
+counts and unknown activity costs. Synthetic hotel coordinates retain their
+explicit provenance; legacy quotes without coordinates use centroid anchors. Repeat
 with `legacy_planning: true` only for deliberate A/B testing, then restore false.
 Live model quality and corpus sufficiency must be measured separately.
 
@@ -117,3 +122,51 @@ Run the synthetic regressions with:
 ```bash
 python -m pytest -q tests/unit/test_plan_quality.py tests/unit/test_plan_pipeline.py
 ```
+
+## Feasibility-first scheduling
+
+`backend/agent/feasibility.py` parses each candidate once using the ingestion
+parser. A request-scoped table stores allowed start minutes for each date and
+meal slot. Explicitly closed minutes are excluded. Unknown hours remain unknown
+and use the configured category windows. No opening hours are invented.
+
+`cluster()` uses seeded k-means++ initialization and capacity-constrained Lloyd
+iterations, keeping group sizes within one stop. Three deterministic seeds are
+compared. Balanced local swaps must lower the documented travel-plus-violation
+objective without adding hard violations to either affected day. Evening visits
+are spread so a required dinner can fit before the end of the day.
+
+The bounded route search enforces opening intervals, 08:00–22:00, conservative
+inter-stop travel and the configured daily travel cap before accepting a stop.
+Mandatory lunches are allocated before dinners. Open selected meals within
+1.5 km are preferred, then other nearby retrieved meals. Otherwise use the nearest
+open alternative with `meal_far`; distance alone is not a rejection. The full
+route must still respect the travel cap. Used places are never repeated.
+
+Closed or unplaceable stops are substituted from unused retrieved rows of the
+same category with a shared interest, in retrieval-score order. The trace records
+`substitutions` with dropped ID, reason and replacement ID. Failure reports the
+date and meal slot, or the unscheduled stop. This is bounded heuristic search,
+not a proof that every possible arrangement of the pool was exhausted. It never
+makes a failed hard constraint acceptable; the unchanged validator remains the
+final independent check.
+
+A request-wide conversion cache keys Decimal amount, source currency and target
+currency. Identical conversions share the original evidence ID across repairs.
+`plan_pipeline.data.duration_ms` contains that attempt's candidate, selection,
+scheduling, pricing and verification times; `duration_total_ms` is cumulative.
+The response diff retains the legacy four-key `duration_ms` mapping and adds
+`stage_duration_ms: {attempts: [...], total: {...}}`, including pricing separately,
+plus `error_counts` and the best candidate's substitutions. Durations are measured,
+not performance promises. The singular traveler text uses “1 traveler”.
+
+Offline regression command:
+
+```bash
+python -m pytest -q tests/unit/test_feasible_scheduler.py
+```
+
+The fixture-only timing test uses a 40-candidate pool and an 18-stop selection.
+It excludes retrieval, models, pricing, database and network latency. Live runs
+must independently check a returned itinerary, zero error issues and the legacy
+`budget_met` mapping. Unknown costs can correctly leave `budget_status=unknown`.

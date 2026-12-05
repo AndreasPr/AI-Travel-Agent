@@ -216,36 +216,52 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
     target = min(target, len(rows))
     best, repair = None, None
     chosen, source = [], 'fallback'
-    for attempt in range(3):
-        # First repair reschedules the existing selection; only then reselect.
-        if attempt != 1:
+    converted, attempts, error_counts = {}, [], []
+    stagnant = 0
+    selection_repairs = 0
+    for attempt in range(8):
+        attempt_times = dict(candidates=timings['candidates'] if attempt == 0 else 0.0, selection=0.0, scheduling=0.0, pricing=0.0, verification=0.0)
+        # Scheduling failures never trigger another model selection.
+        if attempt == 0 or (attempt > 1 and selection_repairs < 2 and needs_selection_repair(repair or [], chosen, groups, len(dates))):
+            selection_repairs += int(attempt > 0)
             started = perf_counter()
             with span('agent.pipeline.selected'):
                 chosen, source = await select(rows, groups, target, len(dates), generate, repair)
-            timings['selection'] += (perf_counter()-started)*1000
+            attempt_times['selection'] = (perf_counter()-started)*1000
+            timings['selection'] += attempt_times['selection']
         unique, dropped = collapse_complexes(chosen)
         hotel = choose_hotel(hotel_quotes, unique, budget)
         started = perf_counter()
         with span('agent.pipeline.scheduled'):
             candidate, issues, anchors = schedule(unique, dates, currency, hotel=hotel, seed=attempt,
                                                   eat_pool=list(merged.values()), interests=groups)
+        attempt_times['scheduling'] = (perf_counter()-started)*1000
+        timings['scheduling'] += attempt_times['scheduling']
+        started = perf_counter()
+        with span('agent.pipeline.pricing'):
             travelers, _ = traveler_count(message)
-            await price_activities(candidate, list(merged.values()), execute, travelers)
+            await price_activities(candidate, list(merged.values()), execute, travelers, converted=converted)
             candidate = Itinerary.model_validate(candidate).model_dump(mode='json')
-        timings['scheduling'] += (perf_counter()-started)*1000
+        attempt_times['pricing'] = (perf_counter()-started)*1000
         started = perf_counter()
         with span('agent.pipeline.verified'):
             result = await execute('validate_itinerary', {'itinerary': candidate, 'budget': str(budget), 'interests': groups})
             issues.extend(result['data']['issues'] if result['status'] == 'ok' else [dict(name='validation_unavailable', severity='error', message='Validation unavailable')])
             issues.extend(coverage_issues(candidate, list(merged.values()), groups))
-        timings['verification'] += (perf_counter()-started)*1000
+        attempt_times['verification'] = (perf_counter()-started)*1000
+        timings['verification'] += attempt_times['verification']
+        attempts.append(dict(attempt_times))
         trace = {'stage': 'verified', 'selection_source': source, 'anchor': anchors[0]['anchor'], 'days': anchors,
-                 'dropped_aliases': dropped, 'duration_ms': dict(timings)}
+                 'dropped_aliases': dropped, 'duration_ms': dict(attempt_times),
+                 'substitutions': [s for day in anchors for s in day.get('substitutions', [])]}
         output.tool_trace.append({'tool': 'plan_pipeline', 'status': 'ok' if not any(i['severity'] == 'error' for i in issues) else 'error', 'data': trace})
         errors = sum(i['severity'] == 'error' for i in issues)
-        if best is None or errors < best[0]:
-            best = errors, candidate, issues, trace
-        if not errors:
+        trace['error_count'] = errors
+        trace['duration_total_ms'] = {**timings, 'pricing': sum(a['pricing'] for a in attempts)}
+        error_counts.append(errors)
+        stagnant = 0 if best is None or errors < best[0] else stagnant+1
+        best = fewest_errors(best, (errors, candidate, issues, trace))
+        if not errors or stagnant >= 2:
             break
         repair = issues
     _, candidate, issues, trace = best
@@ -254,10 +270,12 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
         candidate['days'] = [d for d in candidate['days'] if d['date'] == worker_day]
     agent._accept(state, candidate, budget, None, issues, output)
     output.diff = {'selection_source': trace['selection_source'], 'anchor': trace['anchor'],
-                   'duration_ms': dict(timings), 'dropped_aliases': trace['dropped_aliases']}
+                   'duration_ms': dict(timings), 'dropped_aliases': trace['dropped_aliases'],
+                   'stage_duration_ms': {'attempts': attempts, 'total': {**timings, 'pricing': sum(a['pricing'] for a in attempts)}},
+                   'error_counts': error_counts, 'substitutions': trace['substitutions']}
     state['trip_request'] = request.message
     if any(i['severity'] == 'error' for i in issues):
-        output.message = 'This is the best candidate after two repairs; unresolved issues are listed. It is not a validated plan.'
+        output.message = 'This is the candidate with the fewest errors after bounded repairs; unresolved issues are listed. It is not a validated plan.'
     if requested_hotels(message) and hotel is None:
         output.message += ' I cannot find a synthetic hotel quote in the requested currency within budget; lodging is not included.'
         from backend.tools.budget import apply_budget
@@ -277,3 +295,18 @@ def coverage_issues(candidate, rows, groups):
         if (len(days) <= 5 and missing) or (len(days) > 5 and sum(covered) < math.ceil(len(days)/2)):
             issues.append(dict(name='interest_not_covered', severity='error', message=f"{group}: insufficient daily coverage; missing {', '.join(missing)}"))
     return issues
+
+
+def fewest_errors(previous, candidate):
+    """Keep the earliest best candidate, including its own validation issues."""
+    return candidate if previous is None or candidate[0] < previous[0] else previous
+
+
+def needs_selection_repair(issues, chosen, groups, days):
+    """Daily placement failures are not selection failures when enough rows exist."""
+    if any(i['name'] in {'duplicate_place', 'unknown_alias'} for i in issues):
+        return True
+    if not any(i['name'] == 'interest_not_covered' for i in issues):
+        return False
+    required = days if days <= 5 else math.ceil(days/2)
+    return any(sum(tag in r.get('interest_tags', []) or tag == 'see' and r['category'] == 'see' for r in chosen) < required for tag in groups)
