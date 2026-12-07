@@ -81,3 +81,6 @@ perf/results/*-synthetic.json
 # Local documentation review checklist
 /docs/TODO-results.md
 /docs/interview-notes.md
+# Downloaded model weights never belong in source or images.
+*.safetensors
+pytorch_model*.bin

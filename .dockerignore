@@ -24,3 +24,7 @@ coverage.xml
 **/.env
 **/.env.*
 **/.terraform
+
+# Downloaded model weights never belong in source or images.
+*.safetensors
+pytorch_model*.bin

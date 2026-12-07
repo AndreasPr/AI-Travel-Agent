@@ -1,0 +1,444 @@
+{
+  "latency": {
+    "cold": {
+      "query_embedding": {
+        "n": 20,
+        "p50_ms": 147.6267704856582,
+        "p95_ms": 574.5903457980651
+      },
+      "vector_sql": {
+        "n": 20,
+        "p50_ms": 9.230584022589028,
+        "p95_ms": 12.231220852117987
+      },
+      "fts_sql": {
+        "n": 20,
+        "p50_ms": 10.121645987965167,
+        "p95_ms": 18.274797886260796
+      },
+      "rrf": {
+        "n": 20,
+        "p50_ms": 0.05727051757276058,
+        "p95_ms": 0.06656423502136022
+      },
+      "cross_encoder": {
+        "n": 20,
+        "p50_ms": 119.66689603286795,
+        "p95_ms": 164.37773782818135
+      },
+      "mmr": {
+        "n": 20,
+        "p50_ms": 649.663791526109,
+        "p95_ms": 761.7381166812266
+      }
+    },
+    "warm": {
+      "query_embedding": {
+        "n": 20,
+        "p50_ms": 9.38312549260445,
+        "p95_ms": 10.315681548672728
+      },
+      "vector_sql": {
+        "n": 20,
+        "p50_ms": 9.050958004081622,
+        "p95_ms": 13.031165205757134
+      },
+      "fts_sql": {
+        "n": 20,
+        "p50_ms": 9.561687998939306,
+        "p95_ms": 12.013833620585503
+      },
+      "rrf": {
+        "n": 20,
+        "p50_ms": 0.05837497883476317,
+        "p95_ms": 0.06352563214022666
+      },
+      "cross_encoder": {
+        "n": 20,
+        "p50_ms": 54.158791521331295,
+        "p95_ms": 60.78059169522021
+      },
+      "mmr": {
+        "n": 20,
+        "p50_ms": 636.6242914809845,
+        "p95_ms": 714.3764583161101
+      }
+    }
+  },
+  "samples": {
+    "cold": [
+      {
+        "query_embedding": 7026.700040965807,
+        "vector_sql": 10.929082985967398,
+        "fts_sql": 32.202708011027426,
+        "rrf": 0.05866697756573558,
+        "cross_encoder": 481.97358299512416,
+        "mmr": 649.5594170410186
+      },
+      {
+        "query_embedding": 150.7319159572944,
+        "vector_sql": 8.841625007335097,
+        "fts_sql": 10.707999987062067,
+        "rrf": 0.05508295726031065,
+        "cross_encoder": 121.15000002086163,
+        "mmr": 661.664292041678
+      },
+      {
+        "query_embedding": 144.51625000219792,
+        "vector_sql": 10.0402079988271,
+        "fts_sql": 11.276124976575375,
+        "rrf": 0.05466700531542301,
+        "cross_encoder": 118.18379204487428,
+        "mmr": 649.4650000240654
+      },
+      {
+        "query_embedding": 181.62191601004452,
+        "vector_sql": 10.85633400361985,
+        "fts_sql": 10.544416029006243,
+        "rrf": 0.05725002847611904,
+        "cross_encoder": 132.06450000870973,
+        "mmr": 964.788583049085
+      },
+      {
+        "query_embedding": 235.00562499975786,
+        "vector_sql": 11.687125021126121,
+        "fts_sql": 10.102708009071648,
+        "rrf": 0.06170797860249877,
+        "cross_encoder": 129.68616699799895,
+        "mmr": 649.0343330078758
+      },
+      {
+        "query_embedding": 165.3745420044288,
+        "vector_sql": 9.673416963778436,
+        "fts_sql": 10.96620800672099,
+        "rrf": 0.05054200300946832,
+        "cross_encoder": 116.0498330136761,
+        "mmr": 645.5070829833858
+      },
+      {
+        "query_embedding": 151.89704101067036,
+        "vector_sql": 9.891333000268787,
+        "fts_sql": 7.745750015601516,
+        "rrf": 0.047250010538846254,
+        "cross_encoder": 116.9364579836838,
+        "mmr": 676.0021249647252
+      },
+      {
+        "query_embedding": 147.94083300512284,
+        "vector_sql": 9.230334020685405,
+        "fts_sql": 7.651625026483089,
+        "rrf": 0.05233404226601124,
+        "cross_encoder": 147.66216702992097,
+        "mmr": 751.0512500302866
+      },
+      {
+        "query_embedding": 145.4845839762129,
+        "vector_sql": 7.904166006483138,
+        "fts_sql": 7.342000026255846,
+        "rrf": 0.058792007621377707,
+        "cross_encoder": 112.78487497474998,
+        "mmr": 637.4541670084
+      },
+      {
+        "query_embedding": 137.10849999915808,
+        "vector_sql": 8.247666992247105,
+        "fts_sql": 11.279625003226101,
+        "rrf": 0.05566596519201994,
+        "cross_encoder": 135.4531249962747,
+        "mmr": 733.6285840137862
+      },
+      {
+        "query_embedding": 158.99829100817442,
+        "vector_sql": 9.068708983249962,
+        "fts_sql": 7.365708006545901,
+        "rrf": 0.05729100666940212,
+        "cross_encoder": 127.92075000470504,
+        "mmr": 655.103583005257
+      },
+      {
+        "query_embedding": 144.83162498800084,
+        "vector_sql": 8.482208009809256,
+        "fts_sql": 9.709834004752338,
+        "rrf": 0.06583298090845346,
+        "cross_encoder": 112.37304203677922,
+        "mmr": 647.5858329795301
+      },
+      {
+        "query_embedding": 160.5977499857545,
+        "vector_sql": 7.612041023094207,
+        "fts_sql": 8.893750025890768,
+        "rrf": 0.059582991525530815,
+        "cross_encoder": 121.35858304100111,
+        "mmr": 674.6129579842091
+      },
+      {
+        "query_embedding": 154.77762499358505,
+        "vector_sql": 8.755709044635296,
+        "fts_sql": 7.335208007134497,
+        "rrf": 0.05562504520639777,
+        "cross_encoder": 104.50383397983387,
+        "mmr": 645.043333992362
+      },
+      {
+        "query_embedding": 130.63837500521913,
+        "vector_sql": 7.742125017102808,
+        "fts_sql": 7.713957980740815,
+        "rrf": 0.05866604624316096,
+        "cross_encoder": 103.55850000632927,
+        "mmr": 649.7681660111994
+      },
+      {
+        "query_embedding": 147.31270796619356,
+        "vector_sql": 13.684167002793401,
+        "fts_sql": 17.541749984957278,
+        "rrf": 0.06633298471570015,
+        "cross_encoder": 122.67858302220702,
+        "mmr": 648.6213330063038
+      },
+      {
+        "query_embedding": 143.7064579804428,
+        "vector_sql": 9.230834024492651,
+        "fts_sql": 10.920999979134649,
+        "rrf": 0.07095799082890153,
+        "cross_encoder": 104.70749996602535,
+        "mmr": 641.6528329718858
+      },
+      {
+        "query_embedding": 142.93695898959413,
+        "vector_sql": 12.154750002082437,
+        "fts_sql": 10.140583966858685,
+        "rrf": 0.054333009757101536,
+        "cross_encoder": 106.76237498410046,
+        "mmr": 683.9487500255927
+      },
+      {
+        "query_embedding": 134.5627919654362,
+        "vector_sql": 11.442916002124548,
+        "fts_sql": 11.517084029037505,
+        "rrf": 0.051499984692782164,
+        "cross_encoder": 124.19204198522493,
+        "mmr": 723.558709025383
+      },
+      {
+        "query_embedding": 143.91275000525638,
+        "vector_sql": 8.31420801114291,
+        "fts_sql": 9.311208967119455,
+        "rrf": 0.058957957662642,
+        "cross_encoder": 108.41941699618474,
+        "mmr": 643.2212920044549
+      }
+    ],
+    "warm": [
+      {
+        "query_embedding": 9.741833026055247,
+        "vector_sql": 10.860166978091002,
+        "fts_sql": 10.572750004939735,
+        "rrf": 0.056541000958532095,
+        "cross_encoder": 55.742083000950515,
+        "mmr": 710.5918750166893
+      },
+      {
+        "query_embedding": 10.304916999302804,
+        "vector_sql": 9.450957993976772,
+        "fts_sql": 7.605916995089501,
+        "rrf": 0.05995796527713537,
+        "cross_encoder": 55.248290998861194,
+        "mmr": 632.9607910010964
+      },
+      {
+        "query_embedding": 9.346290957182646,
+        "vector_sql": 8.543458010535687,
+        "fts_sql": 6.671665993053466,
+        "rrf": 0.060165999457240105,
+        "cross_encoder": 45.883707993198186,
+        "mmr": 642.9014999885112
+      },
+      {
+        "query_embedding": 10.52020798670128,
+        "vector_sql": 7.646209036465734,
+        "fts_sql": 7.420125009957701,
+        "rrf": 0.05520798731595278,
+        "cross_encoder": 51.70666699996218,
+        "mmr": 635.5315419496037
+      },
+      {
+        "query_embedding": 9.88245802000165,
+        "vector_sql": 8.072707976680249,
+        "fts_sql": 8.293457969557494,
+        "rrf": 0.04979100776836276,
+        "cross_encoder": 54.2495830450207,
+        "mmr": 632.62454100186
+      },
+      {
+        "query_embedding": 9.059750009328127,
+        "vector_sql": 7.840084028430283,
+        "fts_sql": 6.861040950752795,
+        "rrf": 0.06183399818837643,
+        "cross_encoder": 46.203041973058134,
+        "mmr": 628.1038330052979
+      },
+      {
+        "query_embedding": 9.3839589972049,
+        "vector_sql": 9.37554199481383,
+        "fts_sql": 10.98116603679955,
+        "rrf": 0.06479199510067701,
+        "cross_encoder": 51.05212499620393,
+        "mmr": 635.3474580100738
+      },
+      {
+        "query_embedding": 9.604417020455003,
+        "vector_sql": 13.012584007810801,
+        "fts_sql": 9.966166981030256,
+        "rrf": 0.06045796908438206,
+        "cross_encoder": 54.06799999764189,
+        "mmr": 663.2518750266172
+      },
+      {
+        "query_embedding": 9.097166010178626,
+        "vector_sql": 8.236167021095753,
+        "fts_sql": 13.475249987095594,
+        "rrf": 0.0619160127826035,
+        "cross_encoder": 44.69750000862405,
+        "mmr": 629.3893330148421
+      },
+      {
+        "query_embedding": 9.385167038999498,
+        "vector_sql": 9.078375005628914,
+        "fts_sql": 11.328292021062225,
+        "rrf": 0.062417006120085716,
+        "cross_encoder": 56.31324998103082,
+        "mmr": 637.4469579895958
+      },
+      {
+        "query_embedding": 9.382291988003999,
+        "vector_sql": 8.34991701412946,
+        "fts_sql": 8.200082986149937,
+        "rrf": 0.050458009354770184,
+        "cross_encoder": 50.379958003759384,
+        "mmr": 629.620874999091
+      },
+      {
+        "query_embedding": 9.064250043593347,
+        "vector_sql": 8.084708999376744,
+        "fts_sql": 10.924083006102592,
+        "rrf": 0.04937499761581421,
+        "cross_encoder": 54.8291250015609,
+        "mmr": 637.4768329551443
+      },
+      {
+        "query_embedding": 9.387790982145816,
+        "vector_sql": 10.417040961328894,
+        "fts_sql": 11.861458013299853,
+        "rrf": 0.0588749535381794,
+        "cross_encoder": 64.66545799048617,
+        "mmr": 635.8016249723732
+      },
+      {
+        "query_embedding": 8.65533301839605,
+        "vector_sql": 7.722040987573564,
+        "fts_sql": 7.839583035092801,
+        "rrf": 0.05558400880545378,
+        "cross_encoder": 44.496792019344866,
+        "mmr": 631.8583749816753
+      },
+      {
+        "query_embedding": 8.937167003750801,
+        "vector_sql": 10.32712502637878,
+        "fts_sql": 11.04712497908622,
+        "rrf": 0.05512498319149017,
+        "cross_encoder": 38.34445797838271,
+        "mmr": 630.9710000059567
+      },
+      {
+        "query_embedding": 8.259875001385808,
+        "vector_sql": 10.480917000677437,
+        "fts_sql": 8.188917010556906,
+        "rrf": 0.0634589814580977,
+        "cross_encoder": 54.35900000156835,
+        "mmr": 639.271667052526
+      },
+      {
+        "query_embedding": 10.074124962557107,
+        "vector_sql": 8.95512499846518,
+        "fts_sql": 7.1906250086613,
+        "rrf": 0.04950002767145634,
+        "cross_encoder": 47.40708303870633,
+        "mmr": 660.2453330415301
+      },
+      {
+        "query_embedding": 9.13066603243351,
+        "vector_sql": 9.02354100253433,
+        "fts_sql": 9.157209016848356,
+        "rrf": 0.05787500413134694,
+        "cross_encoder": 56.921749957837164,
+        "mmr": 644.5086660096422
+      },
+      {
+        "query_embedding": 8.740374993067235,
+        "vector_sql": 13.38420796673745,
+        "fts_sql": 10.059540974907577,
+        "rrf": 0.05741702625527978,
+        "cross_encoder": 54.726417001802474,
+        "mmr": 705.2737909834832
+      },
+      {
+        "query_embedding": 9.705875010695308,
+        "vector_sql": 11.317374999634922,
+        "fts_sql": 11.936916969716549,
+        "rrf": 0.06095797289162874,
+        "cross_encoder": 60.57612504810095,
+        "mmr": 786.2835410051048
+      }
+    ]
+  },
+  "retrieval_modes": [
+    "hybrid+rerank"
+  ],
+  "settings": {
+    "embedding_variant": "v1",
+    "embedding_model": "bge_small",
+    "rrf_k": 60,
+    "fts_weight": 1.0,
+    "vector_weight": 1.0,
+    "rerank_depth": 40,
+    "query_cache": false,
+    "rerank_cache": false,
+    "cache_size": 256,
+    "query_variant": "raw",
+    "instruction_prefix": "Represent this sentence for searching relevant passages: ",
+    "multi_query": {
+      "enabled": false,
+      "model": "llama3.2:3b",
+      "version": "v1",
+      "max_paraphrases": 3,
+      "cache_dir": ".cache/places-queries"
+    },
+    "templates": {
+      "museum": "Find museum places in {city} {neighborhood}.",
+      "history": "Find history places in {city} {neighborhood}.",
+      "architecture": "Find architecture places in {city} {neighborhood}.",
+      "religious": "Find religious places in {city} {neighborhood}.",
+      "views": "Find views places in {city} {neighborhood}.",
+      "nature": "Find nature places in {city} {neighborhood}.",
+      "art": "Find art places in {city} {neighborhood}.",
+      "food": "Find food places in {city} {neighborhood}.",
+      "drinks": "Find drinks places in {city} {neighborhood}.",
+      "shopping": "Find shopping places in {city} {neighborhood}.",
+      "nightlife": "Find nightlife places in {city} {neighborhood}.",
+      "family": "Find family places in {city} {neighborhood}.",
+      "beach": "Find beach places in {city} {neighborhood}.",
+      "activity": "Find activity places in {city} {neighborhood}."
+    },
+    "candidate_pool_size": 80,
+    "rerank": true,
+    "mmr_lambda": 0.7,
+    "same_neighborhood_penalty": 0.1,
+    "same_category_penalty": 0.1
+  },
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.4"
+  },
+  "cold_definition": "Python model and LRU caches cleared before each call; OS disk cache not flushed"
+}

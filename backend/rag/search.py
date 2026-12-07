@@ -13,6 +13,7 @@ from sqlalchemy import and_, func, select
 from backend.db.connect import SessionLocal
 from backend.db.models import Document, DocumentChunk
 from backend.rag.embeddings import LocalEmbedder
+from backend.rag.context import expand_parents, settings as context_settings
 from backend.rag.config import get_default_retrieval_mode
 from backend.rag.retrieval.bm25 import BM25Index
 from backend.rag.retrieval.hybrid import RuleBasedQueryRewriter, reciprocal_rank_fusion, rewrite_user_query
@@ -220,8 +221,10 @@ def search(
             if mode in {"vector", "hybrid", "hybrid(bm25)"}:
                 with span("retrieval.vector"):
                     query_vector = _encode_variant(variant)
+                    vector_column = DocumentChunk.embedding_context if context_settings().get('contextual_header') else DocumentChunk.embedding
+                    vector_select = base_select.where(vector_column.is_not(None)) if context_settings().get('contextual_header') else base_select
                     vector_hits = session.execute(
-                        base_select.order_by(DocumentChunk.embedding.cosine_distance(query_vector)).limit(30)
+                        vector_select.order_by(vector_column.cosine_distance(query_vector)).limit(30)
                     ).all()
                     vector_rows = [_candidate_row(row) for row in vector_hits]
             if mode in {"fts", "hybrid"}:
@@ -289,8 +292,8 @@ def search(
     if rerank and reranker is not None:
         with span("retrieval.rerank"):
             reranked = reranker.rerank(rerank_candidates, query_text, limit=limit)
-        return reranked[:limit]
-    return [by_id[item_id] for item_id in ranked_ids if item_id in by_id][:limit]
+        return expand_parents(reranked[:limit])
+    return expand_parents([by_id[item_id] for item_id in ranked_ids if item_id in by_id][:limit])
 
 
 def main() -> None:

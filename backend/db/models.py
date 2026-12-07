@@ -17,7 +17,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.dialects.postgresql import TSVECTOR
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Mapped, deferred
 
 from pgvector.sqlalchemy import Vector
 
@@ -166,6 +166,7 @@ class DocumentChunk(Base):
     license = Column(String(128), nullable=True)
     text = Column(Text, nullable=False)
     embedding: Column[Any] = Column(Vector(384), nullable=True)
+    embedding_context: Mapped[list[float] | None] = deferred(Column(Vector(384), nullable=True))
     search_vector = Column(TSVECTOR, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
