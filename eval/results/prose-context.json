@@ -1,0 +1,9 @@
+{
+  "rows": 2335,
+  "seconds": 31.887226167018525,
+  "header_sources": {
+    "stored_heading": 2321,
+    "stored_topic_fallback": 14
+  },
+  "model": "BAAI/bge-small-en-v1.5"
+}
