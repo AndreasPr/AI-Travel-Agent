@@ -101,14 +101,16 @@ def rewrite_user_query(user_request: str, rewriter: QueryRewriter | None = None)
 
 
 @traced('retrieval.fusion')
-def reciprocal_rank_fusion(*rankings: list[str], k: int = 60) -> list[tuple[str, float]]:
+def reciprocal_rank_fusion(*rankings: list[str], k: int = 60, weights: list[float] | None = None) -> list[tuple[str, float]]:
     """Fuse rankings with reciprocal rank fusion."""
     if not rankings:
         return []
     score_by_item: dict[str, float] = defaultdict(float)
-    for ranking in rankings:
+    if k < 0 or (weights is not None and (len(weights) != len(rankings) or any(w < 0 for w in weights))):
+        raise ValueError('Invalid RRF configuration')
+    for index, ranking in enumerate(rankings):
         for rank_index, item in enumerate(ranking, start=1):
-            score_by_item[item] += 1.0 / (k + rank_index)
+            score_by_item[item] += (weights[index] if weights is not None else 1.0) / (k + rank_index)
     ordered = sorted(score_by_item.items(), key=lambda pair: (-pair[1], pair[0]))
     return ordered
 

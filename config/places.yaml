@@ -8,6 +8,38 @@ maxlag:
   wikidata: 30
 
 search:
+  embedding_variant: v1
+  embedding_model: bge_small
+  rrf_k: 60
+  fts_weight: 1.0
+  vector_weight: 1.0
+  rerank_depth: 40
+  query_cache: false
+  rerank_cache: false
+  cache_size: 256
+  query_variant: raw
+  instruction_prefix: 'Represent this sentence for searching relevant passages: '
+  multi_query:
+    enabled: false
+    model: llama3.2:3b
+    version: v1
+    max_paraphrases: 3
+    cache_dir: .cache/places-queries
+  templates:
+    museum: 'Find museum places in {city} {neighborhood}.'
+    history: 'Find history places in {city} {neighborhood}.'
+    architecture: 'Find architecture places in {city} {neighborhood}.'
+    religious: 'Find religious places in {city} {neighborhood}.'
+    views: 'Find views places in {city} {neighborhood}.'
+    nature: 'Find nature places in {city} {neighborhood}.'
+    art: 'Find art places in {city} {neighborhood}.'
+    food: 'Find food places in {city} {neighborhood}.'
+    drinks: 'Find drinks places in {city} {neighborhood}.'
+    shopping: 'Find shopping places in {city} {neighborhood}.'
+    nightlife: 'Find nightlife places in {city} {neighborhood}.'
+    family: 'Find family places in {city} {neighborhood}.'
+    beach: 'Find beach places in {city} {neighborhood}.'
+    activity: 'Find activity places in {city} {neighborhood}.'
   candidate_pool_size: 80
   rerank: true
   mmr_lambda: 0.7

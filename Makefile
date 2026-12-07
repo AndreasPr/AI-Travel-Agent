@@ -136,3 +136,16 @@ places-stats:
 .PHONY: places-enrich
 places-enrich:
 	python -m backend.places.ingest --city "$(CITY)" --enrich
+
+.PHONY: places-reembed places-profile
+VARIANT ?= v2_no_meta
+EMBEDDING_MODEL ?= bge_small
+places-reembed:
+	python -m backend.places.reembed --variant "$(VARIANT)" --model "$(EMBEDDING_MODEL)"
+
+places-profile:
+	python -m backend.places.profile --city "$(CITY)"
+
+.PHONY: rag-reembed-context
+rag-reembed-context:
+	python -m backend.rag.reembed_context

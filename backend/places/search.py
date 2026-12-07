@@ -7,6 +7,8 @@ from sqlalchemy import func, select, text
 
 from backend.demo import enabled as lightweight_demo
 from backend.places.storage import places
+from backend.places.variants import QueryBuilder, model_spec, storage_column
+from backend.places.experiments import cached, expand, stage
 from backend.rag.config import CONFIG_DIR, read_yaml
 from backend.rag.embeddings import LocalEmbedder
 from backend.rag.retrieval.hybrid import reciprocal_rank_fusion
@@ -83,7 +85,7 @@ def eligible(row, request):
              and row['lat'] is not None and row['lon'] is not None)))
 
 
-def fetch_candidates(request, ctx, vector, pool_size):
+def fetch_candidates(request, ctx, vector, pool_size, *, column=None, query_text=None):
     filters = [places.c.city == request.city, places.c.category.in_(request.categories),
                places.c.category.in_(['see', 'do', 'eat', 'drink', 'buy']),
                ~func.coalesce(places.c.flags.any('out_of_area'), False)]
@@ -95,22 +97,36 @@ def fetch_candidates(request, ctx, vector, pool_size):
         filters.extend([places.c.coord_quality != 'none', places.c.lat.is_not(None), places.c.lon.is_not(None)])
     config = read_yaml(CONFIG_DIR / 'place_tags.yaml')
     words = sorted(set(request.interests + [word for tag in request.interests for word in config['keywords'].get(tag, [])]))
-    query = func.websearch_to_tsquery('simple', ' OR '.join(words) if words else request.city)
+    query = func.websearch_to_tsquery('simple', query_text if query_text is not None else ' OR '.join(words) if words else request.city)
     ranked = func.ts_rank_cd(places.c.search_text, query)
     base = select(places).where(*filters)
+    if column is not None and column.table is not places:
+        base = select(places, column.label('variant_embedding')).outerjoin(column.table, column.table.c.place_id == places.c.id).where(*filters)
     with ctx.runtime.session_factory() as session:
         # These searches never mutate inventory. The envelope ledger is saved separately.
         session.execute(text('SET TRANSACTION READ ONLY'))
         session.execute(select(func.set_config('statement_timeout', str(max(1, int(ctx.remaining()*1000))), True)))
         ctx.check()
         fts_base = base.where(places.c.search_text.op('@@')(query)) if words else base
-        fts = [dict(row) for row in session.execute(fts_base
-                .order_by(ranked.desc(), places.c.id).limit(pool_size)).mappings()]
+        with stage('fts_sql'):
+            fts = [dict(row) for row in session.execute(fts_base
+                    .order_by(ranked.desc(), places.c.id).limit(pool_size)).mappings()]
         vectors = []
         if vector is not None:
             ctx.check()
-            vectors = [dict(row) for row in session.execute(base.where(places.c.embedding.is_not(None))
-                       .order_by(places.c.embedding.cosine_distance(vector), places.c.id).limit(pool_size)).mappings()]
+            chosen_column = places.c.embedding if column is None else column
+            vector_base = base
+            if chosen_column.table is not places:
+                vector_base = select(places, chosen_column.label('variant_embedding')).join(chosen_column.table, chosen_column.table.c.place_id == places.c.id).where(*filters)
+            with stage('vector_sql'):
+                vectors = [dict(row) for row in session.execute(vector_base.where(chosen_column.is_not(None))
+                           .order_by(chosen_column.cosine_distance(vector), places.c.id).limit(pool_size)).mappings()]
+            if chosen_column.table is not places:
+                for row in vectors:
+                    row['embedding'] = row.pop('variant_embedding')
+        if column is not None and column.table is not places:
+            for row in fts:
+                row['embedding'] = row.pop('variant_embedding')
     return fts, vectors
 
 
@@ -134,31 +150,71 @@ def search_places(request, ctx):
     penalties = [float(settings[key]) for key in ('same_neighborhood_penalty', 'same_category_penalty')]
     if not 40 <= pool_size <= 500 or not 0 <= weight <= 1 or any(not 0 <= p <= 1 for p in penalties):
         raise ValueError('Invalid places retrieval limits')
-    query = ' '.join([request.city, *request.interests, request.neighborhood or ''])
+    raw = ' '.join([request.city, *request.interests, request.neighborhood or ''])
+    model = settings['embedding_model']
+    spec = model_spec(model)
+    builder = QueryBuilder(settings['query_variant'], settings, spec)
+    query = builder.build(raw, city=request.city, interests=request.interests, neighborhood=request.neighborhood or '')
+    queries = [query, *expand(raw, settings['multi_query'])]
+    rankings, weights, rows = [], [], {}
     vector = None
-    if not lightweight_demo():
-        try:
-            vector = model_call(ctx, lambda: embedder().encode_query(query))
-        except (ImportError, OSError, RuntimeError):
-            vector = None
+    for index, variant in enumerate(queries):
+        if index:
+            variant = builder.build(variant, city=request.city, interests=(), neighborhood=request.neighborhood or '')
+        vector = None
+        if not lightweight_demo():
+            try:
+                with stage('query_embedding'):
+                    encoder = embedder() if model == 'bge_small' else comparison_embedder(spec['model'], spec.get('revision'))
+                    vector = cached(('embedding', spec['model'], spec.get('revision'), variant), lambda encoder=encoder, variant=variant: model_call(ctx, lambda: encoder.encode_query(variant)),
+                                    enabled=settings['query_cache'], size=settings['cache_size'])
+            except (ImportError, OSError, RuntimeError):
+                vector = None
+        options = {}
+        if model != 'bge_small' or settings['embedding_variant'] != 'v1':
+            options['column'] = storage_column(model, settings['embedding_variant'])
+        if index:
+            options['query_text'] = queries[index]
+        fts, vectors = fetch_candidates(request, ctx, vector, pool_size, **options)
+        fts = [row for row in fts if eligible(row, request)]
+        vectors = [row for row in vectors if eligible(row, request)] if vector is not None else []
+        rows.update({row['id']: row for row in [*fts, *vectors]})
+        rankings.append([r['id'] for r in fts])
+        weights.append(settings['fts_weight'])
+        if vector is not None:
+            rankings.append([r['id'] for r in vectors])
+            weights.append(settings['vector_weight'])
     mode = 'fts_only' if vector is None else 'hybrid'
-    fts, vectors = fetch_candidates(request, ctx, vector, pool_size)
-    fts = [row for row in fts if eligible(row, request)]
-    vectors = [row for row in vectors if eligible(row, request)] if vector is not None else []
-    rows = {row['id']: row for row in [*fts, *vectors]}
-    fused = reciprocal_rank_fusion([row['id'] for row in fts], *([[row['id'] for row in vectors]] if vector is not None else []))
+    with stage('rrf'):
+        fused = reciprocal_rank_fusion(*rankings, k=settings['rrf_k'], weights=weights)
     candidates = [dict(rows[key], score=score) for key, score in fused[:pool_size]]
+    depth = int(settings['rerank_depth'])
+    if depth not in {20, 40, 80}:
+        raise ValueError('Invalid rerank depth')
     if vector is not None and settings['rerank'] and candidates:
-        for row in candidates[:40]:
+        for row in candidates[:depth]:
             row['text'] = clean_tool_result({'description': row['name'] + '. ' + (row['description'] or '')})['description']
         try:
-            reranked = model_call(ctx, lambda: reranker().rerank(candidates[:40], query, limit=40))
+            with stage('cross_encoder'):
+                # Include content/model identity so changed rows cannot reuse stale scores.
+                from hashlib import sha256
+                key = ('rerank', getattr(reranker(), 'model_name', type(reranker()).__name__), query, tuple((r['id'], sha256(r['text'].encode()).hexdigest()) for r in candidates[:depth]))
+                def compute():
+                    return {r['id']: r['rerank_score'] for r in model_call(ctx, lambda: reranker().rerank(candidates[:depth], query, limit=depth))}
+                scores = cached(key, compute, enabled=settings['rerank_cache'], size=settings['cache_size'])
+                reranked = sorted([dict(r, rerank_score=scores[r['id']]) for r in candidates[:depth]], key=lambda r: -r['rerank_score'])
         except (ImportError, OSError, RuntimeError):
-            pass  # Cached cross-encoder unavailable: retain honest hybrid scores/mode.
+            pass
         else:
             candidates = [dict(row, score=row['rerank_score']) for row in reranked]
             mode = 'hybrid+rerank'
     ctx.check()
-    selected = mmr(candidates, request.max_results, weight=weight,
-                   neighborhood_penalty=penalties[0], category_penalty=penalties[1])
+    with stage('mmr'):
+        selected = mmr(candidates, request.max_results, weight=weight,
+                       neighborhood_penalty=penalties[0], category_penalty=penalties[1])
     return [present(row, mode) for row in selected]
+
+
+@lru_cache(maxsize=4)
+def comparison_embedder(model, revision=None):
+    return LocalEmbedder(model_name=model, revision=revision, local_files_only=True)
