@@ -72,3 +72,62 @@ The pip before/after environments differ by development tools; this is disclosed
 Runtime image fixes upgrade available OpenSSL/musl/zlib Alpine packages, upgrade Debian zlib, and remove npm/Corepack/Yarn from the Node runtime (which runs `node server.js`). The Python runtime clears obsolete base-image site-packages before copying the verified builder installation. A residual setuptools 70.3.0 finding comes from pip’s vendored build SBOM, while the installed runtime version is 78.1.1.
 
 Strict policy evaluation: API Trivy 59 excepted findings; frontend Trivy zero findings; pip-audit 29 excepted entries. There are 67 exact registry entries after alias deduplication. This is **not** a vulnerability-free result. New findings and expired exceptions still fail. Local image results are ARM64; hosted AMD64 results and end-to-end CI duration remain to be verified.
+
+## CI security follow-up — 2026-12-09
+
+`filelock` was a transitive dependency resolved to 4.2.4 in CI. Pin it to
+4.3.0: pip-audit lists 4.3.0 as the fix for 29 findings and 4.2.12 for
+one. An isolated audit of 4.3.0 found zero advisories. No major framework,
+ML or npm dependency changes were made. Changing requirements also changes
+the cached CI environment key.
+
+The runtime image now explicitly upgrades `libc6` and `libc-bin`, in addition
+to the existing upgrade list. The rebuilt Debian image contains
+2.41-12+deb13u6 instead of 2.41-12+deb13u5; CVE-2026-136270 (HIGH) is no
+longer reported. No security exceptions were added or expanded.
+
+| Scan | Reported CI before | Local after | Scope caveat |
+|---|---|---|---|
+| pip-audit | 59 findings: 30 blocking, 29 excepted | 29 findings: 0 blocking, 29 excepted | Resolved runtime plus development dependencies in disposable Python 3.12 arm64 container; CI uses Python 3.11 x86_64 |
+| Trivy 0.76.2 API | 2 blocking, 65 excepted HIGH/CRITICAL findings | 0 blocking, 59 excepted HIGH/CRITICAL findings | Fresh local arm64 image and advisory database, not the same artifact as hosted CI |
+
+Existing exceptions remain unfixed. The differing Trivy exception totals
+are not evidence that all six differences were fixed by this patch. Hosted
+CI must scan its newly built image. The pinned-only audit separately reports
+20 excepted findings and must not be confused with the resolved audit.
+
+The filelock findings below have severity UNKNOWN in pip-audit (it does not
+provide severity). They were blocking under the existing policy.
+
+| Advisory | Fixed version reported by pip-audit |
+|---|---|
+| CVE-2026-144352, GHSA-v72p-9mx4-gh3c | 4.3.0 |
+| CVE-2026-144336, GHSA-qg3h-xpfc-449f | 4.3.0 |
+| CVE-2026-144404, GHSA-qhq2-c99f-cqjv | 4.3.0 |
+| CVE-2026-144391, GHSA-q5j8-xrw5-8mhf | 4.3.0 |
+| CVE-2026-144393, GHSA-jw9g-h6rh-jp8v | 4.3.0 |
+| CVE-2026-144386, GHSA-x3f4-g3q6-f985 | 4.3.0 |
+| CVE-2026-144385, GHSA-vggp-mrgc-7g8j | 4.3.0 |
+| CVE-2026-144333, GHSA-f65c-c2qh-wf3m | 4.3.0 |
+| CVE-2026-144382, GHSA-7mx6-8qvh-pvc4 | 4.3.0 |
+| CVE-2026-144335, GHSA-cx2x-xp53-fq3w | 4.3.0 |
+| CVE-2026-144342, GHSA-jcqr-c9r9-vgjh | 4.3.0 |
+| CVE-2026-144350, GHSA-gvhc-qmqx-22pq | 4.3.0 |
+| CVE-2026-144395, GHSA-22wc-j8c9-7gxg | 4.3.0 |
+| CVE-2026-144403, GHSA-6w8w-m5rc-xhvp | 4.3.0 |
+| CVE-2026-144353, GHSA-hjx8-83j4-9x3q | 4.3.0 |
+| CVE-2026-144340, GHSA-c7vg-7rqj-fjhq | 4.3.0 |
+| CVE-2026-144394, GHSA-fff3-xpx8-wvvv | 4.3.0 |
+| CVE-2026-144349, GHSA-jcf5-mpj4-xfg8 | 4.3.0 |
+| CVE-2026-144387, GHSA-j77v-qg7h-37qr | 4.3.0 |
+| CVE-2026-144405, GHSA-386w-3w6q-9c53 | 4.2.12 |
+| CVE-2026-144383, GHSA-8gxc-gmm5-cjc4 | 4.3.0 |
+| CVE-2026-144384, GHSA-h4mc-mqxc-5vrm | 4.3.0 |
+| CVE-2026-144389, GHSA-6hxh-7x44-pwfg | 4.3.0 |
+| CVE-2026-144392, GHSA-f37p-fqrx-f498 | 4.3.0 |
+| CVE-2026-144351, GHSA-69rv-9gxw-r2jh | 4.3.0 |
+| CVE-2026-144339, GHSA-57mc-wxv7-332q | 4.3.0 |
+| CVE-2026-144334, GHSA-fmp2-7mgr-gp5h | 4.3.0 |
+| CVE-2026-144338, GHSA-5qxg-3g64-7g62 | 4.3.0 |
+| CVE-2026-144381, GHSA-gqj6-5294-r46r | 4.3.0 |
+| CVE-2026-144388, GHSA-8f2v-28m2-26xx | 4.3.0 |

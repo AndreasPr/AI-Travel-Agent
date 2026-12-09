@@ -21,6 +21,18 @@ def test_ci_pr_jobs_do_not_require_secrets():
     assert 'secrets' not in config['jobs']['eval']
 
 
+def test_gitleaks_scans_full_history_and_uploads_redacted_report_on_failure():
+    job = yaml.safe_load(Path('.github/workflows/ci.yml').read_text())['jobs']['gitleaks']
+    checkout = next(step for step in job['steps'] if step.get('uses') == 'actions/checkout@v4')
+    assert checkout['with']['fetch-depth'] == 0
+    command = next(step['run'] for step in job['steps'] if 'run' in step)
+    for option in ('git /repo', '--config /repo/.gitleaks.toml', '--redact', '--exit-code 1', '--report-format json'):
+        assert option in command
+    upload = next(step for step in job['steps'] if step.get('uses') == 'actions/upload-artifact@v4')
+    assert upload['if'] == 'always()'
+    assert upload['with']['path'] == '/tmp/gitleaks-report/gitleaks.json'
+
+
 def test_ci_smoke_reuses_images_and_limits_synthetic_load():
     config = yaml.safe_load(Path('.github/workflows/ci.yml').read_text())
     smoke = config['jobs']['smoke']
