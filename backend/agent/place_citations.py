@@ -23,7 +23,8 @@ def attach_place_citations(candidate, rows, existing):
             key = 'place-' + sha256(json.dumps([row['place_id'], source], sort_keys=True).encode()).hexdigest()
             citation = clean_tool_result(dict(
                 chunk_id=key, title=source.get('title'), url=source.get('url'),
-                license=source.get('license'), excerpt=f"{row['name']}: {row.get('description') or ''}"))
+                license=source.get('license'), attribution=None,
+                excerpt=f"{row['name']}: {row.get('description') or ''}"))
             if not citation['url'] or not citation['title'] or not citation['license'] or not safe_citations([citation]):
                 continue
             citations[key] = citation
