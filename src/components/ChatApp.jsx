@@ -9,7 +9,7 @@ import TripMap from "./TripMap";
 
 const STORAGE = "travel-planner.trips.v1";
 const blankTrip = () => ({ id: null, title: "New trip", messages: [], itinerary: null, citations: [], budget: null });
-const toolLabels = { search_destinations: "Searching destinations…", get_weather: "Checking weather…", convert_currency: "Converting currency…", geocode_place: "Locating places…", search_flights: "Searching synthetic flights…", search_hotels: "Searching synthetic hotels…", validate_itinerary: "Validating budget…" };
+const toolLabels = { search_places: "Searching places…", search_destinations: "Searching destinations…", get_weather: "Checking weather…", convert_currency: "Converting currency…", geocode_place: "Locating places…", search_flights: "Searching synthetic flights…", search_hotels: "Searching synthetic hotels…", validate_itinerary: "Validating budget…" };
 const starter = "Plan five days in Lisbon from 2027-04-10 through 2027-04-14 under $1,500 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced.";
 export default function ChatApp({ userId, demoConfig = null }) {
   const storageKey = userId ? `${STORAGE}.${userId}` : STORAGE;

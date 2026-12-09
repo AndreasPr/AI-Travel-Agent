@@ -268,6 +268,8 @@ async def plan_trip(agent, state, request, budget, output, generate, execute):
     worker_day = getattr(agent, 'planning_day', None)
     if worker_day:
         candidate['days'] = [d for d in candidate['days'] if d['date'] == worker_day]
+    from backend.agent.place_citations import attach_place_citations
+    state['citations'] = attach_place_citations(candidate, list(merged.values()), state['citations'])
     agent._accept(state, candidate, budget, None, issues, output)
     output.diff = {'selection_source': trace['selection_source'], 'anchor': trace['anchor'],
                    'duration_ms': dict(timings), 'dropped_aliases': trace['dropped_aliases'],

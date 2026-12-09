@@ -156,3 +156,12 @@ it('shows the synthetic budget-status event and useful unpriced headroom without
   expect(await screen.findByText('Likely within budget · unpriced costs remain')).toHaveAttribute('title', expect.stringContaining('1268 left for 12 unpriced items'));
   expect(screen.queryByText('Confirmed within budget')).not.toBeInTheDocument();
 });
+
+it('labels synthetic places search clearly in the progress feed', async () => {
+  const events = successEvents().map(value => value.tool === 'search_destinations' ? { ...value, tool: 'search_places' } : value);
+  fetch.mockResolvedValueOnce(streamResponse(events));
+  render(<ChatApp />);
+  await submit();
+  await waitFor(() => expect(screen.getByText('Searching places…')).toBeInTheDocument());
+  expect(screen.queryByText('Working on your trip…')).not.toBeInTheDocument();
+});
