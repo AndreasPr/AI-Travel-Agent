@@ -1,0 +1,541 @@
+{
+  "status": "pending M18 review",
+  "seed": 42,
+  "queries": [
+    {
+      "id": "a3ba135f6a085ead7f1d",
+      "source": "gold",
+      "track": "prose",
+      "query": "quiet museums in Lisbon in winter",
+      "relevant_chunk_ids": [
+        "322e24464434a270"
+      ]
+    },
+    {
+      "id": "761ccf35fabbc70fb13d",
+      "source": "gold",
+      "track": "prose",
+      "query": "best neighborhoods for food in Porto",
+      "relevant_chunk_ids": [
+        "152891226cdf59a7",
+        "f3bd6bf06adf107f"
+      ]
+    },
+    {
+      "id": "9e09f6436910df3efbd3",
+      "source": "gold",
+      "track": "prose",
+      "query": "rainy day activities in Barcelona",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "9691582e8eebad84039b",
+      "source": "gold",
+      "track": "prose",
+      "query": "family hotels in Madrid",
+      "relevant_chunk_ids": [
+        "e94a1fd75936544c"
+      ]
+    },
+    {
+      "id": "7bd5cb86d310b796840e",
+      "source": "gold",
+      "track": "prose",
+      "query": "day trips from Rome by train",
+      "relevant_chunk_ids": [
+        "27b2ae4457b059b4",
+        "cfc322ec869db2b0",
+        "66002943b3b8f16a"
+      ]
+    },
+    {
+      "id": "9309966f01b6c3afc869",
+      "source": "gold",
+      "track": "prose",
+      "query": "affordable hostels in Amsterdam",
+      "relevant_chunk_ids": [
+        "6cfd00f6cbee0345",
+        "c13d4fb06aea16cb"
+      ]
+    },
+    {
+      "id": "1fb4db43ffce4c3d69cd",
+      "source": "gold",
+      "track": "prose",
+      "query": "historic walking routes in Florence",
+      "relevant_chunk_ids": [
+        "eb52cd1cc48239ca"
+      ]
+    },
+    {
+      "id": "61eda58954d8098886d9",
+      "source": "gold",
+      "track": "prose",
+      "query": "safe nightlife in Berlin",
+      "relevant_chunk_ids": [
+        "9e4fee20bc9ce4e3",
+        "ffe9236ed04005b1"
+      ]
+    },
+    {
+      "id": "3e26007c30e822fdbd6b",
+      "source": "gold",
+      "track": "prose",
+      "query": "coffee culture in Vienna",
+      "relevant_chunk_ids": [
+        "a717322abfd1f886"
+      ]
+    },
+    {
+      "id": "435d3ff9e42859b65c3c",
+      "source": "gold",
+      "track": "prose",
+      "query": "cheap public transport in Prague",
+      "relevant_chunk_ids": [
+        "21246473b10286ac"
+      ]
+    },
+    {
+      "id": "b221106e9a29ba197756",
+      "source": "gold",
+      "track": "prose",
+      "query": "best river walks in Budapest",
+      "relevant_chunk_ids": [
+        "7b3edc176b866046"
+      ]
+    },
+    {
+      "id": "a1400530bea108705b9f",
+      "source": "gold",
+      "track": "prose",
+      "query": "food markets in Valencia",
+      "relevant_chunk_ids": [
+        "46d6a44c3048277b",
+        "841ce87387079c85"
+      ]
+    },
+    {
+      "id": "fe289b848d7e8d75a699",
+      "source": "gold",
+      "track": "prose",
+      "query": "sunny beaches in Seville",
+      "relevant_chunk_ids": [
+        "7442101535014215"
+      ]
+    },
+    {
+      "id": "ea638f869d5013315f0b",
+      "source": "gold",
+      "track": "prose",
+      "query": "art galleries in Milan",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "fd804da70e9734a2521d",
+      "source": "gold",
+      "track": "prose",
+      "query": "easy airport transfers in Paris",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "41e798578f8f183ec136",
+      "source": "gold",
+      "track": "prose",
+      "query": "best wine bars in Lyon",
+      "relevant_chunk_ids": [
+        "88dc8646d2e8e257"
+      ]
+    },
+    {
+      "id": "bb3aaa525b3199230137",
+      "source": "gold",
+      "track": "prose",
+      "query": "scenic hikes near Krakow",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "da28eb2e258f6c82dac7",
+      "source": "gold",
+      "track": "prose",
+      "query": "cycling routes in Copenhagen",
+      "relevant_chunk_ids": [
+        "38d9a760a3144c2b",
+        "81347917f3c5b65b",
+        "d69c98e7becb0308"
+      ]
+    },
+    {
+      "id": "72e17251bf2fb4d480fe",
+      "source": "gold",
+      "track": "prose",
+      "query": "winter markets in Stockholm",
+      "relevant_chunk_ids": [
+        "9a3fbc62b5b023a7"
+      ]
+    },
+    {
+      "id": "7f4b560ae096e0382f87",
+      "source": "gold",
+      "track": "prose",
+      "query": "design museums in Helsinki",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "451ebb4f0ac24cc1c57c",
+      "source": "gold",
+      "track": "prose",
+      "query": "cheap eats in Dublin",
+      "relevant_chunk_ids": [
+        "45acfe174a757143",
+        "8d6a0f1bcfb94104"
+      ]
+    },
+    {
+      "id": "cc77a077d112aec1fe0f",
+      "source": "gold",
+      "track": "prose",
+      "query": "ancient ruins in Athens",
+      "relevant_chunk_ids": [
+        "a9d77836423cb740",
+        "e76f06726bdc32a8",
+        "aa8daab637cc5bd7",
+        "bd993f61724faf53"
+      ]
+    },
+    {
+      "id": "a6d1b676adfefe5af55b",
+      "source": "gold",
+      "track": "prose",
+      "query": "local festivals in Brussels",
+      "relevant_chunk_ids": [
+        "0577dc7d6ea848e4"
+      ]
+    },
+    {
+      "id": "b13d8bc3c9b2d3bbac69",
+      "source": "gold",
+      "track": "prose",
+      "query": "tram tips in Lisbon",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "a883f7dd0fecba20911a",
+      "source": "gold",
+      "track": "prose",
+      "query": "things to do with kids in Madrid",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "17ff833a4a34d480001a",
+      "source": "gold",
+      "track": "prose",
+      "query": "late-night food in Naples",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "dc9f590b58b3dfb64cae",
+      "source": "gold",
+      "track": "prose",
+      "query": "music venues in Berlin",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "d1dfdc8248b43a3a05f2",
+      "source": "gold",
+      "track": "prose",
+      "query": "viewpoints in Porto",
+      "relevant_chunk_ids": [
+        "46f956d428b1ac24"
+      ]
+    },
+    {
+      "id": "7e5f9e1d8e79968c8a8e",
+      "source": "gold",
+      "track": "prose",
+      "query": "best bakeries in Vienna",
+      "relevant_chunk_ids": [
+        "88430a4c3f131b2e",
+        "a717322abfd1f886",
+        "348610f69d036479"
+      ]
+    },
+    {
+      "id": "44edaa08367f19592d9a",
+      "source": "gold",
+      "track": "prose",
+      "query": "historic sites in Rome",
+      "relevant_chunk_ids": [
+        "8a6b642ec8572f11",
+        "e7d1621e188ca9ad",
+        "66002943b3b8f16a"
+      ]
+    },
+    {
+      "id": "7c4fd018798594f3b41f",
+      "source": "gold",
+      "track": "prose",
+      "query": "boat trips in Venice",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "0a995e37f8906346a92c",
+      "source": "gold",
+      "track": "prose",
+      "query": "quiet caf\u00e9s in Paris",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "591f90a59d5e5afbe73a",
+      "source": "gold",
+      "track": "prose",
+      "query": "where to stay in Lisbon for winter",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "ac0d0c4cca8c3661f2e1",
+      "source": "gold",
+      "track": "prose",
+      "query": "green spaces in Barcelona",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "8d180aaf516d3ce64fd0",
+      "source": "gold",
+      "track": "prose",
+      "query": "night buses in Prague",
+      "relevant_chunk_ids": [
+        "d8186f1cf5498d95"
+      ]
+    },
+    {
+      "id": "861e06cf07d199f8e867",
+      "source": "gold",
+      "track": "prose",
+      "query": "best museums in Amsterdam",
+      "relevant_chunk_ids": [
+        "1647914e17ba28e6",
+        "35b6eff8c2c4fcbf"
+      ]
+    },
+    {
+      "id": "5c216233222512b9e036",
+      "source": "gold",
+      "track": "prose",
+      "query": "walking tours in Athens",
+      "relevant_chunk_ids": [
+        "87487288845bb046",
+        "ed0703e1cb235ca3"
+      ]
+    },
+    {
+      "id": "4d4b7056621cc7469266",
+      "source": "gold",
+      "track": "prose",
+      "query": "train station tips in Milan",
+      "relevant_chunk_ids": [
+        "3a7cf6a63c488592",
+        "a393b6ef278a6f13"
+      ]
+    },
+    {
+      "id": "9d3cac25f10fb0921872",
+      "source": "gold",
+      "track": "prose",
+      "query": "rainproof itinerary in Copenhagen",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "67d979b4c2a29d9984c8",
+      "source": "gold",
+      "track": "prose",
+      "query": "best local wine in Seville",
+      "relevant_chunk_ids": [
+        "59599b3079d35576",
+        "89f1ed41ff188278"
+      ]
+    },
+    {
+      "id": "a294b97401621d0e4a92",
+      "source": "gold",
+      "track": "prose",
+      "query": "outdoor activities in Lyon",
+      "relevant_chunk_ids": [
+        "da282ccafde86c1e"
+      ]
+    },
+    {
+      "id": "a3e78d800f419421b155",
+      "source": "gold",
+      "track": "prose",
+      "query": "boat travel in Porto",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "ade1811b8e32bd345668",
+      "source": "gold",
+      "track": "prose",
+      "query": "best river walks in Portugal",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "9ed6c3530bf5b2d34f09",
+      "source": "gold",
+      "track": "prose",
+      "query": "quiet museums in winter in Italy",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "530e4c0fb990914909a0",
+      "source": "gold",
+      "track": "prose",
+      "query": "mountains in Switzerland",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "f70aa283a2a6ec5e5864",
+      "source": "gold",
+      "track": "prose",
+      "query": "best local wine in Spain",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "8e441195b60d8cccd6c2",
+      "source": "gold",
+      "track": "prose",
+      "query": "historic sites in France",
+      "relevant_chunk_ids": [
+        "31f059781d899a5e",
+        "3f7f37bf202c4f8d",
+        "df6d6db27347bf6e"
+      ]
+    },
+    {
+      "id": "bbf228e009f00e975518",
+      "source": "gold",
+      "track": "prose",
+      "query": "quiet caf\u00e9s in Italy",
+      "relevant_chunk_ids": [
+        "0440211f65e3d66d",
+        "79598fa843004ce8",
+        "73a2425b86cb8033"
+      ]
+    },
+    {
+      "id": "68f8f593ae33ec018ded",
+      "source": "gold",
+      "track": "prose",
+      "query": "where to stay in Germany for winter",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "96255b90e3ce02b55d9e",
+      "source": "gold",
+      "track": "prose",
+      "query": "green spaces in the Netherlands",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "2f9475cd20b591bbc5a0",
+      "source": "gold",
+      "track": "prose",
+      "query": "night buses in Belgium in summer",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "379fba11af2697881203",
+      "source": "gold",
+      "track": "prose",
+      "query": "best museums in Austria",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "664acd7add29f0ce2a91",
+      "source": "gold",
+      "track": "prose",
+      "query": "walking tours in Switzerland in spring",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "ce0154cc3067989fea08",
+      "source": "gold",
+      "track": "prose",
+      "query": "train station tips in Portugal",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "e6b3a0324d98f5858765",
+      "source": "gold",
+      "track": "prose",
+      "query": "rainproof itinerary in Spain",
+      "relevant_chunk_ids": []
+    }
+  ],
+  "splits": {
+    "places": {
+      "dev": [],
+      "test": []
+    },
+    "prose": {
+      "dev": [
+        "0a995e37f8906346a92c",
+        "2f9475cd20b591bbc5a0",
+        "379fba11af2697881203",
+        "451ebb4f0ac24cc1c57c",
+        "4d4b7056621cc7469266",
+        "530e4c0fb990914909a0",
+        "67d979b4c2a29d9984c8",
+        "761ccf35fabbc70fb13d",
+        "7bd5cb86d310b796840e",
+        "7c4fd018798594f3b41f",
+        "7e5f9e1d8e79968c8a8e",
+        "7f4b560ae096e0382f87",
+        "861e06cf07d199f8e867",
+        "96255b90e3ce02b55d9e",
+        "9691582e8eebad84039b",
+        "9d3cac25f10fb0921872",
+        "a1400530bea108705b9f",
+        "a3ba135f6a085ead7f1d",
+        "a883f7dd0fecba20911a",
+        "b13d8bc3c9b2d3bbac69",
+        "b221106e9a29ba197756",
+        "bbf228e009f00e975518",
+        "ce0154cc3067989fea08",
+        "dc9f590b58b3dfb64cae",
+        "e6b3a0324d98f5858765",
+        "fd804da70e9734a2521d",
+        "fe289b848d7e8d75a699"
+      ],
+      "test": [
+        "17ff833a4a34d480001a",
+        "1fb4db43ffce4c3d69cd",
+        "3e26007c30e822fdbd6b",
+        "41e798578f8f183ec136",
+        "435d3ff9e42859b65c3c",
+        "44edaa08367f19592d9a",
+        "591f90a59d5e5afbe73a",
+        "5c216233222512b9e036",
+        "61eda58954d8098886d9",
+        "664acd7add29f0ce2a91",
+        "68f8f593ae33ec018ded",
+        "72e17251bf2fb4d480fe",
+        "8d180aaf516d3ce64fd0",
+        "8e441195b60d8cccd6c2",
+        "9309966f01b6c3afc869",
+        "9e09f6436910df3efbd3",
+        "9ed6c3530bf5b2d34f09",
+        "a294b97401621d0e4a92",
+        "a3e78d800f419421b155",
+        "a6d1b676adfefe5af55b",
+        "ac0d0c4cca8c3661f2e1",
+        "ade1811b8e32bd345668",
+        "bb3aaa525b3199230137",
+        "cc77a077d112aec1fe0f",
+        "d1dfdc8248b43a3a05f2",
+        "da28eb2e258f6c82dac7",
+        "ea638f869d5013315f0b",
+        "f70aa283a2a6ec5e5864"
+      ]
+    }
+  },
+  "notice": "Existing prose queries were inspected previously; do not claim they are newly unseen test data. Lock dev winner before future held-out evaluation."
+}

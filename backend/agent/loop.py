@@ -120,8 +120,12 @@ class Agent:
             try:
                 timeout = REGISTRY[name].policy.timeout_seconds
                 call = self.runtime.aexecute(name, arguments) if hasattr(self.runtime, 'aexecute') else asyncio.to_thread(self.runtime.execute, name, arguments)
-                result = await asyncio.wait_for(call, timeout + 0.1)
-                payload = clean_tool_result(result.model_dump(mode='json'))
+                with span('tool.runtime.total', **{'tool.name': name}):
+                    result = await asyncio.wait_for(call, timeout + 0.1)
+                with span('tool.result.serialization'):
+                    payload = result.model_dump(mode='json')
+                with span('tool.result.sanitize'):
+                    payload = clean_tool_result(payload)
                 if name == 'search_destinations' and payload['status'] == 'ok':
                     payload['data']['chunks'] = safe_citations(payload['data']['chunks'])
                     if not payload['data']['chunks']:

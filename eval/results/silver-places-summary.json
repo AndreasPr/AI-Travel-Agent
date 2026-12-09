@@ -1,0 +1,9 @@
+{
+  "source": "silver",
+  "queries": 548,
+  "exact_name_leaks": 0,
+  "targets": 78,
+  "evaluated_queries": 300,
+  "evaluated_targets": 77,
+  "seed": 42
+}

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import asyncio
+from contextvars import copy_context
+from backend.observability.telemetry import span
 import threading
 import fcntl
 import hashlib
@@ -213,7 +215,7 @@ class ToolRuntime:
             request = definition.input_model.model_validate(arguments)
         except ValidationError:
             return self._error(name, definition.source, "invalid_input", "Arguments do not match the tool input schema")
-        future = POOL.submit(self._invoke, definition, request)
+        future = POOL.submit(copy_context().run, self._invoke, definition, request)
         try:
             return future.result(timeout=definition.policy.timeout_seconds)
         except FutureTimeout:
@@ -229,7 +231,7 @@ class ToolRuntime:
         except ValidationError:
             return self._error(name, definition.source, "invalid_input", "Arguments do not match the tool input schema")
         cancelled = threading.Event()
-        future = POOL.submit(self._invoke, definition, request, cancelled)
+        future = POOL.submit(copy_context().run, self._invoke, definition, request, cancelled)
         try:
             return await asyncio.wait_for(asyncio.wrap_future(future), definition.policy.timeout_seconds)
         except asyncio.CancelledError:
@@ -245,18 +247,23 @@ class ToolRuntime:
         context = Context(self, definition, cancelled)
         try:
             context.check()
-            data = definition.handler(request, context)
+            with span('tool.runtime.handler', **{'tool.name': definition.name}):
+                data = definition.handler(request, context)
             context.check()
             status = "no_data" if data is None else "ok"
             if data is not None:
-                data = definition.output_model.model_validate(data)
+                with span('tool.runtime.output_validation'):
+                    data = definition.output_model.model_validate(data)
             result = ToolResult(tool_result_id=str(uuid4()), tool=definition.name, status=status, data=data,
                                 source=definition.source, fetched_at=min(context.fetched_times) if context.fetched_times else utcnow(),
                                 cache_hit=bool(context.cache_uses) and all(context.cache_uses))
-            if len(result.model_dump_json().encode()) > definition.policy.max_output_bytes:
+            with span('tool.runtime.serialization'):
+                size = len(result.model_dump_json().encode())
+            if size > definition.policy.max_output_bytes:
                 return self._error(definition.name, definition.source, "output_too_large", "Tool output exceeds the configured byte limit")
             context.check()
-            self.store.save_result(result)
+            with span('tool.runtime.evidence_write'):
+                self.store.save_result(result)
             return result
         except TimeoutError:
             return self._error(definition.name, definition.source, "timeout", "Tool deadline exceeded", True)

@@ -1,0 +1,38 @@
+{
+  "version": "R2a-1",
+  "gold_status": "pending M18; no test-gold evaluation authorized before label review",
+  "seed": 42,
+  "bootstrap_resamples": 1000,
+  "gold_dev_fraction": 0.5,
+  "primary": {
+    "track": "places",
+    "source": "gold",
+    "metric": "ndcg@10",
+    "selection": "highest mean dev ndcg@10 among registered modes; ties by ascending mode name",
+    "comparison": "locked dev winner minus vector on held-out test gold",
+    "supported": "95% paired bootstrap difference interval excludes zero"
+  },
+  "multiplicity": "All non-primary comparisons exploratory. Intervals are NOT corrected for multiple comparisons, including when there are more than 10 comparisons.",
+  "text_query_comparison": {
+    "model": "bge_small",
+    "texts": ["v1", "v2_no_meta", "v3_tags"],
+    "queries": ["raw", "bge_instruction", "interest_template"]
+  },
+  "embedding_comparison": {
+    "text": "v2_no_meta",
+    "query": "raw",
+    "models": ["bge_small", "bge_base", "e5_small", "minilm"]
+  },
+  "one_at_a_time": {
+    "rrf_k": [30, 60, 90],
+    "fts_weight": [0.5, 1.0, 2.0],
+    "vector_weight": [0.5, 1.0, 2.0],
+    "candidate_pool_size": [40, 80, 160],
+    "rerank_depth": [20, 40, 80],
+    "mmr_lambda": [0.5, 0.7, 0.9]
+  },
+  "label_rule": "Silver target is relevant; also relevant are eligible places in the same non-null neighborhood containing all the target query tags. Empty tags do not create additional relevant places. These automatic labels are not human relevance judgments.",
+  "leakage": "Split gold by stable query ID, fixed seed, before mode selection. Lock dev winner before evaluating test. Never choose defaults from silver or test metrics.",
+  "prose": "Separate track with city slices and wrong-city traps; preserve existing 55 query rows, including 29 with positive labels. Chunk IDs are not places labels.",
+  "unsupported_prose_variants": "Places-specific tag templates and places text v2/v3 are not silently applied to prose. Prose comparisons use its contextual-header and parent-window variants."
+}
