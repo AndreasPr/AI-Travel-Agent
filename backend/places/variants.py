@@ -2,7 +2,6 @@
 from sqlalchemy import Table, Column, Text, MetaData
 from pgvector.sqlalchemy import Vector
 from backend.rag.config import CONFIG_DIR, read_yaml
-from backend.places.parser import embedding_text
 
 VARIANTS = {'v1': 'embedding_v1', 'v2_no_meta': 'embedding_v2', 'v3_tags': 'embedding_v3'}
 # Migration layout is stable; model names and prefixes live in configuration.
@@ -26,6 +25,8 @@ def storage_column(model, variant):
 
 def passage(row, variant='v1'):
     if variant == 'v1':
+        # Ingestion needs the wikitext parser; hosted FTS retrieval does not.
+        from backend.places.parser import embedding_text
         return embedding_text(row)
     if variant not in VARIANTS:
         raise ValueError('Unknown embedding variant')
