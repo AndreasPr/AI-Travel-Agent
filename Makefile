@@ -34,6 +34,7 @@ demo:
 
 rag-candidates:
 	PYTHONPATH=. python eval/retrieval/make_candidates.py
+	@if test -f eval/results/prose-v2-runs.jsonl; then python -m eval.retrieval.pool_v2; fi
 
 rag-eval:
 	PYTHONPATH=. python eval/retrieval/run_modes.py
@@ -149,3 +150,17 @@ places-profile:
 .PHONY: rag-reembed-context
 rag-reembed-context:
 	python -m backend.rag.reembed_context
+
+.PHONY: rag-silver rag-eval-v2 rag-report-v2 rag-pool-v2 rag-prose-v2 rag-downstream
+rag-silver:
+	python -m eval.retrieval.silver
+rag-eval-v2:
+	python -m eval.retrieval.run_v2 --limit 300
+rag-report-v2:
+	python -m eval.retrieval.report_v2
+rag-pool-v2:
+	python -m eval.retrieval.pool_v2
+rag-prose-v2:
+	python -m eval.retrieval.prose_v2
+rag-downstream:
+	python -m eval.retrieval.downstream

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "local-trip-01",
+    "message": "Plan 3 days in Lisbon from 2027-04-10 through 2027-04-12 under $1,500 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-02",
+    "message": "Plan 4 days in Lisbon from 2027-04-10 through 2027-04-13 under $1,500 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-03",
+    "message": "Plan 5 days in Lisbon from 2027-04-10 through 2027-04-14 under $1,500 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-04",
+    "message": "Plan 3 days in Lisbon from 2027-04-11 through 2027-04-13 under $1,200 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-05",
+    "message": "Plan 4 days in Lisbon from 2027-04-11 through 2027-04-14 under $1,600 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-06",
+    "message": "Plan 5 days in Lisbon from 2027-04-11 through 2027-04-15 under $1,800 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-07",
+    "message": "Plan 3 days in Lisbon from 2027-04-12 through 2027-04-14 under $1,400 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-08",
+    "message": "Plan 4 days in Lisbon from 2027-04-12 through 2027-04-15 under $1,700 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-09",
+    "message": "Plan 5 days in Lisbon from 2027-04-12 through 2027-04-16 under $2,000 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  },
+  {
+    "id": "local-trip-10",
+    "message": "Plan 3 days in Lisbon from 2027-04-13 through 2027-04-15 under $1,300 USD, with museums and food. Use synthetic hotel quotes and leave unknown activity costs unpriced."
+  }
+]
