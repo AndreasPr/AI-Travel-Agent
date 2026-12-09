@@ -58,7 +58,7 @@ starlette==0.46.1
 toolz==1.0.0
 tqdm==4.67.1
 types-python-dateutil==2.9.0.20241206
-typing_extensions==4.14.1
+typing_extensions==4.16.0
 tzdata==2025.1
 urllib3==2.8.0
 uvicorn==0.34.0
