@@ -8,6 +8,7 @@ import threading
 import fcntl
 import hashlib
 import json
+import logging
 import os
 import tempfile
 import time
@@ -25,6 +26,39 @@ from backend.tools.models import Failure, Itinerary, ToolError, ToolResult
 from backend.tools.storage import PostgresStore, utcnow
 
 POOL = ThreadPoolExecutor(max_workers=8, thread_name_prefix="agent-tool")
+
+
+def log_tool_failure(tool, exc):
+    """Log fixed diagnostic categories, never exception messages or SQL parameters."""
+    from sqlalchemy.exc import DBAPIError
+    category, sqlstate, dependency = 'unexpected', None, None
+    if isinstance(exc, DBAPIError):
+        category = 'database'
+        code = getattr(exc.orig, 'sqlstate', None)
+        if code in {'42P01', '42703', '42501', '57014', '25006', '08006', '08001'}:
+            sqlstate = code
+    elif isinstance(exc, ImportError):
+        category = 'dependency'
+        name = (getattr(exc, 'name', None) or '').split('.')[0]
+        if name in {'mwparserfromhell', 'numpy', 'torch', 'sentence_transformers', 'pgvector', 'psycopg'}:
+            dependency = name
+    elif isinstance(exc, (ValidationError, ValueError, KeyError, TypeError)):
+        category = 'contract'
+    location = None
+    root = Path(__file__).resolve().parents[1]
+    frame = exc.__traceback__
+    while frame is not None:
+        try:
+            relative = Path(frame.tb_frame.f_code.co_filename).resolve().relative_to(root)
+        except ValueError:
+            pass
+        else:
+            if (root / relative).is_file():
+                location = f'{relative}:{frame.tb_lineno}'
+        frame = frame.tb_next
+    logging.getLogger(__name__).warning(
+        'Tool failure diagnostic: tool=%s category=%s sqlstate=%s dependency=%s location=%s',
+        tool, category, sqlstate, dependency, location)
 
 
 class ToolFault(Exception):
@@ -269,7 +303,9 @@ class ToolRuntime:
             return self._error(definition.name, definition.source, "timeout", "Tool deadline exceeded", True)
         except ToolFault as exc:
             return self._error(definition.name, definition.source, exc.code, exc.message, exc.retryable)
-        except (ValidationError, ValueError, KeyError, TypeError):
+        except (ValidationError, ValueError, KeyError, TypeError) as exc:
+            log_tool_failure(definition.name, exc)
             return self._error(definition.name, definition.source, "upstream_error", "Tool data does not match its output contract")
-        except Exception:
+        except Exception as exc:
+            log_tool_failure(definition.name, exc)
             return self._error(definition.name, definition.source, "internal_error", "Tool failed; verify database migrations and local dependencies")
