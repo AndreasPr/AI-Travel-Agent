@@ -81,3 +81,18 @@ Verification on this branch: 15 frontend tests passed; frontend lint and product
 ## Edit clarification and Undo errors
 
 Edits must identify one existing day using `day N`, for example `Add more museums to day 2`. The agent asks for a day rather than trusting a classifier-invented day when none is stated. A rejected or clarification-only edit does not create an itinerary version. Undo returns HTTP 409 when there is no preceding version; the UI explains this separately from concurrent-update conflicts and clears any old chat Retry action. No validation rules have been weakened.
+
+## Structured place citations
+
+The places pipeline binds each scheduled listing to its retrieved source title,
+URL, license and sanitized name/description excerpt. The existing `chunk_id`
+presentation field uses a `place-` key derived from the listing and source
+revision; it does not identify a prose-corpus chunk. Citations persist with the
+trip, and earlier source revisions remain available for edits and Undo. Missing
+or rejected source metadata is not invented. Hotels and flights do not acquire
+Wikivoyage activity citations through this path.
+
+`search_places` progress reads “Searching places…”. Budget uncertainty remains
+unchanged: `likely_within_budget` does not set `budget_met` to true. Currency
+conversion progress represents tool calls; identical amount/from/to conversions
+are already reused within the request, including across scheduler repair rounds.
