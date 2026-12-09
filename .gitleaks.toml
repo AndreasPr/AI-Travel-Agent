@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Retrieval evaluation SHA-256 cache identities, computed in eval/retrieval/run_v2.py; not credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^eval/results/retrieval-v2-runs\.jsonl$''']
+regexTarget = "match"
+regexes = ['''^key": "[a-f0-9]{64}"$''']

@@ -128,3 +128,24 @@ unless the normal exact exception matches. `virtualenv` moved from 21.14.10 to
 21.14.13, the fixed version reported by pip-audit for PYSEC-2026-4402.
 The runtime apt upgrade includes zlib1g, openssl, libssl3t64 and libzstd1.
 See [December verification](ci-security-2026-12.md) for measured counts and limits.
+
+## Gitleaks retrieval cache identities
+
+The 2026-12-09 investigation reproduced 9,583 `generic-api-key` findings
+in `eval/results/retrieval-v2-runs.jsonl`. All matches were the `key` field;
+all 9,600 stored cache identities were independently recomputed from their
+query, configuration and corpus fingerprints. These are SHA-256 hashes,
+not credentials. `.gitleaks.toml` retains the default rules and allows only
+that rule's exact `key` match with 64 lowercase hexadecimal characters in
+that exact file. It does not allow the whole file, directory or commit.
+Review this exception if the result schema changes. A credential placed
+in that same field with that exact shape would be indistinguishable to
+the scanner; the reproducibility unit test guards the committed data.
+
+The full-history rescan reported no leaks. An actual Gitleaks scan of a
+temporary synthetic canary beside the hash still failed as expected.
+`tests/unit/test_gitleaks_policy.py` checks reproducibility and field/path
+boundaries; `tests/unit/test_ci_workflow.py` checks full-history scanning
+and the redacted artifact. CI uploads `gitleaks-redacted` even when the
+strict scan fails, so future failures include actionable locations.
+No history was rewritten. No leak-detection rule was disabled.
