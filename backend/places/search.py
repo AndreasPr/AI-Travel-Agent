@@ -5,6 +5,7 @@ from threading import Lock
 
 from sqlalchemy import func, select, text
 
+from backend.observability.telemetry import span
 from backend.demo import enabled as lightweight_demo
 from backend.places.storage import places
 from backend.places.variants import QueryBuilder, model_spec, storage_column
@@ -51,27 +52,43 @@ def cosine(left, right):
 
 
 def mmr(candidates, limit, *, weight=0.7, neighborhood_penalty=0.1, category_penalty=0.1):
-    """Min-max relevance; max pairwise cosine plus soft metadata redundancy."""
-    remaining = {row['id']: row for row in candidates}
-    if not remaining:
+    """Incremental vectorized MMR with the original ID tie-break and penalties."""
+    import numpy as np
+
+    rows = list({row['id']: row for row in candidates}.values())
+    if not rows or limit <= 0:
         return []
-    scores = [float(row['score']) for row in remaining.values()]
-    low, high = min(scores), max(scores)
-    def relevance(row):
-        return (float(row['score']) - low) / (high - low) if high > low else 1.0
-    selected = []
-    def utility(row):
-        redundancy = max((cosine(row.get('embedding'), other.get('embedding'))
-            + (neighborhood_penalty if row.get('neighborhood_effective') is not None
-               and row['neighborhood_effective'] == other.get('neighborhood_effective') else 0)
-            + (category_penalty if row['category'] == other['category'] else 0)
-            for other in selected), default=0.0)
-        return weight * relevance(row) - (1 - weight) * redundancy
-    while remaining and len(selected) < limit:
-        chosen = min(remaining.values(), key=lambda row: (-utility(row), row['id']))
-        selected.append(chosen)
-        remaining.pop(chosen['id'])
-    return selected
+    scores = np.asarray([float(row['score']) for row in rows], dtype=np.float64)
+    low, high = float(scores.min()), float(scores.max())
+    relevance = (scores-low)/(high-low) if high > low else np.ones(len(rows))
+    # Group dimensions to retain the scalar contract for missing/mismatched vectors.
+    dimensions = np.asarray([len(r['embedding']) if r.get('embedding') is not None else 0 for r in rows])
+    width = int(dimensions.max())
+    matrix = np.zeros((len(rows), width), dtype=np.float64)
+    for i, row in enumerate(rows):
+        if dimensions[i]:
+            matrix[i, :dimensions[i]] = row['embedding']
+    norms = np.linalg.norm(matrix, axis=1)
+    valid = np.isfinite(norms) & (norms > 0)
+    matrix[~valid] = 0
+    matrix[valid] /= norms[valid, None]
+    redundancy = np.zeros(len(rows))
+    available = set(range(len(rows)))
+    chosen = []
+    while available and len(chosen) < limit:
+        utility = weight*relevance-(1-weight)*redundancy
+        pick = min(available, key=lambda i: (-float(utility[i]), rows[i]['id']))
+        chosen.append(rows[pick])
+        available.remove(pick)
+        similarity = np.clip(matrix @ matrix[pick], -1, 1)
+        similarity[dimensions != dimensions[pick]] = 0
+        similarity += np.asarray([
+            (neighborhood_penalty if row.get('neighborhood_effective') is not None
+             and row['neighborhood_effective'] == rows[pick].get('neighborhood_effective') else 0)
+            + (category_penalty if row['category'] == rows[pick]['category'] else 0)
+            for row in rows])
+        redundancy = similarity if len(chosen) == 1 else np.maximum(redundancy, similarity)
+    return chosen
 
 
 def eligible(row, request):
@@ -104,8 +121,9 @@ def fetch_candidates(request, ctx, vector, pool_size, *, column=None, query_text
         base = select(places, column.label('variant_embedding')).outerjoin(column.table, column.table.c.place_id == places.c.id).where(*filters)
     with ctx.runtime.session_factory() as session:
         # These searches never mutate inventory. The envelope ledger is saved separately.
-        session.execute(text('SET TRANSACTION READ ONLY'))
-        session.execute(select(func.set_config('statement_timeout', str(max(1, int(ctx.remaining()*1000))), True)))
+        with span('retrieval.db_session_setup'):
+            session.execute(text('SET TRANSACTION READ ONLY'))
+            session.execute(select(func.set_config('statement_timeout', str(max(1, int(ctx.remaining()*1000))), True)))
         ctx.check()
         fts_base = base.where(places.c.search_text.op('@@')(query)) if words else base
         with stage('fts_sql'):
@@ -131,6 +149,11 @@ def fetch_candidates(request, ctx, vector, pool_size, *, column=None, query_text
 
 
 def present(row, mode):
+    with span('retrieval.sanitize'):
+        return _present(row, mode)
+
+
+def _present(row, mode):
     return clean_tool_result(dict(place_id=row['id'], name=row['name'], alt_name=row['alt_name'],
         category=row['category'], neighborhood=row['neighborhood_effective'], interest_tags=row['interest_tags'] or [],
         tags_confidence=row['tags_confidence'], lat=row['lat'], lon=row['lon'], coord_quality=row['coord_quality'],

@@ -1,4 +1,5 @@
 """Persistent HTTP cache and trusted ToolResult ledger."""
+from backend.observability.telemetry import span
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
@@ -33,7 +34,10 @@ class PostgresStore:
 
     def save_result(self, result):
         with self.engine.begin() as conn:
-            conn.execute(StoredToolResult.__table__.insert().values(tool_result_id=result.tool_result_id, payload=result.model_dump(mode="json"), fetched_at=result.fetched_at))
+            with span('tool.ledger.serialization'):
+                payload = result.model_dump(mode='json')
+            with span('tool.ledger.insert'):
+                conn.execute(StoredToolResult.__table__.insert().values(tool_result_id=result.tool_result_id, payload=payload, fetched_at=result.fetched_at))
 
     def get_result(self, result_id):
         with self.engine.connect() as conn:

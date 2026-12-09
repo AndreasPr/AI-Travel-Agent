@@ -172,3 +172,22 @@ took 31.887 seconds in this environment. Before/after checksums confirmed the
 original documents, chunk IDs, text and embeddings were unchanged. A local
 `pg_dump` backup was taken before migration; no reset, re-chunking or live fetch
 was performed. These are rebuild measurements, not retrieval-quality scores.
+
+## R2a prerequisite: vectorized MMR
+
+Recorded in `eval/results/places-latency-vectorized.json`; original R1 measurements above remain unchanged. This is a separate local run, not a controlled quality comparison.
+
+| Phase | Stage | n | p50 ms | p95 ms |
+|---|---|---:|---:|---:|
+| cold | query_embedding | 20 | 128.944 | 1936.639 |
+| cold | vector_sql | 20 | 8.287 | 10.298 |
+| cold | fts_sql | 20 | 9.675 | 15.868 |
+| cold | rrf | 20 | 0.056 | 0.071 |
+| cold | cross_encoder | 20 | 101.829 | 209.743 |
+| cold | mmr | 20 | 0.654 | 0.836 |
+| warm | query_embedding | 20 | 8.075 | 9.964 |
+| warm | vector_sql | 20 | 8.567 | 12.630 |
+| warm | fts_sql | 20 | 7.315 | 13.115 |
+| warm | rrf | 20 | 0.056 | 0.068 |
+| warm | cross_encoder | 20 | 51.190 | 68.399 |
+| warm | mmr | 20 | 0.706 | 1.974 |
