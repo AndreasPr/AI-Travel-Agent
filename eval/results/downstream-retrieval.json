@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "fts_only",
+    "status": "complete",
+    "n": 10,
+    "plan_error_rate": 0.6,
+    "distinct_neighborhoods": 3.5,
+    "interest_coverage": 0.7,
+    "mean_daily_travel_minutes": 33.07142857142857,
+    "travel_n": 7,
+    "selection_fallback_rate": 0,
+    "selection_n": 7
+  },
+  {
+    "mode": "hybrid",
+    "status": "complete",
+    "n": 10,
+    "plan_error_rate": 0,
+    "distinct_neighborhoods": 5,
+    "interest_coverage": 1.0,
+    "mean_daily_travel_minutes": 53.41166666666667,
+    "travel_n": 10,
+    "selection_fallback_rate": 0,
+    "selection_n": 10
+  },
+  {
+    "mode": "hybrid+rerank",
+    "status": "complete",
+    "n": 10,
+    "plan_error_rate": 0,
+    "distinct_neighborhoods": 4.6,
+    "interest_coverage": 1.0,
+    "mean_daily_travel_minutes": 55.64,
+    "travel_n": 10,
+    "selection_fallback_rate": 0,
+    "selection_n": 10
+  },
+  {
+    "mode": "hybrid+rerank+MMR",
+    "status": "complete",
+    "n": 10,
+    "plan_error_rate": 0,
+    "distinct_neighborhoods": 4.6,
+    "interest_coverage": 1.0,
+    "mean_daily_travel_minutes": 55.64,
+    "travel_n": 10,
+    "selection_fallback_rate": 0.3,
+    "selection_n": 10
+  }
+]
