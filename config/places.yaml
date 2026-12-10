@@ -8,6 +8,7 @@ maxlag:
   wikidata: 30
 
 search:
+  fts_query_mode: and  # Existing natural-language AND behavior; planner tags retain OR expansion.
   embedding_variant: v1
   embedding_model: bge_small
   rrf_k: 60
