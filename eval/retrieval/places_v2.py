@@ -3,6 +3,7 @@
 from copy import deepcopy
 from sqlalchemy import select, func
 from backend.places.storage import places
+from backend.places.fts import build_fts_query
 from backend.places.variants import storage_column, model_spec, QueryBuilder
 from backend.places.search import comparison_embedder, reranker, mmr, _MODEL_LOCK
 from backend.places.experiments import expand
@@ -36,6 +37,18 @@ def configurations():
             cfg = deepcopy(base)
             cfg[key] = value
             output[f"sweep:{key}:{value}"] = dict(mode="hybrid+rerank+MMR", settings=cfg)
+    for mode in ('fts', 'hybrid'):
+        cfg = deepcopy(base)
+        cfg['fts_query_mode'] = 'or_terms'
+        output[mode + '(or_terms)'] = dict(mode=mode, settings=cfg)
+    output['hybrid+rerank(header_text)'] = dict(mode='hybrid+rerank', settings={**deepcopy(base), 'rerank_header': True},
+                                               exploratory='silver-biased; no default selection')
+    for name, entry in list(output.items()):
+        if name.startswith(('text:', 'model:')):
+            for mode in ('vector', 'hybrid'):
+                cfg = deepcopy(entry['settings'])
+                cfg['fts_query_mode'] = 'or_terms'
+                output['no-rerank:' + mode + ':' + name] = dict(mode=mode, settings=cfg)
     return output
 
 
@@ -52,7 +65,9 @@ def query_texts(query, settings, spec, use_multi=False):
     return vectors, lexical
 
 
-def retrieve(query, config, connection, limit=10):
+def retrieve(query, config, connection, limit=10, *, diagnostics=None):
+    diagnostics = {} if diagnostics is None else diagnostics
+    fts_orders, vector_orders = [], []
     settings = config["settings"]
     mode = config["mode"]
     spec = model_spec(settings["embedding_model"])
@@ -95,7 +110,7 @@ def retrieve(query, config, connection, limit=10):
             else:
                 # Embedding instructions must never become lexical search terms.
                 lexical = lexical_queries[query_index]
-                ts = func.websearch_to_tsquery("simple", lexical)
+                ts = build_fts_query(query["city"], query.get("tags", []), query_text=lexical, mode=settings.get("fts_query_mode", "and"))
                 found = [
                     dict(r)
                     for r in connection.execute(
@@ -104,6 +119,8 @@ def retrieve(query, config, connection, limit=10):
                         .limit(pool)
                     ).mappings()
                 ]
+            if mode != "bm25":
+                fts_orders.append([r["id"] for r in found])
             rows.update({r["id"]: r for r in found})
             rankings.append([r["id"] for r in found])
             weights.append(settings["fts_weight"])
@@ -117,12 +134,15 @@ def retrieve(query, config, connection, limit=10):
                     base.where(column.is_not(None)).order_by(column.cosine_distance(vector), places.c.id).limit(pool)
                 ).mappings()
             ]
+            vector_orders.append([r["id"] for r in found])
             if not found:
                 raise ValueError("No comparison vectors; populate model/variant first")
             rows.update({r["id"]: r for r in found})
             rankings.append([r["id"] for r in found])
             weights.append(settings["vector_weight"])
     fused = reciprocal_rank_fusion(*rankings, k=settings["rrf_k"], weights=weights)
+    diagnostics['fts_empty'] = not any(fts_orders) if fts_orders else None
+    diagnostics['hybrid_differs_from_vector'] = ([key for key, _ in fused[:limit]] != vector_orders[0][:limit]) if mode.startswith('hybrid') and len(vector_orders) == 1 else None
     candidates = [dict(rows[key], score=score) for key, score in fused[:pool]]
     for row in candidates:
         if column.table is not places:
@@ -130,7 +150,8 @@ def retrieve(query, config, connection, limit=10):
     if "rerank" in mode and candidates:
         depth = settings["rerank_depth"]
         for row in candidates[:depth]:
-            row["text"] = clean_tool_result({"description": row["name"] + ". " + (row["description"] or "")})["description"]
+            row["text"] = rerank_text(row, header=settings.get("rerank_header", False))
+        diagnostics["rerank_inputs"] = [{"id": r["id"], "text": r["text"]} for r in candidates[:depth]]
         with _MODEL_LOCK:
             candidates = [dict(r, score=r["rerank_score"]) for r in reranker().rerank(candidates[:depth], built, limit=depth)]
     if "MMR" in mode:
@@ -142,3 +163,16 @@ def retrieve(query, config, connection, limit=10):
             category_penalty=settings["same_category_penalty"],
         )
     return candidates[:limit]
+
+
+def rerank_text(row, *, header=False):
+    text = row['name'] + '. ' + (row['description'] or '')
+    if header:
+        text = f"{row['city']} > {row.get('neighborhood_effective') or ''} > {row['category']}: " + text
+    return clean_tool_result({'description': text})['description']
+
+
+def validity_modes():
+    return [name for name in configurations() if name.startswith(('text:', 'model:', 'no-rerank:')) or name in {
+        'vector', 'fts', 'bm25', 'hybrid', 'hybrid+rerank', 'hybrid+rerank+MMR',
+        'fts(or_terms)', 'hybrid(or_terms)', 'hybrid+rerank(header_text)'}]

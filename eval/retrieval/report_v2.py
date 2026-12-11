@@ -8,6 +8,20 @@ import numpy as np
 from eval.retrieval.statistics import source_groups, bootstrap, paired_difference
 
 
+def mode_health(rows):
+    result = {}
+    for field, label in [('fts_empty', 'empty_fts_rate'), ('hybrid_differs_from_vector', 'hybrid_differs_rate')]:
+        values = [r.get('mode_health', {}).get(field) for r in rows]
+        values = [v for v in values if v is not None]
+        result[label] = sum(values)/len(values) if values else None
+        result[label+'_n'] = len(values)
+    return result
+
+
+def health_text(value):
+    return 'not measured / n/a' if value is None else f'{value:.3f}'
+
+
 def summarize(records):
     result = []
     for (track, source), rows in source_groups(records).items():
@@ -28,7 +42,7 @@ def summarize(records):
                 for row in values:
                     groups[row.get(axis) or "unknown"].append(row)
                 slices[axis] = {
-                    label: dict(n=len(items), metrics={k: bootstrap([r["metrics"][k] for r in items]) for k in metrics})
+                    label: dict(n=len(items), mode_health=mode_health(items), metrics={k: bootstrap([r["metrics"][k] for r in items]) for k in metrics})
                     for label, items in groups.items()
                 }
             div = {
@@ -40,6 +54,7 @@ def summarize(records):
                     track=track,
                     source=source,
                     mode=mode,
+                    mode_health=mode_health(values),
                     n=len(values),
                     errors=sum(bool(r.get("error")) for r in values),
                     metrics=metrics,
@@ -66,18 +81,19 @@ def summarize(records):
 
 def render(report):
     lines = [
-        "| Track | Label source | Mode | n | Errors | nDCG@10 [95% CI] | Difference vs vector [95% CI] | p50/p95 ms |",
-        "|---|---|---|---:|---:|---|---|---|",
+        "| Track | Label source | Mode | n | Errors | nDCG@10 [95% CI] | Difference vs vector [95% CI] | p50/p95 ms | empty_fts_rate | Hybrid differs rate | Neighborhoods@10 | Categories@10 | Mean pairwise similarity |",
+        "|---|---|---|---:|---:|---|---|---|---|---|---|---|---|",
     ]
     for r in report:
         m = r["metrics"]["ndcg@10"]
         d = r["paired_ndcg_difference"]
         difference = f"{d['mean']:.3f} [{d['low']:.3f}, {d['high']:.3f}] ({d['direction']})" if d else "not run / baseline"
         lines.append(
-            f"| {r['track']} | {r['source']} | {r['mode']} | {r['n']} | {r['errors']} | {m['mean']:.3f} [{m['low']:.3f}, {m['high']:.3f}] | {difference} | {r['latency_ms']['p50']:.1f}/{r['latency_ms']['p95']:.1f} |"
+            f"| {r['track']} | {r['source']} | {r['mode']} | {r['n']} | {r['errors']} | {m['mean']:.3f} [{m['low']:.3f}, {m['high']:.3f}] | {difference} | {r['latency_ms']['p50']:.1f}/{r['latency_ms']['p95']:.1f} | {health_text(r.get('mode_health', {}).get('empty_fts_rate'))} | {health_text(r.get('mode_health', {}).get('hybrid_differs_rate'))} | {health_text(r['diversity']['neighborhoods'].get('mean'))} | {health_text(r['diversity']['categories'].get('mean'))} | {health_text((r['diversity']['mean_pairwise_similarity'] or {}).get('mean'))} |"
         )
     lines += [
         "",
+        "Header-text rerank is exploratory and silver-biased. Prose header and parent-window results are provisional until prose-label-queue.csv is labeled.",
         "Exploratory comparisons; intervals are not corrected for multiple comparisons. Silver and gold are never averaged.",
         "Places held-out gold: not run; pending M18 and R2b. No production default is selected from this report.",
     ]
@@ -97,15 +113,15 @@ def render_slices(report):
             lines += [
                 f"Slice: {axis}",
                 "",
-                "| Slice | n | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR | nDCG@10 |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                "| Slice | n | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR | nDCG@10 | empty_fts_rate | Hybrid differs rate |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
             ]
             for label, group in sorted(groups.items()):
                 values = " | ".join(
                     f"{group['metrics'][metric]['mean']:.3f}"
                     for metric in ("recall@1", "recall@3", "recall@5", "recall@10", "mrr", "ndcg@10")
                 )
-                lines.append(f"| {label} | {group['n']} | {values} |")
+                lines.append(f"| {label} | {group['n']} | {values} | {health_text(group.get('mode_health', {}).get('empty_fts_rate'))} | {health_text(group.get('mode_health', {}).get('hybrid_differs_rate'))} |")
             lines.append("")
     return "\n".join(lines) + "\n"
 

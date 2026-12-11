@@ -1,0 +1,7 @@
+# Evaluation query validity only; not production filtering or learned weights.
+category_tags:
+  see: [museum, history, architecture, religious, views, nature, art, family, beach]
+  do: [activity, history, views, nature, art, family, beach, nightlife]
+  eat: [food, family]
+  drink: [drinks, nightlife]
+  buy: [shopping, art]

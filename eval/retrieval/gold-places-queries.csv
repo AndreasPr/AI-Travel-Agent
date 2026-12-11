@@ -1,0 +1,4 @@
+query,type
+EXAMPLE DELETE: a quiet place to relax,mood
+EXAMPLE DELETE: museums in Alfama,neighborhood
+EXAMPLE DELETE: Museu da Marioneta,exact_name

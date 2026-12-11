@@ -16,11 +16,21 @@ def main():
     parser.add_argument("--output", default="eval/results/retrieval-v2-runs.jsonl")
     parser.add_argument("--modes", nargs="+")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--validity", action="store_true", help="Matched validity suite; separate queries/results, no sweeps or multi-query")
     args = parser.parse_args()
     from backend.db.connect import engine
     from eval.retrieval.places_v2 import configurations, retrieve
     from sqlalchemy import text
 
+    if args.validity:
+        from eval.retrieval.places_v2 import validity_modes
+        if args.modes:
+            parser.error('--validity selects the predeclared modes; omit --modes')
+        args.modes = validity_modes()
+        if args.queries == 'eval/retrieval/silver-places.jsonl':
+            args.queries = 'eval/retrieval/silver-places-validity.jsonl'
+        if args.output == 'eval/results/retrieval-v2-runs.jsonl':
+            args.output = 'eval/results/retrieval-validity-runs.jsonl'
     configs = configurations()
     selected = args.modes or list(configs)
     if set(selected) - set(configs):
@@ -31,7 +41,7 @@ def main():
     queries = queries[: args.limit]
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
-    existing = {r["key"] for r in (json.loads(line) for line in path.read_text().splitlines())} if path.exists() else set()
+    existing = {r.get("cache_fingerprint", r.get("key")) for r in (json.loads(line) for line in path.read_text().splitlines())} if path.exists() else set()
     with engine.connect() as conn:
         fingerprint = conn.execute(text("SELECT md5(string_agg(row_to_json(p)::text, '' ORDER BY id)) FROM places p")).scalar_one()
         # Include comparison-vector contents, so a re-embed cannot reuse stale scores.
@@ -56,16 +66,18 @@ def main():
                 continue
             start = perf_counter()
             error = None
+            health = {}
             try:
                 with engine.connect() as conn:
-                    rows = retrieve(query, configs[name], conn)
+                    rows = retrieve(query, configs[name], conn, diagnostics=health)
                 ranked = [r["id"] for r in rows]
             except Exception as exc:
                 rows = []
                 ranked = []
                 error = type(exc).__name__
             record = dict(
-                key=key,
+                cache_fingerprint=key,
+                mode_health={k: health.get(k) for k in ("fts_empty", "hybrid_differs_from_vector")},
                 track="places",
                 source="silver",
                 query_id=query["id"],

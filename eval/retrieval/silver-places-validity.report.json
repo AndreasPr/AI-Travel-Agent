@@ -1,0 +1,17 @@
+{
+  "removed": {
+    "empty_slot": 0,
+    "double_spaces": 0,
+    "repeated_word": 84,
+    "incompatible": 552,
+    "exact_name": 0,
+    "duplicate": 992,
+    "no_relevance": 0
+  },
+  "final_count": 636,
+  "requested_minimum": 300,
+  "below_minimum": false,
+  "exact_name_leaks": 0,
+  "singleton_rule_groups": 279,
+  "note": "All matching places under category/tag/city/neighborhood rule included; singleton groups cannot supply two labels."
+}

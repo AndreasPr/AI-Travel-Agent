@@ -8,6 +8,7 @@ from sqlalchemy import func, select, text
 from backend.observability.telemetry import span
 from backend.demo import enabled as lightweight_demo
 from backend.places.storage import places
+from backend.places.fts import build_fts_query
 from backend.places.variants import QueryBuilder, model_spec, storage_column
 from backend.places.experiments import cached, expand, stage
 from backend.rag.config import CONFIG_DIR, read_yaml
@@ -114,7 +115,8 @@ def fetch_candidates(request, ctx, vector, pool_size, *, column=None, query_text
         filters.extend([places.c.coord_quality != 'none', places.c.lat.is_not(None), places.c.lon.is_not(None)])
     config = read_yaml(CONFIG_DIR / 'place_tags.yaml')
     words = sorted(set(request.interests + [word for tag in request.interests for word in config['keywords'].get(tag, [])]))
-    query = func.websearch_to_tsquery('simple', query_text if query_text is not None else ' OR '.join(words) if words else request.city)
+    query = build_fts_query(request.city, request.interests, query_text=query_text,
+                            mode=read_yaml(CONFIG_DIR / 'places.yaml')['search'].get('fts_query_mode', 'and'))
     ranked = func.ts_rank_cd(places.c.search_text, query)
     base = select(places).where(*filters)
     if column is not None and column.table is not places:

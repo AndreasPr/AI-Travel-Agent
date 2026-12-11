@@ -1,0 +1,10 @@
+{
+  "and": {
+    "tsquery": "'museum' & 'garden'",
+    "matches": false
+  },
+  "or_terms": {
+    "tsquery": "'museum' | 'garden'",
+    "matches": true
+  }
+}
