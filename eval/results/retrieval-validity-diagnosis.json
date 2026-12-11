@@ -98,441 +98,441 @@
           "place_id": "a09d85428764e218ed00f74b40ed15ced8f13035c7b2c9d7d5e42f58a0bfcfa2",
           "rerank_text": "El Corte Inglés. The Spanish department store chain invaded Lisbon, armed with cinema and supermarket. It can be a bit pricey but with good quality items.",
           "embedding_text": "Lisbon > North > buy: El Corte Inglés. The Spanish department store chain invaded Lisbon, armed with cinema and supermarket. It can be a bit pricey but with good quality items.. Hours: Mon–Fri 10:00–21:00, Sat Sun & holidays 10:00–15:30. Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "86d08f4d197f999ad341c0184d4c8f0fc11f85108aadbe3383d3e7fa95ea4a39",
           "rerank_text": "Centro Colombo. One of the largest malls in Europe, this shopping and leisure complex also houses dozens of restaurants, a bowling alley, health club and a multiplex cinema.",
           "embedding_text": "Lisbon > North > buy: Centro Colombo. One of the largest malls in Europe, this shopping and leisure complex also houses dozens of restaurants, a bowling alley, health club and a multiplex cinema.. Hours: 08:00–22:30 daily. Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "57c3f3c5270d928e4f03d9343211a34e7c376fc9ed1c9c565a3b946942a86a25",
           "rerank_text": "Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; an",
           "embedding_text": "Lisbon > North > see: Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; and a large collection of objects made by the Art Nouveau jeweler René Lalique. Gulbenkian was an Armenian born in the Ottoman Empire who, through his investments in Iraqi oil, became one of the wealthiest men of his time. During a journey he fell ill and had to seek medical attention in Lisbon. He fell in love with the city and. Hours: Wed–Mon 10:00–18:00, closed Tue. Price: {{€|10}}, ages 13–30 & 65+ {{€|5}}, ages 0–12 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "a2919fce509f4fe31033fa69b984d04eb0c9f1c2a7c2e3613f3a44355c7c37cf",
           "rerank_text": "Centro Vasco da Gama. A large shopping mall in the Parque Expo, featuring many international brands and a food court. There are 170 stores, including 33 restaurants, a health club, a hypermarket, and a 6-screen cinema.",
           "embedding_text": "Lisbon > Parque das Nações > buy: Centro Vasco da Gama. A large shopping mall in the Parque Expo, featuring many international brands and a food court. There are 170 stores, including 33 restaurants, a health club, a hypermarket, and a 6-screen cinema.. Hours: Mon–Fri 10:00–22:30, Sat Sun 08:00–22:30. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f846f468a4b29a3693efa3bc9ccb5a9fe10b2ea6a4f54ec09961acf95adb709b",
           "rerank_text": "Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St",
           "embedding_text": "Lisbon > Bairro Alto > see: Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St Antony, Nuno Gonçalves' Adoration of St Vincent, and 16th century Japanese paintings of Portuguese traders.. Hours: Tue to Sun: 10:00-18:00; Closed Mon. Price: Normal: €6.00.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "08e8db910156e25b266b34bc78f49eebbec2a59a4b41ce2448cecdfe1f665af8",
           "rerank_text": "Moda Lisboa. Lisbon Fashion Week.",
           "embedding_text": "Lisbon >  > do: Moda Lisboa. Lisbon Fashion Week.. Hours: March. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon",
             "revision_id": "5439697",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "81304a9bae79a474c77ddda27a9e3c22a3977deac467c6a0c1f62d61549e9ea7",
           "rerank_text": "Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, ",
           "embedding_text": "Lisbon > Baixa > eat: Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, the ready to eat items on offer are tasty, fresh, inexpensive and varied. The sandwiches and hamburgers are superb.. Hours: Mon–Sat 08:30–20:00, closed Sun. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6268a89a9147c63f675bcfe67e44deb3875d74867cda049500a71ee19ab46cfc",
           "rerank_text": "Restaurante Lisboa À Noite. A restaurant with a variety of traditional Portuguese dishes very appreciated by the tourists. Friendly environment, great service. Make sure you try the appetizers.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Lisboa À Noite. A restaurant with a variety of traditional Portuguese dishes very appreciated by the tourists. Friendly environment, great service. Make sure you try the appetizers.. Hours: Mon-Thu 19:30-24:00, Fri Sat and holidays 19:30-01:00. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b3e23fe92048f35f3efc7407ee4343dd5e72f95b328c5875d4d880fde175232f",
           "rerank_text": "O Trigueirinho. ",
           "embedding_text": "Lisbon > Alfama > eat: O Trigueirinho. . Hours: . Price: Budget.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8687514dd2be7c177cc0192e1630bdfea7444d99ea865d290d4b3bd20fc12826",
           "rerank_text": "A Loja do Sr. Rocha. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Loja do Sr. Rocha. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3ee7b2fc2794dfe0c88a7b2014367dfdcf1d2d42378a5e71fa05faf3b9a29c46",
           "rerank_text": "Armazéns do Chiado. This upscale and trendy shopping centre was developed inside Lisbon's historic grand department store which burnt down in 1988. The food court on the top floor has a terrace with a brilliant view over Baixa and Chiado.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Armazéns do Chiado. This upscale and trendy shopping centre was developed inside Lisbon's historic grand department store which burnt down in 1988. The food court on the top floor has a terrace with a brilliant view over Baixa and Chiado.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5fec0aec048daa4fa89f572b2cfca8fa613ba64b013ed21c1771aaa3769efa60",
           "rerank_text": "Nova Lapa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Nova Lapa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fa5f37ad1512c97a5986be0e6678e2bca8de2e2ffbbdef8e6042ffe64dec8d1a",
           "rerank_text": "A Vida Portuguesa. Vintage and nostalgic products and brands.",
           "embedding_text": "Lisbon > Bairro Alto > buy: A Vida Portuguesa. Vintage and nostalgic products and brands.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "50a24c5d65bd40b375ccc29f96c654393444d2da3db20d2ebeca5032d499bc99",
           "rerank_text": "Centro Comercial Amoreiras. The city's oldest mall in eye-catching post-modern towers housing international chains.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Centro Comercial Amoreiras. The city's oldest mall in eye-catching post-modern towers housing international chains.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c9b74b2e5e5cf78b667e31363b1cc9afce210d538327d26ddc0bfa4a789a2b89",
           "rerank_text": "Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.. Hours: Mon–Thu 08:00–21:00, Fri 08:00–22:00, Sat Sun 08:00–13:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "917f441c82cba394ed76e55dbfa17d3520ece37bc7ad2130889ffc29ece29438",
           "rerank_text": "Boutique Doce. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Boutique Doce. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3a1554c159cc2d1ce650c4334046e9ac496e5ef2d55a5013d7742be98a5dfcbe",
           "rerank_text": "Mercado de Campo de Ourique. An indoor market selling wide selection of fruits, vegetables, meats, fish, and jewelry. A perfect break while Tram 28 turns around, it's calmer and less crowded than other markets listed.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Mercado de Campo de Ourique. An indoor market selling wide selection of fruits, vegetables, meats, fish, and jewelry. A perfect break while Tram 28 turns around, it's calmer and less crowded than other markets listed.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9b6f9f40fa71fde23cf72dc1f34dcd1819eb2c2781641782b389e8fa290c78bd",
           "rerank_text": "Espaço Novo Banco. Multifunctional space dedicated to contemporary art, especially photography.",
           "embedding_text": "Lisbon > Bairro Alto > see: Espaço Novo Banco. Multifunctional space dedicated to contemporary art, especially photography.. Hours: Mon–Fri 09:00-15:00. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2201674d90450ca7412e668bcd0607db808dce60c89f2699eabfcda8afcd077b",
           "rerank_text": "Mercado Oriental. A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").",
           "embedding_text": "Lisbon > Baixa > eat: Mercado Oriental (Supermercado Oriental - Amanhecer). A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").. Hours: 12:00–22:30. Price: Small dishes €3.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fcc42b5e12dad46b6896cf8bc27e54fc33853c0ddc76d5bacbd986dcc9762ae4",
           "rerank_text": "Time Out Market. The late 19th-century market was closed in 2000, and in 2014 the publisher Time Out Portugal transformed the space into a gourmet food court with 40 kiosks, including restaurants, bars, and shops. A number of Lisbon's top chefs have stands here, making this an ideal place to sample ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Time Out Market (Mercado da Ribeira). The late 19th-century market was closed in 2000, and in 2014 the publisher Time Out Portugal transformed the space into a gourmet food court with 40 kiosks, including restaurants, bars, and shops. A number of Lisbon's top chefs have stands here, making this an ideal place to sample some of their food for lower prices than at their established restaurants.. Hours: Sun-Wed 10:00-24:00, Thu-Sat 10:00-02:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8fbcfb7552948889e57d633471a256b8d71d0c189b0f4e2b9948f5d7a5091038",
           "rerank_text": "Museu do Teatro Romano. Along the way from downtown to Saint George's Castle.",
           "embedding_text": "Lisbon > Alfama > see: Museu do Teatro Romano (Roman Theatre Museum). Along the way from downtown to Saint George's Castle.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "000de6b653cbfbfaeab2ac1a0c1fb0c08bffcd1c0efcbb0d676a2ea8413adc07",
           "rerank_text": "Lusitânia Tony. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Lusitânia Tony. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "89b60ee4c7851cc2599b519dbe8cab98e38a727c71a5ab9d0aff5a11b169bb9a",
           "rerank_text": "Museu Nacional dos Coches. Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.",
           "embedding_text": "Lisbon > Belém > see: Museu Nacional dos Coches (National Coach Museum). Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.. Hours: 10:00-18:00. Price: €8.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "dc32139c323bb544582df1d5c47225b85286de01559598da0643b3e62eb08740",
           "rerank_text": "Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!. Hours: Daily 18:30-23:30. Price: €25 (two courses with house wine).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5ea10358a393a7161f9afa6450a019aac78ac41e841f3268267b1cd9a45e5604",
           "rerank_text": "D'Bacalhau. Specializing in cod, they also serve steaks and other fish. It's along the river with nice views from the upstairs dining room.",
           "embedding_text": "Lisbon > Parque das Nações > eat: D'Bacalhau. Specializing in cod, they also serve steaks and other fish. It's along the river with nice views from the upstairs dining room.. Hours: Daily 12:00–17:00 & 19:00–23:00. Price: {{EUR|13-17}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "38d96cbb027122d4c4da8181a8634568eaa90eb047cda77e700fceaacd0c1e3a",
           "rerank_text": "Feira da Ladra. A lively outdoor market offering new and used products. Markets of this type have pleased bargain hunters since the 12th century in Lisbon and the Feira da Ladra name has been around since the 17th century.",
           "embedding_text": "Lisbon > Alfama > buy: Feira da Ladra. A lively outdoor market offering new and used products. Markets of this type have pleased bargain hunters since the 12th century in Lisbon and the Feira da Ladra name has been around since the 17th century.. Hours: Tue Sat 06:00–17:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "80228b24deaac961b56cd4399c89bfec082a32644f3093e9128ecd44ccd89d72",
           "rerank_text": "Portuel Kosher Store. Lisbon's source for kosher groceries.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Portuel Kosher Store. Lisbon's source for kosher groceries.. Hours: Mon–Thu 12:00–19:00, Fri 10:00–15:00, closed Sat Sun. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e15fb1525b7976bff5e1c8019ef5d90f2864b0f4d8907071ce3a220adbb4488c",
           "rerank_text": "Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.",
           "embedding_text": "Lisbon > Alfama > drink: Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.. Hours: Tue-Sun 10:30-23:00, Mon 12:00-23:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f91b498cf7abcc7946a50c5a2ebc694ba0f7988a616fac1a0b02077bdd1e25e3",
           "rerank_text": "Churrasqueira Central Da Lapa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Churrasqueira Central Da Lapa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9f98401396fb87b61d0360147939b6f19d866311018806cbecbcaccc4217a8d2",
           "rerank_text": "Belcanto. Contemporary Portuguese cuisine with two Michelin stars.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Belcanto. Contemporary Portuguese cuisine with two Michelin stars.. Hours: Tue–Fri 12:30–15:00 & 19:00–22:30, Sat 12:30–15:00, closed Sun Mon. Price: {{EUR|95-185}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "dbb4ae179b916eaa4a193fe98fc1066d065c241cc3509d135064440d51c4ea6f",
           "rerank_text": "A Avó Tinha. A modern take on traditional Portuguese dishes.",
           "embedding_text": "Lisbon > Parque das Nações > eat: A Avó Tinha. A modern take on traditional Portuguese dishes.. Hours: Daily 12:00–15:30 & 18:00-23:30. Price: {{EUR|11-23}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "bd7993376f325c602e277172e991fcb7dcf6a6b8ff24fcd9289258bbd8109ac5",
           "rerank_text": "Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7c9d69fb2ecdcb53a405c49a16b5ffe56952142bfa54285e6e9d0350596493f8",
           "rerank_text": "Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.. Hours: Sun-Thu 12:00-24:00, Fri Sat 12:00-01:00. Price: €15-25.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "ff3a5080783e7ad97d2b5932e0aeb2804e907ea3084ec9cdb1b4dbc240c7001c",
           "rerank_text": "Restaurante Terra. Probably the best vegetarian restaurant in Lisbon and also the nicest in terms of ambience and service. They have a menu in English and will help with vegan choices or people with other dietary restrictions. Reservations are recommended, especially on weekends but you will always ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Terra. Probably the best vegetarian restaurant in Lisbon and also the nicest in terms of ambience and service. They have a menu in English and will help with vegan choices or people with other dietary restrictions. Reservations are recommended, especially on weekends but you will always be served even if you arrive with the place full and have to wait for a while. Weather permitting try to get a table outside, which means a wonderful and secluded back terrace.. Hours: Tue-Sun 12:30-15:30 19:30-24:00. Price: €15-20 (buffet plus drink and/or dessert).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fc43ff64e6980e74745ba70c251255034205a29949990c607fe2c480fe85e100",
           "rerank_text": "Sabores na Travessa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Sabores na Travessa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5aeddc4e356c1de3d10ca6a39814388d39c01daf7596a61e45ed7a7e76baad00",
           "rerank_text": "Fifty Seconds. Michelin-starred restaurant by Spanish chef Martín Berasategui, in the Myriad Sana Hotel  up the Vasco da Gama Tower, offering spectacular views.",
           "embedding_text": "Lisbon > Parque das Nações > eat: Fifty Seconds. Michelin-starred restaurant by Spanish chef Martín Berasategui, in the Myriad Sana Hotel  up the Vasco da Gama Tower, offering spectacular views.. Hours: Tue–Thu 19:00–21:30, Fri Sat 12:30–14:00 & 19:00–21:30, closed Sun Mon. Price: {{EUR|130-185}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6c68b4bcdb3f3e78f8e24d1af9f1f37692154a3c3b3465c94efbb6954de07656",
           "rerank_text": "Hawaii Poke-In. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Hawaii Poke-In. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "67f1e11d0b24f02860b58838d4890041660e0c4bc68c1fbd8b2745efceffea93",
           "rerank_text": "Lisbon Botanical Gardens. A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four ",
           "embedding_text": "Lisbon > Bairro Alto > see: Lisbon Botanical Gardens (Jardim Botânico). A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four centuries which is worth checking out. And there's something quite eerie about seeing plants or huge trees from completely different climates growing next to each other in apparent harmony. A great place to take a picnic: this green oasis is completely surrounded by city but even the city sounds filter out.. Hours: Daily 10:00-17:00. Price: Entrance €5 adults, discounts for kids, seniors and students.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f320cc92778b6f6701a13423f11887aac7bcbecdc577532fff18e2f695f88544",
           "rerank_text": "Chocolataria Equador. Chocolates, truffles, and barks that are as beautiful as they are delicious. Try the hot chocolate, served elegantly with a chocolate covered cherry.",
           "embedding_text": "Lisbon > Baixa > buy: Chocolataria Equador. Chocolates, truffles, and barks that are as beautiful as they are delicious. Try the hot chocolate, served elegantly with a chocolate covered cherry.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b52a4d37277440bbfa402ec8aeb34f1c0a33bd532279b99612ac58318e36848d",
           "rerank_text": "Centro de Arte Moderna. A museum dedicated to art since the 1950s, focusing on Portuguese artists and including other nationalities, notably British and Armenian. Part of the Calouste Gulbenkian Foundation.",
           "embedding_text": "Lisbon > North > see: Centro de Arte Moderna (Modern Art Centre). A museum dedicated to art since the 1950s, focusing on Portuguese artists and including other nationalities, notably British and Armenian. Part of the Calouste Gulbenkian Foundation.. Hours: Daily 10:00 – 18:00, closed on Tuesdays, 10:00 – 21:00 on Saturdays. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         }
       ]
     },
@@ -562,441 +562,441 @@
           "place_id": "fd29b2390c3417f7897b2b6ec7e14d1bf16a8d727824fe33c3ef80ecac095c5d",
           "rerank_text": "Pastéis de Belém. The most famous of pastelarias, and justly so. They are served right out of the oven there, with the side of confectioner's sugar and cinnamon. As you navigate through the tile-covered labyrinthine passages of the expansive shop, stop to look at the workers behind glass panels turn",
           "embedding_text": "Lisbon > Belém > drink: Pastéis de Belém (Antiga Confeitaria de Belém). The most famous of pastelarias, and justly so. They are served right out of the oven there, with the side of confectioner's sugar and cinnamon. As you navigate through the tile-covered labyrinthine passages of the expansive shop, stop to look at the workers behind glass panels turning the endless stream of these delicacies, just baked, each in its own little ramekin, over onto the waiting trays. These are absolutely a must-eat and you can't possibly regret it.. Hours: Daily 08:00-23:00. Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "7e8f25a69328f8a3c89d61fb7b4c4556e1fe02b6c9f184f1f7829b1c2c29b397",
           "rerank_text": "Prova - Enoteca. Modern, urban wine bar serving seafood and sausage & cheese platters in a convivial atmosphere.",
           "embedding_text": "Lisbon > Belém > eat: Prova - Enoteca. Modern, urban wine bar serving seafood and sausage & cheese platters in a convivial atmosphere.. Hours: Tue–Sat 11:00–15:00 & 18:00–22:00, Sun 11:00–15:00, closed Mon. Price: {{EUR|9-40}}.",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "bd7993376f325c602e277172e991fcb7dcf6a6b8ff24fcd9289258bbd8109ac5",
           "rerank_text": "Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fb35996ae76eab23dc4b37c6a05f61624e336b814e1ddabf2eb79801abf6fb77",
           "rerank_text": "Restaurante Gambrinus. A restaurant-bar which is one of the most chic places in the city. Highly recognized in Lisbon as something of an institution, it attracts an eclectic crowd where the appeal is food and a great selection of beers, wines and spirits. Features smoking room, private parking with ",
           "embedding_text": "Lisbon > Baixa > eat: Restaurante Gambrinus. A restaurant-bar which is one of the most chic places in the city. Highly recognized in Lisbon as something of an institution, it attracts an eclectic crowd where the appeal is food and a great selection of beers, wines and spirits. Features smoking room, private parking with a doorman.. Hours: Daily 12:00-01:30. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f827ad198a7eb400ba34f0bd6807aa6c3a0716cc0c04071fc2b63714d8ebf553",
           "rerank_text": "Chafariz do Vinho. Perfect place to linger over a glass of wine at this wine bar that is under the arches of the city's former acquaducts. With a great selection of appetizers that are matched perfectly with the wine, it's a pleasant way to spend an evening.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Chafariz do Vinho. Perfect place to linger over a glass of wine at this wine bar that is under the arches of the city's former acquaducts. With a great selection of appetizers that are matched perfectly with the wine, it's a pleasant way to spend an evening.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e15fb1525b7976bff5e1c8019ef5d90f2864b0f4d8907071ce3a220adbb4488c",
           "rerank_text": "Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.",
           "embedding_text": "Lisbon > Alfama > drink: Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.. Hours: Tue-Sun 10:30-23:00, Mon 12:00-23:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e4c94694ab763d07c94e86e6e8003cbacc8d8b7b3ecef7815b78d1f79ffff904",
           "rerank_text": "Feitoria. Michelin-starred seafood restaurant by the docks.",
           "embedding_text": "Lisbon > Belém > eat: Feitoria. Michelin-starred seafood restaurant by the docks.. Hours: Tue–Sat 19:00–22:30, closed Sun Mon. Price: {{EUR|120-140}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9e7dac37781d21c64e8d5def527d677601d516c6b9cf269522b65d603108c4ee",
           "rerank_text": "Bar Trobadores. Medieval bar in downtown with a cozy atmosphere and a diverse range of traditional Portuguese delicacies. National and international beers.",
           "embedding_text": "Lisbon > Baixa > drink: Bar Trobadores. Medieval bar in downtown with a cozy atmosphere and a diverse range of traditional Portuguese delicacies. National and international beers.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9f98401396fb87b61d0360147939b6f19d866311018806cbecbcaccc4217a8d2",
           "rerank_text": "Belcanto. Contemporary Portuguese cuisine with two Michelin stars.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Belcanto. Contemporary Portuguese cuisine with two Michelin stars.. Hours: Tue–Fri 12:30–15:00 & 19:00–22:30, Sat 12:30–15:00, closed Sun Mon. Price: {{EUR|95-185}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2564be0698422249abbd00382133546661b63f21bb6fe9f8a55b5c23c92bdcfc",
           "rerank_text": "Eneko Lisboa. Michelin-starred restaurant by Spanish Basque chef Eneko Atxa. Attached to a more laid-back space called \"Basque\".",
           "embedding_text": "Lisbon > Belém > eat: Eneko Lisboa. Michelin-starred restaurant by Spanish Basque chef Eneko Atxa. Attached to a more laid-back space called \"Basque\".. Hours: Wed–Sat 19:00–22:30, closed Sun–Tue. Price: {{EUR|110-125}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "1780e70d2b7140c02a31ce90c5d2b60ef9ec8aae87bd7d4e9607b932341e36b2",
           "rerank_text": "A Marítima do Restelo. Seafood restaurant by the water.",
           "embedding_text": "Lisbon > Belém > eat: A Marítima do Restelo. Seafood restaurant by the water.. Hours: Tue–Sat 12:00–15:30 & 19:00–22:30, Sun 12:00–15:30, closed Mon. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7c9d69fb2ecdcb53a405c49a16b5ffe56952142bfa54285e6e9d0350596493f8",
           "rerank_text": "Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.. Hours: Sun-Thu 12:00-24:00, Fri Sat 12:00-01:00. Price: €15-25.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "92ecad643f0d19af4e39cf2cbe393a329fa72bb6cbf79d14da656a6c4382a2c1",
           "rerank_text": "Tasca do Chico. A cramped but authentic Fado bar.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Tasca do Chico. A cramped but authentic Fado bar.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "ee53da2cc76e9a5ac0bb99d0aebc2e046b8c282e822363d7911f7b7ec25d6975",
           "rerank_text": "Néctar WineBar. A place dedicated to the promotion of Portugal's wine and gastronomic culture, and featuring a daily lunch menu of Portuguese and Mediterranean cuisine. The wine list comprises – in its vast majority – a selection of Portuguese wines which best represent the country. Wine can be boug",
           "embedding_text": "Lisbon > Baixa > eat: Néctar WineBar. A place dedicated to the promotion of Portugal's wine and gastronomic culture, and featuring a daily lunch menu of Portuguese and Mediterranean cuisine. The wine list comprises – in its vast majority – a selection of Portuguese wines which best represent the country. Wine can be bought by the glass, and it is served at the appropriate temperatures and in suitable glasses. Dishes – served in portions for 2 – easily replace a main course meal. Homemade-style desserts, for which sweet wines can be suggested. A modern and cosy atmosphere.. Hours: Mon-Sat 13:00-24:00. Price: €25-35.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3313da6a4fc063309a7a9c31e65da5af0929791d4cd12cf177d3b368f08f48b9",
           "rerank_text": "Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.. Hours: Daily 08:00-02:00. Price: Prices are in three levels, depending on where you choose to drink: cheapest standing at the counter, and most expensive sitting outside on the terrace.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8687514dd2be7c177cc0192e1630bdfea7444d99ea865d290d4b3bd20fc12826",
           "rerank_text": "A Loja do Sr. Rocha. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Loja do Sr. Rocha. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c4de69dc82971790062f76c516ad9edf68dcb725e96214ddb0da4ac29e21d794",
           "rerank_text": "Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José ",
           "embedding_text": "Lisbon > Baixa > drink: Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José Saramago.. Hours: Mon-Sat 12:00-15:00 19:00-22:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7a6ef536f5f53e345e1c79e8c4e2f90e06221e1a1070e707a3c05795fbf95113",
           "rerank_text": "Tivoli Hotel Sky Bar. The superbly located rooftop bar of Tivoli Hotel is a small secret. On warm evenings one of the best places to have an overpriced late drink. Youngish music late night.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Tivoli Hotel Sky Bar. The superbly located rooftop bar of Tivoli Hotel is a small secret. On warm evenings one of the best places to have an overpriced late drink. Youngish music late night.. Hours: passed midnight. Price: Drink or meal.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e361a7d15d014c5569749ea2cd9453170d504001b95320b7e16df8dc22897011",
           "rerank_text": "Taberna dos Ferreiros. A fresh take on Mediterranean cuisine.",
           "embedding_text": "Lisbon > Belém > eat: Taberna dos Ferreiros. A fresh take on Mediterranean cuisine.. Hours: Tue–Sat 12:00–16:30 & 19:00–22:00, Sun 12:00–16:30, closed Mon. Price: {{EUR|10-25}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b8a903d9920c8a8e6fa2e27cc2520a4287b1a6ef36f393bb3b87a9f26ad6e95f",
           "rerank_text": "Chapitô à Mesa. Great views are the main feature if you reserve terrace seat in advance. Good atmosphere; international-menu food is tasty but nothing special.",
           "embedding_text": "Lisbon > Alfama > eat: Chapitô à Mesa. Great views are the main feature if you reserve terrace seat in advance. Good atmosphere; international-menu food is tasty but nothing special.. Hours: Mon–Fri 12:00–00:00, Sat Sun 19:30–24:00. Price: {{EUR|15-35}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f91b498cf7abcc7946a50c5a2ebc694ba0f7988a616fac1a0b02077bdd1e25e3",
           "rerank_text": "Churrasqueira Central Da Lapa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Churrasqueira Central Da Lapa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "532830f78a12913172c38edcf0b77f57d48a7f73f54e213dd319743f9194a2e3",
           "rerank_text": "Portas do Sol. A cafe and bar on a \"Miradouro\", viewing spot, and thus offer a spectacular view over the Alfama rooftops down to the river.",
           "embedding_text": "Lisbon > Alfama > drink: Portas do Sol. A cafe and bar on a \"Miradouro\", viewing spot, and thus offer a spectacular view over the Alfama rooftops down to the river.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9d07086830ae4471e470f52a4d4c47eeb69fff1d28fcdafb1ca5d18a4c2ac332",
           "rerank_text": "Monument to the Discoveries. Climbing the monument gives you a spectacular view of Belém.",
           "embedding_text": "Lisbon > Belém > see: Monument to the Discoveries (Padrão dos Descobrimentos). Climbing the monument gives you a spectacular view of Belém.. Hours: . Price: €4.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "49510269e59365aba158f216083e3139c192ed95a492736e045c68f64c52c309",
           "rerank_text": "O Cubo. A place for a family meal or a business lunch.",
           "embedding_text": "Lisbon > Bairro Alto > eat: O Cubo. A place for a family meal or a business lunch.. Hours: Mon–Sat 07:15–22:00, closed Sun. Price: {{€|5-20}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "901fb69fd2132bb74de0e7dd90424d33595f34e0cd21860f8784fd049260f9ea",
           "rerank_text": "Selva Comedy Cafe: Life in Lisboa - A cultural comedy show. This comedy show is 100% in English and features well known comedians from the local and international scene in Lisbon. The comedians have experienced dating disasters, rental nightmares, cultural quirks, and they will tell it all. It's a n",
           "embedding_text": "Lisbon > Belém > do: Selva Comedy Cafe: Life in Lisboa - A cultural comedy show. This comedy show is 100% in English and features well known comedians from the local and international scene in Lisbon. The comedians have experienced dating disasters, rental nightmares, cultural quirks, and they will tell it all. It's a night full of hilarity and good times. A great way to gain a cultural insight into what it's like being a Lisboeta.. Hours: Every Saturday 8:30PM. Price: €15.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "81304a9bae79a474c77ddda27a9e3c22a3977deac467c6a0c1f62d61549e9ea7",
           "rerank_text": "Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, ",
           "embedding_text": "Lisbon > Baixa > eat: Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, the ready to eat items on offer are tasty, fresh, inexpensive and varied. The sandwiches and hamburgers are superb.. Hours: Mon–Sat 08:30–20:00, closed Sun. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5ea10358a393a7161f9afa6450a019aac78ac41e841f3268267b1cd9a45e5604",
           "rerank_text": "D'Bacalhau. Specializing in cod, they also serve steaks and other fish. It's along the river with nice views from the upstairs dining room.",
           "embedding_text": "Lisbon > Parque das Nações > eat: D'Bacalhau. Specializing in cod, they also serve steaks and other fish. It's along the river with nice views from the upstairs dining room.. Hours: Daily 12:00–17:00 & 19:00–23:00. Price: {{EUR|13-17}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f320cc92778b6f6701a13423f11887aac7bcbecdc577532fff18e2f695f88544",
           "rerank_text": "Chocolataria Equador. Chocolates, truffles, and barks that are as beautiful as they are delicious. Try the hot chocolate, served elegantly with a chocolate covered cherry.",
           "embedding_text": "Lisbon > Baixa > buy: Chocolataria Equador. Chocolates, truffles, and barks that are as beautiful as they are delicious. Try the hot chocolate, served elegantly with a chocolate covered cherry.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "dc32139c323bb544582df1d5c47225b85286de01559598da0643b3e62eb08740",
           "rerank_text": "Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!. Hours: Daily 18:30-23:30. Price: €25 (two courses with house wine).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b57da885c2f15de680e1181f62de27b30c510e867fc6c5280ab05ab271d696fe",
           "rerank_text": "Loco Restaurante. Michelin-starred restaurant offering two tasting menus using local ingredients by chef Alexandre Silva, who won the first series of Top Chef de Portugal.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Loco Restaurante. Michelin-starred restaurant offering two tasting menus using local ingredients by chef Alexandre Silva, who won the first series of Top Chef de Portugal.. Hours: Mon–Fri 19:00–23:00, closed Sat Sun. Price: {{EUR|113}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "89b60ee4c7851cc2599b519dbe8cab98e38a727c71a5ab9d0aff5a11b169bb9a",
           "rerank_text": "Museu Nacional dos Coches. Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.",
           "embedding_text": "Lisbon > Belém > see: Museu Nacional dos Coches (National Coach Museum). Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.. Hours: 10:00-18:00. Price: €8.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fc43ff64e6980e74745ba70c251255034205a29949990c607fe2c480fe85e100",
           "rerank_text": "Sabores na Travessa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Sabores na Travessa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "917f441c82cba394ed76e55dbfa17d3520ece37bc7ad2130889ffc29ece29438",
           "rerank_text": "Boutique Doce. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Boutique Doce. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8aaca3141475f56f25ed939e7b53ae4ffe6e70715171a2fd010a4a14d3df6844",
           "rerank_text": "Restaurante Cantinho da Rosa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Cantinho da Rosa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "95bdaeb7752c4d0a10569219d84f46ae5f667c5300437953a193afb8ad5e4a2c",
           "rerank_text": "Restaurante Tascardoso. Standing-room only, this place serves simple and affordable Portuguese dishes, including grilled sardines. Toilets available.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Tascardoso. Standing-room only, this place serves simple and affordable Portuguese dishes, including grilled sardines. Toilets available.. Hours: Mon-Fri 12:00-24:00. Price: Small dishes for €3 (May 2017).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "000de6b653cbfbfaeab2ac1a0c1fb0c08bffcd1c0efcbb0d676a2ea8413adc07",
           "rerank_text": "Lusitânia Tony. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Lusitânia Tony. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "479c7f19ef2ed582595127ea86dac5f9251603892ba29ebf93fb4982a32e34c5",
           "rerank_text": "Café Buenos Aires. A good and selected combination of cheap and mid range dishes. The owners are very friendly and speak English, as well as Portuguese. It is a good restaurant if you want to eat South American grilled meat.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Café Buenos Aires. A good and selected combination of cheap and mid range dishes. The owners are very friendly and speak English, as well as Portuguese. It is a good restaurant if you want to eat South American grilled meat.. Hours: Mon–Fri 16:00–23:00, Sat 12:00–16:00, closed Sun. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c259f24e334a003b70a8bcd009fe9238ccb39f767fb616787cc2e407666b4acd",
           "rerank_text": "Museum of Art, Architecture and Technology. This museum of contemporary art is housed in a riverside building of contemporary design.",
           "embedding_text": "Lisbon > Belém > see: Museum of Art, Architecture and Technology (MAAT – Museu de Arte, Arquitetura e Tecnologia). This museum of contemporary art is housed in a riverside building of contemporary design.. Hours: Wed–Mon 11:00–19:00 (Jun–Sep: Fri Sat until 22:00), closed Tue. Price: Adults {{EUR|9}}, kids 12+/students/seniors 65+ {{EUR|6}}, kids under 12 free,15 Jul–31 Aug: 20% discount off all tickets (admission includes Tejo Power Station).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c9b74b2e5e5cf78b667e31363b1cc9afce210d538327d26ddc0bfa4a789a2b89",
           "rerank_text": "Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.. Hours: Mon–Thu 08:00–21:00, Fri 08:00–22:00, Sat Sun 08:00–13:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "d6eec52ba0acb274427be34d393e74afb120609eb52cecb7e661a27bdc2388ee",
           "rerank_text": "Zambeze. A Mozambique restaurant on a \"miradouro\", viewing spot, offering a great view of the river, the Baixa area, and beyond. An elevator can bring you up and down the deep slopes, making it easily reachable from the nearby Baixa area.",
           "embedding_text": "Lisbon > Alfama > eat: Zambeze. A Mozambique restaurant on a \"miradouro\", viewing spot, offering a great view of the river, the Baixa area, and beyond. An elevator can bring you up and down the deep slopes, making it easily reachable from the nearby Baixa area.. Hours: . Price: Splurge.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         }
       ]
     },
@@ -1025,441 +1025,441 @@
           "place_id": "8687514dd2be7c177cc0192e1630bdfea7444d99ea865d290d4b3bd20fc12826",
           "rerank_text": "A Loja do Sr. Rocha. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Loja do Sr. Rocha. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2c94e5b848aae9e5243802a00f179f72fe4a697d7f2ed982a392a3e3beaa4ec0",
           "rerank_text": "Come Prima. Traditional Italian fresh pasta dishes, various starters, risottos, meats and wood-oven pizzas are produced from a wide selection of prime quality fresh ingredients. Extensive wine list procured from both national and Italian producers and a delightful choice of desserts carefully picked",
           "embedding_text": "Lisbon > Bairro Alto > eat: Come Prima. Traditional Italian fresh pasta dishes, various starters, risottos, meats and wood-oven pizzas are produced from a wide selection of prime quality fresh ingredients. Extensive wine list procured from both national and Italian producers and a delightful choice of desserts carefully picked from the Italian classics.. Hours: Mon-Fri 12:00-15:00 19:00-23:00, Fri Sat 19:00-24:00. Price: €18.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "ff3a5080783e7ad97d2b5932e0aeb2804e907ea3084ec9cdb1b4dbc240c7001c",
           "rerank_text": "Restaurante Terra. Probably the best vegetarian restaurant in Lisbon and also the nicest in terms of ambience and service. They have a menu in English and will help with vegan choices or people with other dietary restrictions. Reservations are recommended, especially on weekends but you will always ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Terra. Probably the best vegetarian restaurant in Lisbon and also the nicest in terms of ambience and service. They have a menu in English and will help with vegan choices or people with other dietary restrictions. Reservations are recommended, especially on weekends but you will always be served even if you arrive with the place full and have to wait for a while. Weather permitting try to get a table outside, which means a wonderful and secluded back terrace.. Hours: Tue-Sun 12:30-15:30 19:30-24:00. Price: €15-20 (buffet plus drink and/or dessert).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "000de6b653cbfbfaeab2ac1a0c1fb0c08bffcd1c0efcbb0d676a2ea8413adc07",
           "rerank_text": "Lusitânia Tony. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Lusitânia Tony. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b984837bf36c1e7632468304479283081148c8e9e66409ca1ebe8a5bce5619c4",
           "rerank_text": "Os Tibetanos. Vegetarian restaurant affiliated with a Buddhist center. Vegan friendly. Juice bar.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Os Tibetanos. Vegetarian restaurant affiliated with a Buddhist center. Vegan friendly. Juice bar.. Hours: Mon-Fri 12:15-14:45 19:30-22:30, Sat 12:45-15:30 20:00-23:00, Sun and holidays 19:30-22:30. Price: Inexpensive.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "917f441c82cba394ed76e55dbfa17d3520ece37bc7ad2130889ffc29ece29438",
           "rerank_text": "Boutique Doce. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Boutique Doce. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7c9d69fb2ecdcb53a405c49a16b5ffe56952142bfa54285e6e9d0350596493f8",
           "rerank_text": "Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.. Hours: Sun-Thu 12:00-24:00, Fri Sat 12:00-01:00. Price: €15-25.",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "bd7993376f325c602e277172e991fcb7dcf6a6b8ff24fcd9289258bbd8109ac5",
           "rerank_text": "Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "dc32139c323bb544582df1d5c47225b85286de01559598da0643b3e62eb08740",
           "rerank_text": "Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Calcutá 2. The second of two restaurants operated by the same owners. Decent Indian food, but far from the best. The location is great though for starting a night out on the town. Ask for the shoot drinks!. Hours: Daily 18:30-23:30. Price: €25 (two courses with house wine).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fc43ff64e6980e74745ba70c251255034205a29949990c607fe2c480fe85e100",
           "rerank_text": "Sabores na Travessa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Sabores na Travessa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "695b4dc91b502268588abd417be89d8076ea5f8edf798b83b9e88733c69c5dd1",
           "rerank_text": "A Cabana da Estrela. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Cabana da Estrela. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6268a89a9147c63f675bcfe67e44deb3875d74867cda049500a71ee19ab46cfc",
           "rerank_text": "Restaurante Lisboa À Noite. A restaurant with a variety of traditional Portuguese dishes very appreciated by the tourists. Friendly environment, great service. Make sure you try the appetizers.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Lisboa À Noite. A restaurant with a variety of traditional Portuguese dishes very appreciated by the tourists. Friendly environment, great service. Make sure you try the appetizers.. Hours: Mon-Thu 19:30-24:00, Fri Sat and holidays 19:30-01:00. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "95bdaeb7752c4d0a10569219d84f46ae5f667c5300437953a193afb8ad5e4a2c",
           "rerank_text": "Restaurante Tascardoso. Standing-room only, this place serves simple and affordable Portuguese dishes, including grilled sardines. Toilets available.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Tascardoso. Standing-room only, this place serves simple and affordable Portuguese dishes, including grilled sardines. Toilets available.. Hours: Mon-Fri 12:00-24:00. Price: Small dishes for €3 (May 2017).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5fec0aec048daa4fa89f572b2cfca8fa613ba64b013ed21c1771aaa3769efa60",
           "rerank_text": "Nova Lapa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Nova Lapa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8aaca3141475f56f25ed939e7b53ae4ffe6e70715171a2fd010a4a14d3df6844",
           "rerank_text": "Restaurante Cantinho da Rosa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Cantinho da Rosa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "73ba00984b3d5d4815ad25f1e67ad85bb762b5178bfb995c6b896f2affa04bba",
           "rerank_text": "Restaurante Brasuca. Great Brazilian food served by friendly staff.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Restaurante Brasuca. Great Brazilian food served by friendly staff.. Hours: Tue-Sun 12:00-15:00 19:00-23:00. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "49510269e59365aba158f216083e3139c192ed95a492736e045c68f64c52c309",
           "rerank_text": "O Cubo. A place for a family meal or a business lunch.",
           "embedding_text": "Lisbon > Bairro Alto > eat: O Cubo. A place for a family meal or a business lunch.. Hours: Mon–Sat 07:15–22:00, closed Sun. Price: {{€|5-20}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6c68b4bcdb3f3e78f8e24d1af9f1f37692154a3c3b3465c94efbb6954de07656",
           "rerank_text": "Hawaii Poke-In. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Hawaii Poke-In. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3a1554c159cc2d1ce650c4334046e9ac496e5ef2d55a5013d7742be98a5dfcbe",
           "rerank_text": "Mercado de Campo de Ourique. An indoor market selling wide selection of fruits, vegetables, meats, fish, and jewelry. A perfect break while Tram 28 turns around, it's calmer and less crowded than other markets listed.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Mercado de Campo de Ourique. An indoor market selling wide selection of fruits, vegetables, meats, fish, and jewelry. A perfect break while Tram 28 turns around, it's calmer and less crowded than other markets listed.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f91b498cf7abcc7946a50c5a2ebc694ba0f7988a616fac1a0b02077bdd1e25e3",
           "rerank_text": "Churrasqueira Central Da Lapa. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Churrasqueira Central Da Lapa. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b57da885c2f15de680e1181f62de27b30c510e867fc6c5280ab05ab271d696fe",
           "rerank_text": "Loco Restaurante. Michelin-starred restaurant offering two tasting menus using local ingredients by chef Alexandre Silva, who won the first series of Top Chef de Portugal.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Loco Restaurante. Michelin-starred restaurant offering two tasting menus using local ingredients by chef Alexandre Silva, who won the first series of Top Chef de Portugal.. Hours: Mon–Fri 19:00–23:00, closed Sat Sun. Price: {{EUR|113}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c9b74b2e5e5cf78b667e31363b1cc9afce210d538327d26ddc0bfa4a789a2b89",
           "rerank_text": "Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Manteigaria - Fábrica de Pastéis de Nata. A bakery serving some of the best pastéis de nata in town, arguably the best in Lisbon. You can even watch them make the pasteis de nata. Standing room only.. Hours: Mon–Thu 08:00–21:00, Fri 08:00–22:00, Sat Sun 08:00–13:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9f98401396fb87b61d0360147939b6f19d866311018806cbecbcaccc4217a8d2",
           "rerank_text": "Belcanto. Contemporary Portuguese cuisine with two Michelin stars.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Belcanto. Contemporary Portuguese cuisine with two Michelin stars.. Hours: Tue–Fri 12:30–15:00 & 19:00–22:30, Sat 12:30–15:00, closed Sun Mon. Price: {{EUR|95-185}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6326d1fcd121ba55936505c5cd4ea00379807f180fda1a9237df1f08ac465bb1",
           "rerank_text": "Leitaria Camponeza. On the location of a historical café (the leitaria), this place focuses on only a short number of dishes (meats, fish and seafood) but makes up for this in quality and portion size. For an atmospheric presentation ask for one of their espetadas. The wines complement the dishes an",
           "embedding_text": "Lisbon > Baixa > eat: Leitaria Camponeza. On the location of a historical café (the leitaria), this place focuses on only a short number of dishes (meats, fish and seafood) but makes up for this in quality and portion size. For an atmospheric presentation ask for one of their espetadas. The wines complement the dishes and you can end the meal with a dessert. For someone looking for great value for their buck (no compromises on quality), it's a good place to start or end an evening.. Hours: Daily 19:00-23:00. Price: €15-30.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "67f1e11d0b24f02860b58838d4890041660e0c4bc68c1fbd8b2745efceffea93",
           "rerank_text": "Lisbon Botanical Gardens. A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four ",
           "embedding_text": "Lisbon > Bairro Alto > see: Lisbon Botanical Gardens (Jardim Botânico). A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four centuries which is worth checking out. And there's something quite eerie about seeing plants or huge trees from completely different climates growing next to each other in apparent harmony. A great place to take a picnic: this green oasis is completely surrounded by city but even the city sounds filter out.. Hours: Daily 10:00-17:00. Price: Entrance €5 adults, discounts for kids, seniors and students.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "81304a9bae79a474c77ddda27a9e3c22a3977deac467c6a0c1f62d61549e9ea7",
           "rerank_text": "Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, ",
           "embedding_text": "Lisbon > Baixa > eat: Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, the ready to eat items on offer are tasty, fresh, inexpensive and varied. The sandwiches and hamburgers are superb.. Hours: Mon–Sat 08:30–20:00, closed Sun. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fa5f37ad1512c97a5986be0e6678e2bca8de2e2ffbbdef8e6042ffe64dec8d1a",
           "rerank_text": "A Vida Portuguesa. Vintage and nostalgic products and brands.",
           "embedding_text": "Lisbon > Bairro Alto > buy: A Vida Portuguesa. Vintage and nostalgic products and brands.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fcc42b5e12dad46b6896cf8bc27e54fc33853c0ddc76d5bacbd986dcc9762ae4",
           "rerank_text": "Time Out Market. The late 19th-century market was closed in 2000, and in 2014 the publisher Time Out Portugal transformed the space into a gourmet food court with 40 kiosks, including restaurants, bars, and shops. A number of Lisbon's top chefs have stands here, making this an ideal place to sample ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Time Out Market (Mercado da Ribeira). The late 19th-century market was closed in 2000, and in 2014 the publisher Time Out Portugal transformed the space into a gourmet food court with 40 kiosks, including restaurants, bars, and shops. A number of Lisbon's top chefs have stands here, making this an ideal place to sample some of their food for lower prices than at their established restaurants.. Hours: Sun-Wed 10:00-24:00, Thu-Sat 10:00-02:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "92ecad643f0d19af4e39cf2cbe393a329fa72bb6cbf79d14da656a6c4382a2c1",
           "rerank_text": "Tasca do Chico. A cramped but authentic Fado bar.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Tasca do Chico. A cramped but authentic Fado bar.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3313da6a4fc063309a7a9c31e65da5af0929791d4cd12cf177d3b368f08f48b9",
           "rerank_text": "Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.. Hours: Daily 08:00-02:00. Price: Prices are in three levels, depending on where you choose to drink: cheapest standing at the counter, and most expensive sitting outside on the terrace.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "d0b42ecba789b8e49dce73331dd61fc0402d34f78c71f0985c1c62b3f3b4c90e",
           "rerank_text": "Epur. Michelin-starred restaurant by French chef Vincent Farges, who prepares an edgy surprise menu centred on visual elegance and purity of flavours.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Epur. Michelin-starred restaurant by French chef Vincent Farges, who prepares an edgy surprise menu centred on visual elegance and purity of flavours.. Hours: Tue–Sat 19:30–23:00, closed Sun Mon. Price: {{EUR|70-125}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "295945c4843ab4552979d3dcc2173a8cee404cf0a769b0ea31d1ce62be58c26e",
           "rerank_text": "Taberna Minhota. A tapas restaurant",
           "embedding_text": "Lisbon > Bairro Alto > eat: Taberna Minhota. A tapas restaurant. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7ccaf641cd04fb1d94fb6852884154af5afc56e916961c06bee612219f92813a",
           "rerank_text": "Faca & Garfo. A cozy and affordable restaurant which offers tasty grilled Portuguese specialities of meat and fish.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Faca & Garfo. A cozy and affordable restaurant which offers tasty grilled Portuguese specialities of meat and fish.. Hours: Mon-Sat 08:00-24:00. Price: Mains €6-8 (May 2017).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3417a45b2c716cf1475ce926edd745994cafd0b19eb1f2a7fb498a66420d0849",
           "rerank_text": "Alma. Two-Michelin-star fine dining by chef Henrique Sá Pessoa, blending traditional Portuguese cuisine with Asian influences. Choose from two tasting menus or order à la carte.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Alma. Two-Michelin-star fine dining by chef Henrique Sá Pessoa, blending traditional Portuguese cuisine with Asian influences. Choose from two tasting menus or order à la carte.. Hours: Tue–Sun 12:30–15:30 & 19:00–22:30, closed Mon. Price: {{EUR|65-120}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f827ad198a7eb400ba34f0bd6807aa6c3a0716cc0c04071fc2b63714d8ebf553",
           "rerank_text": "Chafariz do Vinho. Perfect place to linger over a glass of wine at this wine bar that is under the arches of the city's former acquaducts. With a great selection of appetizers that are matched perfectly with the wine, it's a pleasant way to spend an evening.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Chafariz do Vinho. Perfect place to linger over a glass of wine at this wine bar that is under the arches of the city's former acquaducts. With a great selection of appetizers that are matched perfectly with the wine, it's a pleasant way to spend an evening.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "55ef945e3dcd2abd6c441f1295dfa14dad444593c17860e632f5849837ac4847",
           "rerank_text": "Rosa da Rua Restaurante. A traditional restaurant offering an interesting mix of Portuguese, Indian, and Cape Verdean flavours. The lunch-time buffet offers excellent value for money and great quality food. Staff are patient with English speakers.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Rosa da Rua Restaurante. A traditional restaurant offering an interesting mix of Portuguese, Indian, and Cape Verdean flavours. The lunch-time buffet offers excellent value for money and great quality food. Staff are patient with English speakers.. Hours: Mon-Fri 12:00-15:30 19:30-22:30, Sat 19:30-22:30. Price: €10 for buffet lunch; €25 for 3-course dinner (May 2017).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "479c7f19ef2ed582595127ea86dac5f9251603892ba29ebf93fb4982a32e34c5",
           "rerank_text": "Café Buenos Aires. A good and selected combination of cheap and mid range dishes. The owners are very friendly and speak English, as well as Portuguese. It is a good restaurant if you want to eat South American grilled meat.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Café Buenos Aires. A good and selected combination of cheap and mid range dishes. The owners are very friendly and speak English, as well as Portuguese. It is a good restaurant if you want to eat South American grilled meat.. Hours: Mon–Fri 16:00–23:00, Sat 12:00–16:00, closed Sun. Price: Mid-range.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2201674d90450ca7412e668bcd0607db808dce60c89f2699eabfcda8afcd077b",
           "rerank_text": "Mercado Oriental. A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").",
           "embedding_text": "Lisbon > Baixa > eat: Mercado Oriental (Supermercado Oriental - Amanhecer). A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").. Hours: 12:00–22:30. Price: Small dishes €3.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "47392db130928890c5bedef7c4ddc5a1210231612b41d552743d24f897dbfc73",
           "rerank_text": "Fábrica Imperial. They say they serve grandma's cooking with the love of a grandchild.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Fábrica Imperial. They say they serve grandma's cooking with the love of a grandchild.. Hours: Mon–Thu 11:00–16:00, Fri 11:00–16:00 & 20:00–00:00, Sat 20:00–00:00, closed Sun. Price: {{€|7-20}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e6fd6b74ce5273fba46bfe8864dc59872bfd1e4bbbe35ff29f94bd0ebd90cece",
           "rerank_text": "Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.",
           "embedding_text": "Lisbon > Bairro Alto > see: Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.. Hours: daily 09:00–16:30. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         }
       ]
     },
@@ -1490,441 +1490,441 @@
           "place_id": "981d3f82c907946360c5ad5b9da3a43669eacb874015fadcae75a9529e06e3ee",
           "rerank_text": "Praça da Figueira. This large square has an equestrian statue of King João I. An important transport hub, the square is surrounded by hotels, cafés, and shops in four-storey buildings dating back to the rebuilding after the 1755 Great Earthquake.",
           "embedding_text": "Lisbon > Baixa > see: Praça da Figueira. This large square has an equestrian statue of King João I. An important transport hub, the square is surrounded by hotels, cafés, and shops in four-storey buildings dating back to the rebuilding after the 1755 Great Earthquake.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "4c4af31113e0f85f1fc0393b31edf36a646808e91b708730f3e8f78aeb5cec42",
           "rerank_text": "Praça do Comércio. This magnificent plaza, facing the river, is the beginning of Lisboa's downtown. It is also known as 'Terreiro do Paço', meaning 'Grounds of the Palace', relating to its function before the Great Earthquake of 1755. The upper floors of the yellow buildings surrounding the square a",
           "embedding_text": "Lisbon > Baixa > see: Praça do Comércio. This magnificent plaza, facing the river, is the beginning of Lisboa's downtown. It is also known as 'Terreiro do Paço', meaning 'Grounds of the Palace', relating to its function before the Great Earthquake of 1755. The upper floors of the yellow buildings surrounding the square are mainly used as government offices, while the lower floors often contains cafés and restaurants. King Josef I, who ruled during the reconstruction of Lisbon, is seen as a mounted statue in the middle of the square, while the arch facing north is a tribute to the explorer Vasco da Gama.. Hours: . Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "9e7dac37781d21c64e8d5def527d677601d516c6b9cf269522b65d603108c4ee",
           "rerank_text": "Bar Trobadores. Medieval bar in downtown with a cozy atmosphere and a diverse range of traditional Portuguese delicacies. National and international beers.",
           "embedding_text": "Lisbon > Baixa > drink: Bar Trobadores. Medieval bar in downtown with a cozy atmosphere and a diverse range of traditional Portuguese delicacies. National and international beers.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "bb92c58425c1ece8b6b0eb6b2738f06827f6f7c1513367bb5f2b4fbf552907b1",
           "rerank_text": "Santa Justa Lift. Excellent vertical view of the Baixa streets, next to Igreja do Carmo. The line can be quite long, you may want to consider walking up and riding it down instead.",
           "embedding_text": "Lisbon > Baixa > see: Santa Justa Lift. Excellent vertical view of the Baixa streets, next to Igreja do Carmo. The line can be quite long, you may want to consider walking up and riding it down instead.. Hours: 08:30-20:30 (viewing platform). Price: €1.50.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f5d1c6d83e353139cf95ef5bc4558cb1035255ecce9cc44d41b678da7adcd05e",
           "rerank_text": "Igreja de Nossa Senhora da Conceição Velha. 18th-century Manueline-style church, a national monument.",
           "embedding_text": "Lisbon > Baixa > see: Igreja de Nossa Senhora da Conceição Velha (Old Church of Our Lady of the Conception). 18th-century Manueline-style church, a national monument.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f846f468a4b29a3693efa3bc9ccb5a9fe10b2ea6a4f54ec09961acf95adb709b",
           "rerank_text": "Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St",
           "embedding_text": "Lisbon > Bairro Alto > see: Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St Antony, Nuno Gonçalves' Adoration of St Vincent, and 16th century Japanese paintings of Portuguese traders.. Hours: Tue to Sun: 10:00-18:00; Closed Mon. Price: Normal: €6.00.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "60ed537857d025ab0d3b92dc12dd024679493118c916ca7c1268f69b06006e7e",
           "rerank_text": "Palácio Alverca. Unassuming from the outside, the interior combines neo-Gothic, neo-Arab, neo-Renaissance, neo-Rococo, Art Nouveau, and baroque elements.",
           "embedding_text": "Lisbon > Baixa > see: Palácio Alverca (Antigo Palácio Pais do Amaral, Antigo Palácio São Luís, Casa do Alentejo). Unassuming from the outside, the interior combines neo-Gothic, neo-Arab, neo-Renaissance, neo-Rococo, Art Nouveau, and baroque elements.. Hours: . Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "fb35996ae76eab23dc4b37c6a05f61624e336b814e1ddabf2eb79801abf6fb77",
           "rerank_text": "Restaurante Gambrinus. A restaurant-bar which is one of the most chic places in the city. Highly recognized in Lisbon as something of an institution, it attracts an eclectic crowd where the appeal is food and a great selection of beers, wines and spirits. Features smoking room, private parking with ",
           "embedding_text": "Lisbon > Baixa > eat: Restaurante Gambrinus. A restaurant-bar which is one of the most chic places in the city. Highly recognized in Lisbon as something of an institution, it attracts an eclectic crowd where the appeal is food and a great selection of beers, wines and spirits. Features smoking room, private parking with a doorman.. Hours: Daily 12:00-01:30. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "440a6a2e3c52e03854b2205c93a9617becfc26b030bee5f4a00b2f4f181ff060",
           "rerank_text": "MUDE – Museu do Design e da Moda. The collection has about 1,000 items of furniture and accessories and over 1,200 pieces of haute couture clothing.",
           "embedding_text": "Lisbon > Baixa > see: MUDE – Museu do Design e da Moda (Museum of Design and Fashion). The collection has about 1,000 items of furniture and accessories and over 1,200 pieces of haute couture clothing.. Hours: Temporarily closed for renovations; planned reopening 2023. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3ee7b2fc2794dfe0c88a7b2014367dfdcf1d2d42378a5e71fa05faf3b9a29c46",
           "rerank_text": "Armazéns do Chiado. This upscale and trendy shopping centre was developed inside Lisbon's historic grand department store which burnt down in 1988. The food court on the top floor has a terrace with a brilliant view over Baixa and Chiado.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Armazéns do Chiado. This upscale and trendy shopping centre was developed inside Lisbon's historic grand department store which burnt down in 1988. The food court on the top floor has a terrace with a brilliant view over Baixa and Chiado.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "10c93607d5ea935f1d388d247cf0aa9d2174086d1a88bba1cfb16290cd716496",
           "rerank_text": "Praça dos Restauradores. This major square lies at the southeast end of Avenida da Liberdade. The Monument to the Restorers, a  obelisk commemorating the 1640 restoration of Portugal as a kingdom separate from Spain, sits in the middle of the square.",
           "embedding_text": "Lisbon > Baixa > see: Praça dos Restauradores. This major square lies at the southeast end of Avenida da Liberdade. The Monument to the Restorers, a  obelisk commemorating the 1640 restoration of Portugal as a kingdom separate from Spain, sits in the middle of the square.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6326d1fcd121ba55936505c5cd4ea00379807f180fda1a9237df1f08ac465bb1",
           "rerank_text": "Leitaria Camponeza. On the location of a historical café (the leitaria), this place focuses on only a short number of dishes (meats, fish and seafood) but makes up for this in quality and portion size. For an atmospheric presentation ask for one of their espetadas. The wines complement the dishes an",
           "embedding_text": "Lisbon > Baixa > eat: Leitaria Camponeza. On the location of a historical café (the leitaria), this place focuses on only a short number of dishes (meats, fish and seafood) but makes up for this in quality and portion size. For an atmospheric presentation ask for one of their espetadas. The wines complement the dishes and you can end the meal with a dessert. For someone looking for great value for their buck (no compromises on quality), it's a good place to start or end an evening.. Hours: Daily 19:00-23:00. Price: €15-30.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "81304a9bae79a474c77ddda27a9e3c22a3977deac467c6a0c1f62d61549e9ea7",
           "rerank_text": "Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, ",
           "embedding_text": "Lisbon > Baixa > eat: Mercado da Praça da Figueira. From the pavement looks like a small convenience shop, on walking in you realize the deception when confronted by the large cavernous meandering interior space, replete with everything expected from a well stocked supermarket. Although there isn't a restaurant as such, the ready to eat items on offer are tasty, fresh, inexpensive and varied. The sandwiches and hamburgers are superb.. Hours: Mon–Sat 08:30–20:00, closed Sun. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c4de69dc82971790062f76c516ad9edf68dcb725e96214ddb0da4ac29e21d794",
           "rerank_text": "Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José ",
           "embedding_text": "Lisbon > Baixa > drink: Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José Saramago.. Hours: Mon-Sat 12:00-15:00 19:00-22:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e6fd6b74ce5273fba46bfe8864dc59872bfd1e4bbbe35ff29f94bd0ebd90cece",
           "rerank_text": "Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.",
           "embedding_text": "Lisbon > Bairro Alto > see: Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.. Hours: daily 09:00–16:30. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c2a45c52803dba7f3a4a364a13c20ef11650657a7031a29634470f4168a82168",
           "rerank_text": "Fundação Arpad Szenes / Vieira da Silva. This museum is installed in the restored 18th-century former Royal Silk Factory. Its permanent collection covers a wide time period of the works of 20th-century painters Arpad Szenes and Maria Helena Vieira da Silva, and regularly hosts exhibits by their cont",
           "embedding_text": "Lisbon > Bairro Alto > see: Fundação Arpad Szenes / Vieira da Silva. This museum is installed in the restored 18th-century former Royal Silk Factory. Its permanent collection covers a wide time period of the works of 20th-century painters Arpad Szenes and Maria Helena Vieira da Silva, and regularly hosts exhibits by their contemporaries.. Hours: Mon-Sat 11:00-19:00, Sun 10:00-18:00. Price: Adults €2.50, students €1.25, kids under 14 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "67f1e11d0b24f02860b58838d4890041660e0c4bc68c1fbd8b2745efceffea93",
           "rerank_text": "Lisbon Botanical Gardens. A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four ",
           "embedding_text": "Lisbon > Bairro Alto > see: Lisbon Botanical Gardens (Jardim Botânico). A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four centuries which is worth checking out. And there's something quite eerie about seeing plants or huge trees from completely different climates growing next to each other in apparent harmony. A great place to take a picnic: this green oasis is completely surrounded by city but even the city sounds filter out.. Hours: Daily 10:00-17:00. Price: Entrance €5 adults, discounts for kids, seniors and students.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "48b09f8cdd90858546e706fe23078f07bc3c7fafd39d28b27f79609834570bf3",
           "rerank_text": "Praça Dom Pedro IV. One of Lisbon's principal squares. A statue of King Pedro IV stands on a column in the centre. The square, a popular meeting point for local and tourists, is known for its wavy black-and-white stone pavement.",
           "embedding_text": "Lisbon > Baixa > see: Praça Dom Pedro IV (Rossio). One of Lisbon's principal squares. A statue of King Pedro IV stands on a column in the centre. The square, a popular meeting point for local and tourists, is known for its wavy black-and-white stone pavement.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6a413cd4d1098e641026917e42c7ca18914d3382f8ef611187ad15d8be9e1d74",
           "rerank_text": "Miradouro da Senhora do Monte. The highest viewpoint in Lisbon, at the top of the Graça hill, spread out in front of the small Capela de Nossa Senhora do Monte (founded in 1147, remodelled in the 20th century). To the south you look down over the Castelo de São Jorge, the Mouraria and the Baixa to t",
           "embedding_text": "Lisbon > Alfama > see: Miradouro da Senhora do Monte. The highest viewpoint in Lisbon, at the top of the Graça hill, spread out in front of the small Capela de Nossa Senhora do Monte (founded in 1147, remodelled in the 20th century). To the south you look down over the Castelo de São Jorge, the Mouraria and the Baixa to the Tagus estuary; to the west, from Bairro Alto out to the Monsanto forest; to the north, down the Avenida Almirante Reis valley. It sits a little further out than the viewpoints at Santa Luzia and Portas do Sol, so it is usually quieter, and it is a fine place to watch the sunset.. Hours: . Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9b6f9f40fa71fde23cf72dc1f34dcd1819eb2c2781641782b389e8fa290c78bd",
           "rerank_text": "Espaço Novo Banco. Multifunctional space dedicated to contemporary art, especially photography.",
           "embedding_text": "Lisbon > Bairro Alto > see: Espaço Novo Banco. Multifunctional space dedicated to contemporary art, especially photography.. Hours: Mon–Fri 09:00-15:00. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7ad6cc361fafce48cac0258ff1315474cda1fef838f1987c85ddc8198a88eab2",
           "rerank_text": "Aqueduto das Aguas Livres. This is a historic aqueduct in the city of Lisbon, Portugal. It is one of the most remarkable examples of 18th-century Portuguese engineering, including the largest stone arch in the world. The main course of the aqueduct covers 18 km, but the whole network of canals exten",
           "embedding_text": "Lisbon > Bairro Alto > see: Aqueduto das Aguas Livres. This is a historic aqueduct in the city of Lisbon, Portugal. It is one of the most remarkable examples of 18th-century Portuguese engineering, including the largest stone arch in the world. The main course of the aqueduct covers 18 km, but the whole network of canals extends through nearly 58 km. The Mãe d'Água (Mother of the Water) reservoir of the Amoreiras, the largest of the water reservoirs, was finished in 1834. This reservoir, with a capacity of 5,500 m³ of water, was designed by Carlos Mardel. It is now deactivated and can be visited as part of the Museu da Água (Water Museum).. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "57c3f3c5270d928e4f03d9343211a34e7c376fc9ed1c9c565a3b946942a86a25",
           "rerank_text": "Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; an",
           "embedding_text": "Lisbon > North > see: Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; and a large collection of objects made by the Art Nouveau jeweler René Lalique. Gulbenkian was an Armenian born in the Ottoman Empire who, through his investments in Iraqi oil, became one of the wealthiest men of his time. During a journey he fell ill and had to seek medical attention in Lisbon. He fell in love with the city and. Hours: Wed–Mon 10:00–18:00, closed Tue. Price: {{€|10}}, ages 13–30 & 65+ {{€|5}}, ages 0–12 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2201674d90450ca7412e668bcd0607db808dce60c89f2699eabfcda8afcd077b",
           "rerank_text": "Mercado Oriental. A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").",
           "embedding_text": "Lisbon > Baixa > eat: Mercado Oriental (Supermercado Oriental - Amanhecer). A food court serving Asian street food and the only place in Lisbon where you can try Macanese cuisine (at a stall called \"Taberna Macau\").. Hours: 12:00–22:30. Price: Small dishes €3.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2d7ab66856b71c0e7de02f6b7aca7158c4b9dd1dff30e4b6d9572e9c893a8435",
           "rerank_text": "Parque Eduardo VII. Formal park with expansive views down toward the city and water from Miradouro Parque Eduardo VII. Home to the wonderful Estufa Fria greenhouse gardens.",
           "embedding_text": "Lisbon > Bairro Alto > see: Parque Eduardo VII. Formal park with expansive views down toward the city and water from Miradouro Parque Eduardo VII. Home to the wonderful Estufa Fria greenhouse gardens.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2bd7ad17aeeb0fce825f67a96cc7410258b0903571dadf92dcd6f435fd676a06",
           "rerank_text": "Palácio Foz. A palace constructed in the 18th and 19th centuries. Visits can be arranged in advance via email. Concerts (some of them free) are offered.",
           "embedding_text": "Lisbon > Baixa > see: Palácio Foz. A palace constructed in the 18th and 19th centuries. Visits can be arranged in advance via email. Concerts (some of them free) are offered.. Hours: Mon–Fri 09:30–16:00, closed Sat Sun. Price: .",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "8fbcfb7552948889e57d633471a256b8d71d0c189b0f4e2b9948f5d7a5091038",
           "rerank_text": "Museu do Teatro Romano. Along the way from downtown to Saint George's Castle.",
           "embedding_text": "Lisbon > Alfama > see: Museu do Teatro Romano (Roman Theatre Museum). Along the way from downtown to Saint George's Castle.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "bd7993376f325c602e277172e991fcb7dcf6a6b8ff24fcd9289258bbd8109ac5",
           "rerank_text": "Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "9b21f1180cc4d0195599a01eb6584649697ee609ce66eb50f69abcf055e4127d",
           "rerank_text": "Panteão Nacional. This is one of the most striking buildings in Lisbon. Its tall dome and white facade makes it a real landmark in Alfama/Eastern Lisbon. Excellent views from the rooftop terrace. Construction began in 1681, then halted until the dome was added in 1966 and then converted to the Natio",
           "embedding_text": "Lisbon > Alfama > see: Panteão Nacional (Igreja do Santa Engrácia). This is one of the most striking buildings in Lisbon. Its tall dome and white facade makes it a real landmark in Alfama/Eastern Lisbon. Excellent views from the rooftop terrace. Construction began in 1681, then halted until the dome was added in 1966 and then converted to the National Pantheon. Amália Rodrigues, queen of fado, is buried here, and fresh roses can be seen on the tomb. The church also has wide viewing platform on the rooftop all around its dome. Excellent panorama of the river and surroundings. No elevator.. Hours: Tue-Sun 10:00-17:00, platform 10:00-18:00 (closed Mondays, shorter hours in winter). Price: €4.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c259f24e334a003b70a8bcd009fe9238ccb39f767fb616787cc2e407666b4acd",
           "rerank_text": "Museum of Art, Architecture and Technology. This museum of contemporary art is housed in a riverside building of contemporary design.",
           "embedding_text": "Lisbon > Belém > see: Museum of Art, Architecture and Technology (MAAT – Museu de Arte, Arquitetura e Tecnologia). This museum of contemporary art is housed in a riverside building of contemporary design.. Hours: Wed–Mon 11:00–19:00 (Jun–Sep: Fri Sat until 22:00), closed Tue. Price: Adults {{EUR|9}}, kids 12+/students/seniors 65+ {{EUR|6}}, kids under 12 free,15 Jul–31 Aug: 20% discount off all tickets (admission includes Tejo Power Station).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "ee53da2cc76e9a5ac0bb99d0aebc2e046b8c282e822363d7911f7b7ec25d6975",
           "rerank_text": "Néctar WineBar. A place dedicated to the promotion of Portugal's wine and gastronomic culture, and featuring a daily lunch menu of Portuguese and Mediterranean cuisine. The wine list comprises – in its vast majority – a selection of Portuguese wines which best represent the country. Wine can be boug",
           "embedding_text": "Lisbon > Baixa > eat: Néctar WineBar. A place dedicated to the promotion of Portugal's wine and gastronomic culture, and featuring a daily lunch menu of Portuguese and Mediterranean cuisine. The wine list comprises – in its vast majority – a selection of Portuguese wines which best represent the country. Wine can be bought by the glass, and it is served at the appropriate temperatures and in suitable glasses. Dishes – served in portions for 2 – easily replace a main course meal. Homemade-style desserts, for which sweet wines can be suggested. A modern and cosy atmosphere.. Hours: Mon-Sat 13:00-24:00. Price: €25-35.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "3313da6a4fc063309a7a9c31e65da5af0929791d4cd12cf177d3b368f08f48b9",
           "rerank_text": "Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Café A Brasileira. One of Lisbon's remaining classic cafés, with a restaurant in the basement; despite renovation, not much has changed since the 1920s. The café was Fernando Pessoa's favourite place, and a statue of the poet/philosopher stands outside the main entrance on the terrace.. Hours: Daily 08:00-02:00. Price: Prices are in three levels, depending on where you choose to drink: cheapest standing at the counter, and most expensive sitting outside on the terrace.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "fa5f37ad1512c97a5986be0e6678e2bca8de2e2ffbbdef8e6042ffe64dec8d1a",
           "rerank_text": "A Vida Portuguesa. Vintage and nostalgic products and brands.",
           "embedding_text": "Lisbon > Bairro Alto > buy: A Vida Portuguesa. Vintage and nostalgic products and brands.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "50a24c5d65bd40b375ccc29f96c654393444d2da3db20d2ebeca5032d499bc99",
           "rerank_text": "Centro Comercial Amoreiras. The city's oldest mall in eye-catching post-modern towers housing international chains.",
           "embedding_text": "Lisbon > Bairro Alto > buy: Centro Comercial Amoreiras. The city's oldest mall in eye-catching post-modern towers housing international chains.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "917f441c82cba394ed76e55dbfa17d3520ece37bc7ad2130889ffc29ece29438",
           "rerank_text": "Boutique Doce. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: Boutique Doce. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8687514dd2be7c177cc0192e1630bdfea7444d99ea865d290d4b3bd20fc12826",
           "rerank_text": "A Loja do Sr. Rocha. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Loja do Sr. Rocha. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "693d1f3da4627c5c1c434135f59e1a2fc47cdac810cee331dde76fec7dfdd938",
           "rerank_text": "Praça Marquês de Pombal. Essentially a large roundabout with a sizeable statue of a former Portuguese prime minister in the middle.",
           "embedding_text": "Lisbon > Bairro Alto > see: Praça Marquês de Pombal. Essentially a large roundabout with a sizeable statue of a former Portuguese prime minister in the middle.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7c9d69fb2ecdcb53a405c49a16b5ffe56952142bfa54285e6e9d0350596493f8",
           "rerank_text": "Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.",
           "embedding_text": "Lisbon > Bairro Alto > eat: Cervejaria da Trindade. This excellent restaurant-brewery in a former monastery has several kinds of Sagres beer and Guinness. The appetizer that is charged for each item that is consumed separately. Nice codfish plates.. Hours: Sun-Thu 12:00-24:00, Fri Sat 12:00-01:00. Price: €15-25.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8dfc4f3305184155a43353e7dbacb5efe2a3e46ea22dfa914f5b555e644e6cdd",
           "rerank_text": "Teatro Nacional Dona Maria II. The most famous live theatre stage in Lisbon. The Neoclassical and Palladian building was built in the 1840s and has been a national monument since 2003.",
           "embedding_text": "Lisbon > Baixa > do: Teatro Nacional Dona Maria II (Queen Maria II National Theatre). The most famous live theatre stage in Lisbon. The Neoclassical and Palladian building was built in the 1840s and has been a national monument since 2003.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "97640aba8d209182d22f5b1516fa4c5834c2e8b74064eeeba0d2d62b4b61970f",
           "rerank_text": "Jardim Garcia de Orta. A pleasant riverside garden with sculptures and other artworks.",
           "embedding_text": "Lisbon > Parque das Nações > see: Jardim Garcia de Orta. A pleasant riverside garden with sculptures and other artworks.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8127c3560ec05872c233e79cb8a0b48f49b6d0c4fa2fac6f2ce5c43cd168274c",
           "rerank_text": "Museu de Sociedade de Geografia. Exhibits of ethnography from Portugal's former colonies.",
           "embedding_text": "Lisbon > Alfama > see: Museu de Sociedade de Geografia (Museu Etnográfico da Sociedade de Geografia de Lisboa). Exhibits of ethnography from Portugal's former colonies.. Hours: Mon–Fri 10:00–12:45 & 14:00–16:45, closed Sat Sun. Price: {{EUR|5}}, seniors 65+ {{EUR|2}}, students & youths {{EUR|2.50}}, families of 4 or more {{EUR|4}} each, disabled & children 12 and under free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         }
       ]
     },
@@ -1953,441 +1953,441 @@
           "place_id": "9b21f1180cc4d0195599a01eb6584649697ee609ce66eb50f69abcf055e4127d",
           "rerank_text": "Panteão Nacional. This is one of the most striking buildings in Lisbon. Its tall dome and white facade makes it a real landmark in Alfama/Eastern Lisbon. Excellent views from the rooftop terrace. Construction began in 1681, then halted until the dome was added in 1966 and then converted to the Natio",
           "embedding_text": "Lisbon > Alfama > see: Panteão Nacional (Igreja do Santa Engrácia). This is one of the most striking buildings in Lisbon. Its tall dome and white facade makes it a real landmark in Alfama/Eastern Lisbon. Excellent views from the rooftop terrace. Construction began in 1681, then halted until the dome was added in 1966 and then converted to the National Pantheon. Amália Rodrigues, queen of fado, is buried here, and fresh roses can be seen on the tomb. The church also has wide viewing platform on the rooftop all around its dome. Excellent panorama of the river and surroundings. No elevator.. Hours: Tue-Sun 10:00-17:00, platform 10:00-18:00 (closed Mondays, shorter hours in winter). Price: €4.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8fbcfb7552948889e57d633471a256b8d71d0c189b0f4e2b9948f5d7a5091038",
           "rerank_text": "Museu do Teatro Romano. Along the way from downtown to Saint George's Castle.",
           "embedding_text": "Lisbon > Alfama > see: Museu do Teatro Romano (Roman Theatre Museum). Along the way from downtown to Saint George's Castle.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "01b02dec545df8caf02109155e4d760b17e18746bd17f8e88b7cb680802533b9",
           "rerank_text": "Miradouro de Santa Luzia. Good viewpoint in Alfama uphill from the cathedral along tram route. Lovely view over rooftops and river.",
           "embedding_text": "Lisbon > Alfama > see: Miradouro de Santa Luzia. Good viewpoint in Alfama uphill from the cathedral along tram route. Lovely view over rooftops and river.. Hours: . Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8127c3560ec05872c233e79cb8a0b48f49b6d0c4fa2fac6f2ce5c43cd168274c",
           "rerank_text": "Museu de Sociedade de Geografia. Exhibits of ethnography from Portugal's former colonies.",
           "embedding_text": "Lisbon > Alfama > see: Museu de Sociedade de Geografia (Museu Etnográfico da Sociedade de Geografia de Lisboa). Exhibits of ethnography from Portugal's former colonies.. Hours: Mon–Fri 10:00–12:45 & 14:00–16:45, closed Sat Sun. Price: {{EUR|5}}, seniors 65+ {{EUR|2}}, students & youths {{EUR|2.50}}, families of 4 or more {{EUR|4}} each, disabled & children 12 and under free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f5be4fab760bb32bf6353a075ed85ca4fe0051db3ded3af6dc2714ba10aff2a7",
           "rerank_text": "Lisbon Cathedral. Built in 1147, the cathedral has survived various earthquakes and has undergone restoration, renovation, and modification over the years. Its elements include Romanesque, Gothic, and Baroque styles. It has been a national monument since 1910.",
           "embedding_text": "Lisbon > Alfama > see: Lisbon Cathedral (Sé de Lisboa, Igreja de Santa Maria Maior). Built in 1147, the cathedral has survived various earthquakes and has undergone restoration, renovation, and modification over the years. Its elements include Romanesque, Gothic, and Baroque styles. It has been a national monument since 1910.. Hours: Mon–Sat 10:00–18:30. Price: {{EUR|5}}, children 7–12 {{EUR|2.50}}, children 6 & under free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "801001302c80036305cb3f9b5eb2a9e48b20997948e2eb08af4745cdb90cd661",
           "rerank_text": "Castelo de São Jorge. Humans settled on this hill as early as the 8th century BCE, and the first fortifications date from the 1st century BCE. Before the Portuguese conquest in the 1147 Siege of Lisbon, the site was successively occupied by the Phoenicians, Carthaginians, Romans, and Moors. Sights w",
           "embedding_text": "Lisbon > Alfama > see: Castelo de São Jorge (St. George's Castle). Humans settled on this hill as early as the 8th century BCE, and the first fortifications date from the 1st century BCE. Before the Portuguese conquest in the 1147 Siege of Lisbon, the site was successively occupied by the Phoenicians, Carthaginians, Romans, and Moors. Sights within the castle include the permanent exhibition of archaeological artefacts with an emphasis on the 11th- and 12th-century Moors, ruins of the former Royal Palace of Alcáçova, a garden with native forest species, and a camera obscura showing the city's sights. The castle offers great view over the city and the river. I. Hours: Mar–Oct: daily 10:00–21:00, Nov–Feb daily 09:00–18:00. Price: {{EUR|15}}, ages 13–25 {{EUR|7.5}}, disabled or seniors 65+ {{EUR|7.50}}, children under 12 free; guided tour {{EUR|5}}.",
-          "label_rule_relevant": true,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": true
         },
         {
           "place_id": "24a17ca91081430fd0a0c7be1117f85a88e4a053475868f34bf85f9982072c2c",
           "rerank_text": "Museu Nacional do Azulejo. One of the most important national museums, dedicated to Portuguese azulejo tiles since the late 1400s. It's in the former Madre de Deus Convent, founded in 1509 by Queen Leonor.",
           "embedding_text": "Lisbon > Alfama > see: Museu Nacional do Azulejo (National Tile Museum). One of the most important national museums, dedicated to Portuguese azulejo tiles since the late 1400s. It's in the former Madre de Deus Convent, founded in 1509 by Queen Leonor.. Hours: Tue–Sun 10:00–13:00 & 14:00–18:00, closed Mon. Price: {{EUR|5}}, seniors 65+/students/youth card {{EUR|2.50}}, disabled & children 12 and under free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "4c4af31113e0f85f1fc0393b31edf36a646808e91b708730f3e8f78aeb5cec42",
           "rerank_text": "Praça do Comércio. This magnificent plaza, facing the river, is the beginning of Lisboa's downtown. It is also known as 'Terreiro do Paço', meaning 'Grounds of the Palace', relating to its function before the Great Earthquake of 1755. The upper floors of the yellow buildings surrounding the square a",
           "embedding_text": "Lisbon > Baixa > see: Praça do Comércio. This magnificent plaza, facing the river, is the beginning of Lisboa's downtown. It is also known as 'Terreiro do Paço', meaning 'Grounds of the Palace', relating to its function before the Great Earthquake of 1755. The upper floors of the yellow buildings surrounding the square are mainly used as government offices, while the lower floors often contains cafés and restaurants. King Josef I, who ruled during the reconstruction of Lisbon, is seen as a mounted statue in the middle of the square, while the arch facing north is a tribute to the explorer Vasco da Gama.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "6a413cd4d1098e641026917e42c7ca18914d3382f8ef611187ad15d8be9e1d74",
           "rerank_text": "Miradouro da Senhora do Monte. The highest viewpoint in Lisbon, at the top of the Graça hill, spread out in front of the small Capela de Nossa Senhora do Monte (founded in 1147, remodelled in the 20th century). To the south you look down over the Castelo de São Jorge, the Mouraria and the Baixa to t",
           "embedding_text": "Lisbon > Alfama > see: Miradouro da Senhora do Monte. The highest viewpoint in Lisbon, at the top of the Graça hill, spread out in front of the small Capela de Nossa Senhora do Monte (founded in 1147, remodelled in the 20th century). To the south you look down over the Castelo de São Jorge, the Mouraria and the Baixa to the Tagus estuary; to the west, from Bairro Alto out to the Monsanto forest; to the north, down the Avenida Almirante Reis valley. It sits a little further out than the viewpoints at Santa Luzia and Portas do Sol, so it is usually quieter, and it is a fine place to watch the sunset.. Hours: . Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "67f1e11d0b24f02860b58838d4890041660e0c4bc68c1fbd8b2745efceffea93",
           "rerank_text": "Lisbon Botanical Gardens. A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four ",
           "embedding_text": "Lisbon > Bairro Alto > see: Lisbon Botanical Gardens (Jardim Botânico). A hidden gem. It was created several hundred years ago, by a King of Portugal at the time of the Discoveries. The story goes that this King wanted one of every type of plant in the world, and although that's unlikely, there is a huge collection dating back by three or four centuries which is worth checking out. And there's something quite eerie about seeing plants or huge trees from completely different climates growing next to each other in apparent harmony. A great place to take a picnic: this green oasis is completely surrounded by city but even the city sounds filter out.. Hours: Daily 10:00-17:00. Price: Entrance €5 adults, discounts for kids, seniors and students.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "532830f78a12913172c38edcf0b77f57d48a7f73f54e213dd319743f9194a2e3",
           "rerank_text": "Portas do Sol. A cafe and bar on a \"Miradouro\", viewing spot, and thus offer a spectacular view over the Alfama rooftops down to the river.",
           "embedding_text": "Lisbon > Alfama > drink: Portas do Sol. A cafe and bar on a \"Miradouro\", viewing spot, and thus offer a spectacular view over the Alfama rooftops down to the river.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "42d6a514eca643abd550589927292ad61a9d8ec7ba39330b074372e5deb5cf30",
           "rerank_text": "Museu Militar de Lisboa. Housed in a 16th-century foundry, this museum holds its testaments to Portuguese military history, and contains many artifacts, including a sword used by Vasco da Gama.",
           "embedding_text": "Lisbon > Alfama > see: Museu Militar de Lisboa (Lisbon Military Museum). Housed in a 16th-century foundry, this museum holds its testaments to Portuguese military history, and contains many artifacts, including a sword used by Vasco da Gama.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "4ef623e5e8827da41cec7bc48c4624dc223c784ef3fdc53812851e19d9afb30e",
           "rerank_text": "Museu da Água. ",
           "embedding_text": "Lisbon > Alfama > see: Museu da Água (Water Museum). . Hours: Mon–Fri 10:00–12:30 & 13:30–17:30. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e15fb1525b7976bff5e1c8019ef5d90f2864b0f4d8907071ce3a220adbb4488c",
           "rerank_text": "Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.",
           "embedding_text": "Lisbon > Alfama > drink: Pois Café. It's a place to relax, read a book, drink a coffee and plan your way around Lisbon. Also offers toasts, pastas, quiches and salads; features late breakfasts.. Hours: Tue-Sun 10:30-23:00, Mon 12:00-23:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "e6fd6b74ce5273fba46bfe8864dc59872bfd1e4bbbe35ff29f94bd0ebd90cece",
           "rerank_text": "Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.",
           "embedding_text": "Lisbon > Bairro Alto > see: Cemitério dos Prazeres. This large cemetery is packed with majestic gravestones and mausoleums, separated by wide, pedestrian, tree-lined \"streets\". Many graves are marked with icons telling something about the person's role in historical Lisbon. A beautiful respite from the busy city.. Hours: daily 09:00–16:30. Price: Free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "23e2a501d8395356570682b2242e5ab3637b937bdf82a655c280455bc0797792",
           "rerank_text": "Igreja e Mosteiro de São Vicente de Fora. Started in 1582, this Mannerist monastery wasn't completed until 1629, following the reconstruction of a 1147 church under royal decree. The church houses the Pantheon of the House of Braganza, where many monarchs, consorts, and their offspring are entombed.",
           "embedding_text": "Lisbon > Alfama > see: Igreja e Mosteiro de São Vicente de Fora (Monastery of St. Vincent Outside the Walls). Started in 1582, this Mannerist monastery wasn't completed until 1629, following the reconstruction of a 1147 church under royal decree. The church houses the Pantheon of the House of Braganza, where many monarchs, consorts, and their offspring are entombed.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "0a107bcc07089c1b53a66c723f43e63ff9d8899e7ea42da294cca6fb4c9f6120",
           "rerank_text": "Coliseu dos Recreios. Large multi-purpose auditorium for musical performances.",
           "embedding_text": "Lisbon > Alfama > do: Coliseu dos Recreios. Large multi-purpose auditorium for musical performances.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7ad6cc361fafce48cac0258ff1315474cda1fef838f1987c85ddc8198a88eab2",
           "rerank_text": "Aqueduto das Aguas Livres. This is a historic aqueduct in the city of Lisbon, Portugal. It is one of the most remarkable examples of 18th-century Portuguese engineering, including the largest stone arch in the world. The main course of the aqueduct covers 18 km, but the whole network of canals exten",
           "embedding_text": "Lisbon > Bairro Alto > see: Aqueduto das Aguas Livres. This is a historic aqueduct in the city of Lisbon, Portugal. It is one of the most remarkable examples of 18th-century Portuguese engineering, including the largest stone arch in the world. The main course of the aqueduct covers 18 km, but the whole network of canals extends through nearly 58 km. The Mãe d'Água (Mother of the Water) reservoir of the Amoreiras, the largest of the water reservoirs, was finished in 1834. This reservoir, with a capacity of 5,500 m³ of water, was designed by Carlos Mardel. It is now deactivated and can be visited as part of the Museu da Água (Water Museum).. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "5d5899b2086fed5cef18ce667bcc910e873ecb3b8f6d3c23f3d0a84673f7e316",
           "rerank_text": "Farol de Santa Luzia. Great place to have typical Portuguese food before climbing to Castelo S. Jorge.",
           "embedding_text": "Lisbon > Alfama > eat: Farol de Santa Luzia. Great place to have typical Portuguese food before climbing to Castelo S. Jorge.. Hours: Mon-Sat 17:30-23:00. Price: ~ €20/person.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "02f3263a5398f07699c91d2b0e95e1be4a79d1ecd377d1f90908963fc0163f04",
           "rerank_text": "As Bifanas do Afonso. ",
           "embedding_text": "Lisbon > Alfama > eat: As Bifanas do Afonso. . Hours: . Price: Budget.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "981d3f82c907946360c5ad5b9da3a43669eacb874015fadcae75a9529e06e3ee",
           "rerank_text": "Praça da Figueira. This large square has an equestrian statue of King João I. An important transport hub, the square is surrounded by hotels, cafés, and shops in four-storey buildings dating back to the rebuilding after the 1755 Great Earthquake.",
           "embedding_text": "Lisbon > Baixa > see: Praça da Figueira. This large square has an equestrian statue of King João I. An important transport hub, the square is surrounded by hotels, cafés, and shops in four-storey buildings dating back to the rebuilding after the 1755 Great Earthquake.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "57c3f3c5270d928e4f03d9343211a34e7c376fc9ed1c9c565a3b946942a86a25",
           "rerank_text": "Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; an",
           "embedding_text": "Lisbon > North > see: Calouste Gulbenkian Museum. One of the best museums in Lisbon. Created from the personal collection of the art and artifact collector Calouste Gulbenkian. The collection include Egyptian artefacts; Islamic and oriental art; paintings by masters such as Rembrandt, Manet, Monet, Renoir, and Cassat; and a large collection of objects made by the Art Nouveau jeweler René Lalique. Gulbenkian was an Armenian born in the Ottoman Empire who, through his investments in Iraqi oil, became one of the wealthiest men of his time. During a journey he fell ill and had to seek medical attention in Lisbon. He fell in love with the city and. Hours: Wed–Mon 10:00–18:00, closed Tue. Price: {{€|10}}, ages 13–30 & 65+ {{€|5}}, ages 0–12 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "be6785a6d9797ca1111e96bc6e3b7c2af145a37ceb5bef49dc37718e5d5b8947",
           "rerank_text": "Teleférico do Parque das Nações. An aerial tramway built for Expo '98. It operates between the Oceanarium and the Vasco da Gama Tower and offers excellent views of the fairgrounds, the river, the bridge, and beyond.",
           "embedding_text": "Lisbon > Parque das Nações > do: Teleférico do Parque das Nações (Teleférico da Expo, Telecabine Lisboa). An aerial tramway built for Expo '98. It operates between the Oceanarium and the Vasco da Gama Tower and offers excellent views of the fairgrounds, the river, the bridge, and beyond.. Hours: Summer 10:30–20:00, spring & autumn 11:00–19:00, winter 11:00–18:00. Price: Adults {{EUR|6.50}} one-way, {{EUR|8}} round-trip; kids 4–12 {{EUR|4.50}} one-way, {{EUR|5.50}} round-trip; kids 0–3 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Na%C3%A7%C3%B5es",
             "revision_id": "5438574",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c2a45c52803dba7f3a4a364a13c20ef11650657a7031a29634470f4168a82168",
           "rerank_text": "Fundação Arpad Szenes / Vieira da Silva. This museum is installed in the restored 18th-century former Royal Silk Factory. Its permanent collection covers a wide time period of the works of 20th-century painters Arpad Szenes and Maria Helena Vieira da Silva, and regularly hosts exhibits by their cont",
           "embedding_text": "Lisbon > Bairro Alto > see: Fundação Arpad Szenes / Vieira da Silva. This museum is installed in the restored 18th-century former Royal Silk Factory. Its permanent collection covers a wide time period of the works of 20th-century painters Arpad Szenes and Maria Helena Vieira da Silva, and regularly hosts exhibits by their contemporaries.. Hours: Mon-Sat 11:00-19:00, Sun 10:00-18:00. Price: Adults €2.50, students €1.25, kids under 14 free.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f846f468a4b29a3693efa3bc9ccb5a9fe10b2ea6a4f54ec09961acf95adb709b",
           "rerank_text": "Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St",
           "embedding_text": "Lisbon > Bairro Alto > see: Museu Nacional de Arte Antiga. Portugal's impressive national art collection, including 14-19th century European painting, artefacts of Portuguese contact with the East and Africa and a collection of ecclesiastical treasures. Highlights include Dürer's St Jerome, Hieronymus Bosch's Temptations of St Antony, Nuno Gonçalves' Adoration of St Vincent, and 16th century Japanese paintings of Portuguese traders.. Hours: Tue to Sun: 10:00-18:00; Closed Mon. Price: Normal: €6.00.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "2d7ab66856b71c0e7de02f6b7aca7158c4b9dd1dff30e4b6d9572e9c893a8435",
           "rerank_text": "Parque Eduardo VII. Formal park with expansive views down toward the city and water from Miradouro Parque Eduardo VII. Home to the wonderful Estufa Fria greenhouse gardens.",
           "embedding_text": "Lisbon > Bairro Alto > see: Parque Eduardo VII. Formal park with expansive views down toward the city and water from Miradouro Parque Eduardo VII. Home to the wonderful Estufa Fria greenhouse gardens.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "38d96cbb027122d4c4da8181a8634568eaa90eb047cda77e700fceaacd0c1e3a",
           "rerank_text": "Feira da Ladra. A lively outdoor market offering new and used products. Markets of this type have pleased bargain hunters since the 12th century in Lisbon and the Feira da Ladra name has been around since the 17th century.",
           "embedding_text": "Lisbon > Alfama > buy: Feira da Ladra. A lively outdoor market offering new and used products. Markets of this type have pleased bargain hunters since the 12th century in Lisbon and the Feira da Ladra name has been around since the 17th century.. Hours: Tue Sat 06:00–17:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "bd7993376f325c602e277172e991fcb7dcf6a6b8ff24fcd9289258bbd8109ac5",
           "rerank_text": "Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.",
           "embedding_text": "Lisbon > Bairro Alto > drink: Garrafeira Alfaia. Nice wine bar with an impressive selection of good wines and appetizers. Good place to spend the late afternoon, before going out to dinner.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b3e23fe92048f35f3efc7407ee4343dd5e72f95b328c5875d4d880fde175232f",
           "rerank_text": "O Trigueirinho. ",
           "embedding_text": "Lisbon > Alfama > eat: O Trigueirinho. . Hours: . Price: Budget.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "b8a903d9920c8a8e6fa2e27cc2520a4287b1a6ef36f393bb3b87a9f26ad6e95f",
           "rerank_text": "Chapitô à Mesa. Great views are the main feature if you reserve terrace seat in advance. Good atmosphere; international-menu food is tasty but nothing special.",
           "embedding_text": "Lisbon > Alfama > eat: Chapitô à Mesa. Great views are the main feature if you reserve terrace seat in advance. Good atmosphere; international-menu food is tasty but nothing special.. Hours: Mon–Fri 12:00–00:00, Sat Sun 19:30–24:00. Price: {{EUR|15-35}}.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "765cf799947b2cde40f24baab39307f7cfc1e0d55ac1ec285632877b374ba521",
           "rerank_text": "Velha Gaiteira. A charming spot with a welcoming host. A delicious prix fixe meal was €12.50.",
           "embedding_text": "Lisbon > Alfama > eat: Velha Gaiteira. A charming spot with a welcoming host. A delicious prix fixe meal was €12.50.. Hours: . Price: Budget.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Alfama",
             "revision_id": "5409288",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "c4de69dc82971790062f76c516ad9edf68dcb725e96214ddb0da4ac29e21d794",
           "rerank_text": "Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José ",
           "embedding_text": "Lisbon > Baixa > drink: Café Martinho da Arcada. Established in 1782, this is the oldest continuously-operating café in Lisbon and throughout its history has been associated with important politicians, writers, and intellectuals. Writer Fernando Pessoa had a permanent table reservation, as did the late Nobel laureate José Saramago.. Hours: Mon-Sat 12:00-15:00 19:00-22:00. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "48b09f8cdd90858546e706fe23078f07bc3c7fafd39d28b27f79609834570bf3",
           "rerank_text": "Praça Dom Pedro IV. One of Lisbon's principal squares. A statue of King Pedro IV stands on a column in the centre. The square, a popular meeting point for local and tourists, is known for its wavy black-and-white stone pavement.",
           "embedding_text": "Lisbon > Baixa > see: Praça Dom Pedro IV (Rossio). One of Lisbon's principal squares. A statue of King Pedro IV stands on a column in the centre. The square, a popular meeting point for local and tourists, is known for its wavy black-and-white stone pavement.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "8687514dd2be7c177cc0192e1630bdfea7444d99ea865d290d4b3bd20fc12826",
           "rerank_text": "A Loja do Sr. Rocha. ",
           "embedding_text": "Lisbon > Bairro Alto > eat: A Loja do Sr. Rocha. . Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "693d1f3da4627c5c1c434135f59e1a2fc47cdac810cee331dde76fec7dfdd938",
           "rerank_text": "Praça Marquês de Pombal. Essentially a large roundabout with a sizeable statue of a former Portuguese prime minister in the middle.",
           "embedding_text": "Lisbon > Bairro Alto > see: Praça Marquês de Pombal. Essentially a large roundabout with a sizeable statue of a former Portuguese prime minister in the middle.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/North",
             "revision_id": "5409296",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "338ef1c3b35c956201c211f86c187571eaf825a5ebcc47a32ba54d9bf84f8cf9",
           "rerank_text": "Igreja do Carmo. The hilltop church of the former convent of Carmo is a towering memorial of the 1755 earthquake, which made the roof of the church collapse, but the Gothic arches of the nave survived. The church was preserved that way and now serves as the Museu Arqueológico in the extant parts of ",
           "embedding_text": "Lisbon > Bairro Alto > see: Igreja do Carmo. The hilltop church of the former convent of Carmo is a towering memorial of the 1755 earthquake, which made the roof of the church collapse, but the Gothic arches of the nave survived. The church was preserved that way and now serves as the Museu Arqueológico in the extant parts of the building. The museum houses a hodgepodge of archaeological artifacts from around Portugal and the world including mummies from South America, tombs of Portuguese rulers, and the Stations of the Cross on 18th-century painted tiles. The assorted artifacts are not well explained, but the church is a sight to see an. Hours: Oct-May: Mon-Sat 10:00-18:00; Jun-Sep: Mon-Sat 10:00-19:00; closed Sun, 1 Jan, 1 May, 25 Dec. Price: €4 (adults), €3 (students/seniors), €3.20 (Lisbon card), free (children under 15).",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "440a6a2e3c52e03854b2205c93a9617becfc26b030bee5f4a00b2f4f181ff060",
           "rerank_text": "MUDE – Museu do Design e da Moda. The collection has about 1,000 items of furniture and accessories and over 1,200 pieces of haute couture clothing.",
           "embedding_text": "Lisbon > Baixa > see: MUDE – Museu do Design e da Moda (Museum of Design and Fashion). The collection has about 1,000 items of furniture and accessories and over 1,200 pieces of haute couture clothing.. Hours: Temporarily closed for renovations; planned reopening 2023. Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "7facbfdf45229964aef25034500ff5db861bea1f406f2128dfce65ba414b1f30",
           "rerank_text": "Basílica da Estrela. This Neoclassical and Baroque basilica, dedicated to the Sacred Heart of Jesus, was built in the late 1700s by Queen Maria I in fulfilment of a vow. The Queen is entombed in the right transept. Among the artworks is a nativity scene made up of over 500 cork and terracotta figure",
           "embedding_text": "Lisbon > Bairro Alto > see: Basílica da Estrela. This Neoclassical and Baroque basilica, dedicated to the Sacred Heart of Jesus, was built in the late 1700s by Queen Maria I in fulfilment of a vow. The Queen is entombed in the right transept. Among the artworks is a nativity scene made up of over 500 cork and terracotta figures by Joaquim Machado de Castro.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto",
             "revision_id": "5445934",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "f5d1c6d83e353139cf95ef5bc4558cb1035255ecce9cc44d41b678da7adcd05e",
           "rerank_text": "Igreja de Nossa Senhora da Conceição Velha. 18th-century Manueline-style church, a national monument.",
           "embedding_text": "Lisbon > Baixa > see: Igreja de Nossa Senhora da Conceição Velha (Old Church of Our Lady of the Conception). 18th-century Manueline-style church, a national monument.. Hours: . Price: .",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Baixa",
             "revision_id": "5409292",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         },
         {
           "place_id": "89b60ee4c7851cc2599b519dbe8cab98e38a727c71a5ab9d0aff5a11b169bb9a",
           "rerank_text": "Museu Nacional dos Coches. Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.",
           "embedding_text": "Lisbon > Belém > see: Museu Nacional dos Coches (National Coach Museum). Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's many unusual museums. In the \"Museum street\", Belem.. Hours: 10:00-18:00. Price: €8.",
-          "label_rule_relevant": false,
           "source": {
             "url": "https://en.wikivoyage.org/wiki/Lisbon/Bel%C3%A9m",
             "revision_id": "5427844",
             "license": "CC BY-SA 4.0"
-          }
+          },
+          "label_rule_relevant": false
         }
       ]
     }
